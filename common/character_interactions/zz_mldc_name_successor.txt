@@ -1,0 +1,66 @@
+﻿# Crisis of the Republic (MLDC): the dictator names a successor, as Caesar named Octavian.
+# When the dictator dies the successor takes power (the crisis rises by 10) instead of the
+# dictatorship ending.
+mldc_name_successor = {
+	on_other_nation = no
+	on_own_nation = yes
+
+	sound = "event:/SFX/UI/Character/Unique/sfx_ui_character_appoint_dictator"
+
+	potential_trigger = {
+		hidden:scope:actor = {
+			mldc_dictatorship_active_trigger = yes
+		}
+		hidden:scope:target = {
+			employer = scope:actor
+			is_alive = yes
+			is_ruler = no
+			is_mercenary = no
+		}
+	}
+
+	allowed_trigger = {
+		scope:target = {
+			is_adult = yes
+		}
+		scope:actor = {
+			political_influence >= 50
+		}
+		custom_tooltip = {
+			text = mldc_already_successor_tt
+			NOT = {
+				scope:actor = {
+					has_variable = mldc_successor
+					var:mldc_successor = scope:target
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_political_influence = -50
+			custom_tooltip = mldc_name_successor_effect_tt
+			hidden_effect = {
+				set_variable = {
+					name = mldc_successor
+					value = scope:target
+				}
+				change_variable = {
+					name = mldc_crisis
+					add = 3
+				}
+				mldc_clamp_crisis_effect = yes
+			}
+		}
+		scope:target = {
+			add_popularity = 10
+		}
+	}
+
+	ai_will_do = {
+		modifier = {
+			factor = 0
+		}
+	}
+}

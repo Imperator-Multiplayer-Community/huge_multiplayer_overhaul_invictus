@@ -1,0 +1,5 @@
+﻿l_spanish:
+ mlsl_free_the_slaves:0 "Liberar a los esclavos"
+ mlsl_free_the_slaves_desc:0 "Nuestros caudillos liberan a todos los esclavos de nuestras tierras para que vivan como miembros libres de la tribu. Sus antiguos dueños reciben una pequeña suma de plata como compensación."
+ mlsl_has_slaves_tt:0 "Hay al menos un esclavo en nuestras provincias"
+ mlsl_free_all_slaves_tt:0 "Todos los esclavos de nuestras provincias pasan a ser #Y tribales#!"

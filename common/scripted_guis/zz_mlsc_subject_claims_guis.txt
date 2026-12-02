@@ -1,0 +1,51 @@
+﻿# Claims through subjects (MLSC) - "Fabricate Claim via Subject" button in the diplomacy window.
+# Costs 10 political influence; after one year we get a claim on the most populous province of the
+# target that borders land of one of our subjects (events/zz_mlsc_subject_claims_events.txt).
+# One fabrication through subjects at a time. Players only: the AI does not use it.
+
+mlsc_fabricate_claim_via_subject = {
+	scope = country
+
+	saved_scopes = {
+		target
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_shown = {
+		any_subject = { always = yes }
+		NOT = { scope:target = root }
+		NOT = { scope:target = { is_subject_of = root } }
+		NOT = { is_subject_of = scope:target }
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = mlsc_not_running_tt
+			NOT = { has_variable = mlsc_fab_target }
+		}
+		in_diplomatic_range = scope:target
+		political_influence >= 10
+		custom_tooltip = {
+			text = mlsc_has_target_tt
+			mlsc_has_subject_claim_target_trigger = { TARGET = scope:target }
+		}
+	}
+
+	effect = {
+		add_political_influence = -10
+		custom_tooltip = mlsc_effect_tt
+		hidden_effect = {
+			set_variable = {
+				name = mlsc_fab_target
+				value = scope:target
+			}
+			trigger_event = {
+				id = mlsc.1
+				days = 365
+			}
+		}
+	}
+}

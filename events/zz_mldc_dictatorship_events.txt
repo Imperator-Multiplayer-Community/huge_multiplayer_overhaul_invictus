@@ -1,0 +1,219 @@
+﻿# Crisis of the Republic (MLDC) - events.
+# mldc.1: monthly, hidden - moves the crisis meter.
+# mldc.2: warning at 75.  mldc.3: civil war at 100.  mldc.4: a dictator is appointed.
+# mldc.5: the dictator won the civil war - Republic or crown.  mldc.6: the senate won.
+# mldc.7: hidden, a day after a ruler change - same dictator, successor, or the end.
+# mldc.8: the successor takes power.  mldc.9: the dictator died without a successor.
+namespace = mldc
+
+mldc.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		mldc_dictatorship_active_trigger = yes
+	}
+
+	immediate = {
+		mldc_monthly_update_effect = yes
+	}
+}
+
+mldc.2 = {
+	type = country_event
+	title = mldc.2.t
+	desc = mldc.2.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+
+	trigger = {
+		mldc_dictatorship_active_trigger = yes
+	}
+
+	option = {
+		name = mldc.2.a
+	}
+}
+
+mldc.3 = {
+	type = country_event
+	title = mldc.3.t
+	desc = mldc.3.desc
+	picture = romans_marching
+
+	left_portrait = current_ruler
+
+	trigger = {
+		mldc_dictatorship_active_trigger = yes
+		has_civil_war = no
+	}
+
+	immediate = {
+		mldc_start_civil_war_effect = yes
+	}
+
+	option = {
+		name = mldc.3.a
+	}
+}
+
+mldc.4 = {
+	type = country_event
+	title = mldc.4.t
+	desc = mldc.4.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+
+	option = {
+		name = mldc.4.a
+	}
+}
+
+mldc.5 = {
+	type = country_event
+	title = mldc.5.t
+	desc = mldc.5.desc
+	picture = throneroom
+
+	left_portrait = current_ruler
+
+	trigger = {
+		mldc_dictatorship_active_trigger = yes
+	}
+
+	option = {
+		name = mldc.5.a
+		mldc_restore_republic_effect = yes
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = mldc.5.b
+		mldc_crown_dictator_effect = yes
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				tyranny >= 50
+			}
+		}
+	}
+}
+
+mldc.6 = {
+	type = country_event
+	title = mldc.6.t
+	desc = mldc.6.desc
+	picture = senate_debate
+
+	trigger = {
+		exists = scope:losing_side
+		scope:losing_side = {
+			has_variable = mldc_dictatorship
+		}
+	}
+
+	immediate = {
+		set_ignore_senate_approval = no
+	}
+
+	option = {
+		name = mldc.6.a
+	}
+}
+
+mldc.7 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		mldc_dictatorship_active_trigger = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_variable = mldc_dictator
+				var:mldc_dictator = current_ruler
+			}
+			# Same dictator (the ruler change was something else): give back his powers.
+			mldc_apply_dictator_powers_effect = yes
+		}
+		else_if = {
+			limit = {
+				mldc_successor_valid_trigger = yes
+				var:mldc_successor = current_ruler
+			}
+			trigger_event = { id = mldc.8 }
+		}
+		else_if = {
+			limit = {
+				mldc_successor_valid_trigger = yes
+			}
+			set_as_ruler = var:mldc_successor
+			# mldc.8 also follows from the next ruler change; whichever comes first wins.
+			trigger_event = {
+				id = mldc.8
+				days = 2
+			}
+		}
+		else = {
+			trigger_event = { id = mldc.9 }
+		}
+	}
+}
+
+mldc.8 = {
+	type = country_event
+	title = mldc.8.t
+	desc = mldc.8.desc
+	picture = throneroom
+
+	left_portrait = current_ruler
+
+	trigger = {
+		mldc_dictatorship_active_trigger = yes
+		mldc_successor_valid_trigger = yes
+		var:mldc_successor = current_ruler
+	}
+
+	immediate = {
+		remove_variable = mldc_successor
+		mldc_apply_dictator_powers_effect = yes
+		change_variable = {
+			name = mldc_crisis
+			add = 10
+		}
+		mldc_clamp_crisis_effect = yes
+	}
+
+	option = {
+		name = mldc.8.a
+		custom_tooltip = mldc_heir_crisis_tt
+	}
+}
+
+mldc.9 = {
+	type = country_event
+	title = mldc.9.t
+	desc = mldc.9.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+
+	trigger = {
+		mldc_dictatorship_active_trigger = yes
+	}
+
+	immediate = {
+		mldc_end_dictatorship_effect = yes
+	}
+
+	option = {
+		name = mldc.9.a
+	}
+}

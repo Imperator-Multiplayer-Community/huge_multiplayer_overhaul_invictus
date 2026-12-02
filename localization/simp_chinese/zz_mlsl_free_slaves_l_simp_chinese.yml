@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ mlsl_free_the_slaves:0 "解放奴隶"
+ mlsl_free_the_slaves_desc:0 "我们的酋长释放我们土地上的所有奴隶，让他们作为自由的部落民生活。他们原来的主人会得到一小笔白银作为补偿。"
+ mlsl_has_slaves_tt:0 "我们的行省中至少有一名奴隶"
+ mlsl_free_all_slaves_tt:0 "我们行省中的所有奴隶都成为#Y 部落民#!"

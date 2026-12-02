@@ -1,0 +1,383 @@
+﻿# Crisis of the Republic (MLDC) - effects (country scope).
+#
+# A dictator appointed with the Invictus "Appoint Dictator" interaction keeps the republic and
+# all its laws, rules without the senate's approval and without elections, and stays in power
+# until he restores the Republic, dies without a named successor, or a civil war decides it.
+# The Crisis of the Republic meter (variable mldc_crisis, 0-100) rises or falls every month
+# (mldc_crisis_monthly_svalue). At 100 the senate's side rises in civil war (mldc.3).
+# If the dictator wins he chooses: restore the Republic or crown himself (laws reset to a monarchy's).
+
+# Powers of the dictator. Also re-applied after every ruler change, because Invictus and the
+# base game remove the dictator modifier, dictatorship_enabled and the senate bypass then.
+mldc_apply_dictator_powers_effect = {
+	hidden_effect = {
+		set_ignore_senate_approval = yes
+		if = {
+			limit = { NOT = { has_variable = dictatorship_enabled } }
+			set_variable = dictatorship_enabled # Invictus: pauses the senate's law events
+		}
+		if = {
+			limit = { NOT = { has_country_modifier = dictatorial_extension } }
+			add_country_modifier = {
+				name = dictatorial_extension
+				duration = -1
+			}
+		}
+		if = {
+			limit = { NOT = { has_country_modifier = mldc_dictator_rule } }
+			add_country_modifier = {
+				name = mldc_dictator_rule
+				duration = -1
+			}
+		}
+		set_variable = {
+			name = mldc_dictator
+			value = current_ruler
+		}
+	}
+}
+
+mldc_start_dictatorship_effect = {
+	hidden_effect = {
+		set_variable = mldc_dictatorship
+		set_variable = {
+			name = mldc_crisis
+			value = 10
+		}
+		set_variable = {
+			name = mldc_crisis_trend
+			value = 0
+		}
+		if = {
+			limit = { has_variable = mldc_successor }
+			remove_variable = mldc_successor
+		}
+		mldc_apply_dictator_powers_effect = yes
+		mldc_refresh_crisis_tier_effect = yes
+	}
+}
+
+# Ends the dictatorship. The republic and its laws simply carry on.
+mldc_end_dictatorship_effect = {
+	hidden_effect = {
+		set_ignore_senate_approval = no
+		if = {
+			limit = { has_variable = dictatorship_enabled }
+			remove_variable = dictatorship_enabled
+		}
+		if = {
+			limit = { has_variable = mldc_dictatorship }
+			remove_variable = mldc_dictatorship
+		}
+		if = {
+			limit = { has_variable = mldc_crisis }
+			remove_variable = mldc_crisis
+		}
+		if = {
+			limit = { has_variable = mldc_crisis_trend }
+			remove_variable = mldc_crisis_trend
+		}
+		if = {
+			limit = { has_variable = mldc_successor }
+			remove_variable = mldc_successor
+		}
+		if = {
+			limit = { has_variable = mldc_dictator }
+			remove_variable = mldc_dictator
+		}
+		if = {
+			limit = { has_variable = mldc_warned }
+			remove_variable = mldc_warned
+		}
+		if = {
+			limit = { has_country_modifier = dictatorial_extension }
+			remove_country_modifier = dictatorial_extension
+		}
+		if = {
+			limit = { has_country_modifier = mldc_dictator_rule }
+			remove_country_modifier = mldc_dictator_rule
+		}
+		if = {
+			limit = { has_country_modifier = electoral_extension_mod }
+			remove_country_modifier = electoral_extension_mod
+		}
+		mldc_clear_crisis_tiers_effect = yes
+	}
+}
+
+mldc_clear_crisis_tiers_effect = {
+	if = {
+		limit = { has_country_modifier = mldc_crisis_calm }
+		remove_country_modifier = mldc_crisis_calm
+	}
+	if = {
+		limit = { has_country_modifier = mldc_crisis_restless }
+		remove_country_modifier = mldc_crisis_restless
+	}
+	if = {
+		limit = { has_country_modifier = mldc_crisis_seething }
+		remove_country_modifier = mldc_crisis_seething
+	}
+	if = {
+		limit = { has_country_modifier = mldc_crisis_brink }
+		remove_country_modifier = mldc_crisis_brink
+	}
+}
+
+# Shows the meter as one of four country modifiers (only swapped when the tier changes).
+mldc_refresh_crisis_tier_effect = {
+	if = {
+		limit = {
+			var:mldc_crisis >= 75
+			NOT = { has_country_modifier = mldc_crisis_brink }
+		}
+		mldc_clear_crisis_tiers_effect = yes
+		add_country_modifier = {
+			name = mldc_crisis_brink
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = {
+			var:mldc_crisis >= 50
+			var:mldc_crisis < 75
+			NOT = { has_country_modifier = mldc_crisis_seething }
+		}
+		mldc_clear_crisis_tiers_effect = yes
+		add_country_modifier = {
+			name = mldc_crisis_seething
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = {
+			var:mldc_crisis >= 25
+			var:mldc_crisis < 50
+			NOT = { has_country_modifier = mldc_crisis_restless }
+		}
+		mldc_clear_crisis_tiers_effect = yes
+		add_country_modifier = {
+			name = mldc_crisis_restless
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = {
+			var:mldc_crisis < 25
+			NOT = { has_country_modifier = mldc_crisis_calm }
+		}
+		mldc_clear_crisis_tiers_effect = yes
+		add_country_modifier = {
+			name = mldc_crisis_calm
+			duration = -1
+		}
+	}
+}
+
+# Call after every change of mldc_crisis.
+mldc_clamp_crisis_effect = {
+	clamp_variable = {
+		name = mldc_crisis
+		min = 0
+		max = 100
+	}
+	mldc_refresh_crisis_tier_effect = yes
+}
+
+# Monthly (mldc.1). The meter is frozen while a civil war is being fought.
+mldc_monthly_update_effect = {
+	if = {
+		limit = { has_civil_war = no }
+		set_variable = {
+			name = mldc_crisis_trend
+			value = mldc_crisis_monthly_svalue
+		}
+		change_variable = {
+			name = mldc_crisis
+			add = var:mldc_crisis_trend
+		}
+		mldc_clamp_crisis_effect = yes
+		if = {
+			limit = {
+				var:mldc_crisis >= 100
+				any_character = { mldc_rebel_leader_candidate_trigger = yes }
+			}
+			trigger_event = { id = mldc.3 }
+		}
+		else_if = {
+			limit = {
+				var:mldc_crisis >= 75
+				NOT = { has_variable = mldc_warned }
+			}
+			set_variable = mldc_warned
+			trigger_event = { id = mldc.2 }
+		}
+		else_if = {
+			limit = {
+				var:mldc_crisis < 60
+				has_variable = mldc_warned
+			}
+			remove_variable = mldc_warned
+		}
+	}
+}
+
+# The senate's side rises (mldc.3). Its leader is the most powerful disloyal character
+# (loyalty below 50), or else the most powerful character, never the dictator or his named
+# successor. A disloyal governor or general takes his province or army along, and the rebels
+# also get a share of the states that grows as stability falls (mldc_civil_war_states_svalue),
+# starting next to the land they already hold, plus 30% of the treasury.
+mldc_start_civil_war_effect = {
+	if = {
+		limit = {
+			any_character = {
+				mldc_rebel_leader_candidate_trigger = yes
+				loyalty < 50
+			}
+		}
+		ordered_character = {
+			limit = {
+				mldc_rebel_leader_candidate_trigger = yes
+				loyalty < 50
+			}
+			order_by = power_base
+			save_scope_as = mldc_rebel_leader
+		}
+	}
+	else = {
+		ordered_character = {
+			limit = { mldc_rebel_leader_candidate_trigger = yes }
+			order_by = power_base
+			save_scope_as = mldc_rebel_leader
+		}
+	}
+	if = {
+		limit = { exists = scope:mldc_rebel_leader }
+		set_variable = {
+			name = mldc_cw_counter
+			value = mldc_civil_war_states_svalue
+		}
+		set_variable = {
+			name = mldc_cw_gold
+			value = mldc_rebel_treasury_svalue
+		}
+		start_civil_war = scope:mldc_rebel_leader
+		scope:mldc_rebel_leader.employer = {
+			save_scope_as = mldc_rebel_country
+		}
+		if = {
+			limit = {
+				NOT = { scope:mldc_rebel_country = root }
+			}
+			while = {
+				limit = {
+					root.var:mldc_cw_counter > 0
+					any_country_state = { is_capital_state = no }
+				}
+				random_country_state = {
+					limit = { is_capital_state = no }
+					weight = {
+						modifier = {
+							factor = 10000
+							any_state_province = {
+								any_neighbor_province = {
+									has_owner = yes
+									owner = scope:mldc_rebel_country
+								}
+							}
+						}
+					}
+					every_state_province = {
+						set_owned_by = scope:mldc_rebel_country
+					}
+				}
+				root = {
+					change_variable = {
+						name = mldc_cw_counter
+						subtract = 1
+					}
+				}
+			}
+			# A nation with only its capital state hands over cities instead.
+			if = {
+				limit = {
+					scope:mldc_rebel_country = { num_of_cities < 1 }
+					num_of_cities >= 2
+				}
+				set_variable = {
+					name = mldc_cw_counter
+					value = mldc_civil_war_cities_svalue
+				}
+				while = {
+					limit = {
+						root.var:mldc_cw_counter > 0
+						any_owned_province = {
+							NOT = { this = root.capital_scope }
+						}
+					}
+					random_owned_province = {
+						limit = {
+							NOT = { this = root.capital_scope }
+						}
+						weight = {
+							modifier = {
+								factor = 10000
+								any_neighbor_province = {
+									has_owner = yes
+									owner = scope:mldc_rebel_country
+								}
+							}
+						}
+						set_owned_by = scope:mldc_rebel_country
+					}
+					root = {
+						change_variable = {
+							name = mldc_cw_counter
+							subtract = 1
+						}
+					}
+				}
+			}
+			scope:mldc_rebel_country = {
+				add_stability = 25
+				add_political_influence = 100
+				add_military_experience = 100
+				add_treasury = root.var:mldc_cw_gold
+				add_country_modifier = {
+					name = civil_war_buff_ai
+					duration = 3650
+				}
+			}
+			add_treasury = {
+				value = var:mldc_cw_gold
+				multiply = -1
+			}
+		}
+		remove_variable = mldc_cw_counter
+		remove_variable = mldc_cw_gold
+	}
+}
+
+# After winning the civil war, or by decision: the dictator lays down his power.
+mldc_restore_republic_effect = {
+	custom_tooltip = mldc_restore_republic_tt
+	mldc_end_dictatorship_effect = yes
+	add_stability = 10
+	add_tyranny = -10
+	current_ruler = {
+		add_popularity = 20
+	}
+}
+
+# After winning the civil war: the dictator crowns himself. The republic becomes a
+# Dictatorship (an Invictus monarchy), so the republican laws give way to monarchy laws.
+# Same steps as the Invictus "Demand a Line of Succession" inventions (now switched off).
+mldc_crown_dictator_effect = {
+	custom_tooltip = mldc_crown_dictator_tt
+	mldc_end_dictatorship_effect = yes
+	republic_to_monarchy_law_variable_effect = yes # decide which legion law should be transferred
+	change_government = dictatorship
+	republic_to_monarchy_law_change_effect = yes # change legion law based on variable if present
+	add_tyranny = 10
+	switch_government_type_event_clearup_effect = yes
+}

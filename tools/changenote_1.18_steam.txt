@@ -1,0 +1,6 @@
+[h2]Version 1.18[/h2]
+[list]
+[*][b]New:[/b] Claims through subjects (suggested by Pope). If you have a subject, the diplomacy window of a foreign country has a [i]Fabricate Claim via Subject[/i] button. It works where the normal Fabricate Claim does not, because your own land does not border the target but one of your subjects does. Every subject type counts; only land borders count.
+[*]It costs 10 political influence and takes a year. Then you get a claim on the target's most populous province that borders one of your subjects, and it counts on the Declare War screen straight away. If no such province is left by then, the political influence is refunded.
+[*]One at a time, players only (the AI does not use it). The normal Fabricate Claim is unchanged.
+[/list]

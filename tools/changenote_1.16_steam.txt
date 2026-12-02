@@ -1,0 +1,6 @@
+[h2]Version 1.16[/h2]
+[list]
+[*][b]Changed:[/b] auto-trade now fills every free trade route, to get the most commerce out of them. After each state has imported the goods it was missing, the routes still free are filled with more foreign imports of goods the state already has or produces. Every foreign route earns commerce, so a route no longer sits empty just because the goods you are missing aren't for sale nearby.
+[*][b]Changed:[/b] these extra routes only come from AI nations, in the same order as before (allies, subjects and overlord first, then by relations, your own region first). They never come from your own states, since trading with yourself earns nothing, and your capital's surplus is still never used.
+[*][b]Fixed:[/b] auto-trade now imports grain too. It was left out before.
+[/list]

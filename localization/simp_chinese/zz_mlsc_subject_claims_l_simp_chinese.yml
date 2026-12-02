@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+ # Claims through subjects (MLSC), suggested by Pope
+ mlsc_fabricate_claim:0 "通过附庸伪造宣称"
+ mlsc_not_running_tt:0 "我们尚未在通过附庸伪造宣称"
+ mlsc_has_target_tt:0 "对方拥有一个与我们某个附庸接壤且我们尚未宣称的省份"
+ mlsc_effect_tt:0 "#Y 1年#!后，我们将获得对其与我们附庸接壤的人口最多省份的宣称。若届时已无此类省份，将返还政治影响力。"
+ mlsc.2.t:0 "宣称已伪造"
+ mlsc.2.desc:0 "我们的密探借助[SCOPE.sC('mlsc_subject').GetName]挑起了旧怨。我们现在对[SCOPE.sC('mlsc_target').GetName]所属的[SCOPE.sP('mlsc_province').GetName]拥有宣称。"
+ mlsc.2.a:0 "很好"
+ mlsc.3.t:0 "伪造失败"
+ mlsc.3.desc:0 "我们通过附庸伪造宣称的尝试落空了：附庸领土旁已没有合适的省份。所花费的政治影响力已返还。"
+ mlsc.3.a:0 "可惜"

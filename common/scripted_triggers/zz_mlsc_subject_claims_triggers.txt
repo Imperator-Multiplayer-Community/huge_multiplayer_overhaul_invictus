@@ -1,0 +1,41 @@
+﻿# Claims through subjects (MLSC) - suggested by Pope.
+# The game's own Fabricate Claim only works on provinces next to our own land (or coastal ones in
+# reach). Its border check is hard-coded, so this adds a second, scripted way: a claim on a province
+# that borders land of any of our subjects (every subject type counts).
+
+# Province scope. A province we have no claim on yet that borders land owned by one of $OVERLORD$'s subjects.
+mlsc_subject_claimable_province_trigger = {
+	NOT = { $OVERLORD$ = { has_claim = prev } }
+	any_neighbor_province = {
+		exists = owner
+		owner = { is_subject_of = $OVERLORD$ }
+	}
+}
+
+# Country scope (the overlord). Is there a province of $TARGET$ we could claim through a subject?
+# Checked from our subjects' side, because our subjects are usually much smaller than the target
+# and the diplomacy window re-checks this while it is open.
+mlsc_has_subject_claim_target_trigger = {
+	any_subject = {
+		any_owned_province = {
+			any_neighbor_province = {
+				exists = owner
+				owner = $TARGET$
+				NOT = { root = { has_claim = prev } }
+			}
+		}
+	}
+}
+
+# Country scope (the overlord), used when the fabrication finishes.
+mlsc_fabrication_still_valid_trigger = {
+	has_variable = mlsc_fab_target
+	exists = var:mlsc_fab_target
+	var:mlsc_fab_target = {
+		NOT = { is_subject_of = root }
+		NOT = { root = { is_subject_of = prev } }
+		any_owned_province = {
+			mlsc_subject_claimable_province_trigger = { OVERLORD = root }
+		}
+	}
+}

@@ -1,0 +1,35 @@
+﻿# Crisis of the Republic (MLDC) - triggers.
+
+# Country scope: a dictator rules this republic under the Crisis of the Republic rules.
+mldc_dictatorship_active_trigger = {
+	has_variable = mldc_dictatorship
+}
+
+# Country scope (root must be the country): the named successor is alive and still serves us.
+mldc_successor_valid_trigger = {
+	has_variable = mldc_successor
+	var:mldc_successor = {
+		is_alive = yes
+		employer = root
+	}
+}
+
+# Character scope, root = the dictator's country: someone who can lead the senate's side
+# in a civil war (never the dictator himself or his named successor).
+mldc_rebel_leader_candidate_trigger = {
+	is_adult = yes
+	is_ruler = no
+	is_mercenary = no
+	trigger_if = {
+		limit = {
+			root = { has_variable = mldc_successor }
+		}
+		NOT = { this = root.var:mldc_successor }
+	}
+}
+
+# Character scope, root = the dictator's country: a disloyal enemy of the regime who can be proscribed.
+mldc_proscription_target_trigger = {
+	mldc_rebel_leader_candidate_trigger = yes
+	loyalty < 33
+}

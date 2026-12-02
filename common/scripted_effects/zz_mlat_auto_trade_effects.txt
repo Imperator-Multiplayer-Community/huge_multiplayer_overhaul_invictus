@@ -26,6 +26,15 @@
 #   - the engine's own can_create_trade_route check (range, free route, access) must pass.
 # AI countries keep the engine's normal trade behaviour.
 #
+# v1.16 (fill every route for commerce):
+#   - grain is imported too;
+#   - after the pass above has run for all automated states, a second pass fills the routes
+#     that are still free with more FOREIGN imports of goods the state already has (a second
+#     unit, or a good it produces). Every foreign route earns commerce, so free routes no
+#     longer stay empty just because the missing goods are not for sale nearby. Same standing
+#     order, same capital rule, own states never used. Own cooldown (mlat_fcd_<good>, a year)
+#     so a cancelled extra route is not re-added every month.
+#
 # v1.13 (Pope's suggestions):
 #   - "Exclude my goods from auto-trade" checkbox (country variable mlat_exclude_own, set from the
 #     import window): step 5 is skipped, and import routes from our own states into our automated
@@ -138,6 +147,59 @@ mlat_auto_trade_effect = {
 		mlat_try_import_effect = { GOOD = jade }
 		mlat_try_import_effect = { GOOD = fruits }
 		mlat_try_import_effect = { GOOD = silphium }
+		mlat_try_import_effect = { GOOD = grain }
+	}
+	# v1.16: second pass, after every state had its chance at goods it is missing.
+	# Fills the routes still free with more foreign imports of goods the state already has
+	# (a second unit, or a good it produces): every foreign route earns commerce.
+	every_country_state = {
+		limit = {
+			is_automated_trading = yes
+			unused_trade_routes >= 1
+		}
+		save_scope_as = mlat_importer
+		mlat_try_fill_effect = { GOOD = salt }
+		mlat_try_fill_effect = { GOOD = iron }
+		mlat_try_fill_effect = { GOOD = horses }
+		mlat_try_fill_effect = { GOOD = wine }
+		mlat_try_fill_effect = { GOOD = wood }
+		mlat_try_fill_effect = { GOOD = amber }
+		mlat_try_fill_effect = { GOOD = stone }
+		mlat_try_fill_effect = { GOOD = fish }
+		mlat_try_fill_effect = { GOOD = spices }
+		mlat_try_fill_effect = { GOOD = elephants }
+		mlat_try_fill_effect = { GOOD = papyrus }
+		mlat_try_fill_effect = { GOOD = cloth }
+		mlat_try_fill_effect = { GOOD = wild_game }
+		mlat_try_fill_effect = { GOOD = precious_metals }
+		mlat_try_fill_effect = { GOOD = steppe_horses }
+		mlat_try_fill_effect = { GOOD = cattle }
+		mlat_try_fill_effect = { GOOD = earthware }
+		mlat_try_fill_effect = { GOOD = dye }
+		mlat_try_fill_effect = { GOOD = fur }
+		mlat_try_fill_effect = { GOOD = olive }
+		mlat_try_fill_effect = { GOOD = leather }
+		mlat_try_fill_effect = { GOOD = base_metals }
+		mlat_try_fill_effect = { GOOD = woad }
+		mlat_try_fill_effect = { GOOD = marble }
+		mlat_try_fill_effect = { GOOD = honey }
+		mlat_try_fill_effect = { GOOD = incense }
+		mlat_try_fill_effect = { GOOD = hemp }
+		mlat_try_fill_effect = { GOOD = vegetables }
+		mlat_try_fill_effect = { GOOD = gems }
+		mlat_try_fill_effect = { GOOD = camel }
+		mlat_try_fill_effect = { GOOD = glass }
+		mlat_try_fill_effect = { GOOD = silk }
+		mlat_try_fill_effect = { GOOD = dates }
+		mlat_try_fill_effect = { GOOD = sugar }
+		mlat_try_fill_effect = { GOOD = cedar }
+		mlat_try_fill_effect = { GOOD = myrrh }
+		mlat_try_fill_effect = { GOOD = cinnabar }
+		mlat_try_fill_effect = { GOOD = lapis }
+		mlat_try_fill_effect = { GOOD = jade }
+		mlat_try_fill_effect = { GOOD = fruits }
+		mlat_try_fill_effect = { GOOD = silphium }
+		mlat_try_fill_effect = { GOOD = grain }
 	}
 }
 
@@ -149,42 +211,7 @@ mlat_try_import_effect = {
 		# (one cheap scan instead of eight full ones when nothing is for sale).
 		if = {
 			limit = { mlat_nearby_foreign_surplus_trigger = { GOOD = $GOOD$ } }
-			# 1. Allies, subjects, overlord
-			if = {
-				limit = { mlat_region_has_exporter_trigger = { GOOD = $GOOD$ TIER = ally } }
-				mlat_import_from_region_effect = { GOOD = $GOOD$ TIER = ally }
-			}
-			else_if = {
-				limit = { mlat_neighbor_has_exporter_trigger = { GOOD = $GOOD$ TIER = ally } }
-				mlat_import_from_neighbor_effect = { GOOD = $GOOD$ TIER = ally }
-			}
-			# 2. Great relations
-			else_if = {
-				limit = { mlat_region_has_exporter_trigger = { GOOD = $GOOD$ TIER = great } }
-				mlat_import_from_region_effect = { GOOD = $GOOD$ TIER = great }
-			}
-			else_if = {
-				limit = { mlat_neighbor_has_exporter_trigger = { GOOD = $GOOD$ TIER = great } }
-				mlat_import_from_neighbor_effect = { GOOD = $GOOD$ TIER = great }
-			}
-			# 3. Good relations
-			else_if = {
-				limit = { mlat_region_has_exporter_trigger = { GOOD = $GOOD$ TIER = good } }
-				mlat_import_from_region_effect = { GOOD = $GOOD$ TIER = good }
-			}
-			else_if = {
-				limit = { mlat_neighbor_has_exporter_trigger = { GOOD = $GOOD$ TIER = good } }
-				mlat_import_from_neighbor_effect = { GOOD = $GOOD$ TIER = good }
-			}
-			# 4. Anyone who does not dislike us
-			else_if = {
-				limit = { mlat_region_has_exporter_trigger = { GOOD = $GOOD$ TIER = neutral } }
-				mlat_import_from_region_effect = { GOOD = $GOOD$ TIER = neutral }
-			}
-			else_if = {
-				limit = { mlat_neighbor_has_exporter_trigger = { GOOD = $GOOD$ TIER = neutral } }
-				mlat_import_from_neighbor_effect = { GOOD = $GOOD$ TIER = neutral }
-			}
+			mlat_foreign_ladder_effect = { GOOD = $GOOD$ CD = cd }
 		}
 		# 5. Our own states (no commerce, but the state still gets the good).
 		# Reached when no AI state nearby sells the good or none of them qualifies.
@@ -201,10 +228,64 @@ mlat_try_import_effect = {
 			root = {
 				random_country_state = {
 					limit = { mlat_own_exporter_trigger = { GOOD = $GOOD$ } }
-					mlat_add_route_effect = { GOOD = $GOOD$ }
+					mlat_add_route_effect = { GOOD = $GOOD$ CD = cd }
 				}
 			}
 		}
+	}
+}
+
+# v1.16. State scope (scope:mlat_importer). Foreign AI sellers only, best standing first,
+# own region before neighbouring regions. CD = cd (import pass) or fcd (fill pass).
+mlat_foreign_ladder_effect = {
+	# 1. Allies, subjects, overlord
+	if = {
+		limit = { mlat_region_has_exporter_trigger = { GOOD = $GOOD$ TIER = ally } }
+		mlat_import_from_region_effect = { GOOD = $GOOD$ TIER = ally CD = $CD$ }
+	}
+	else_if = {
+		limit = { mlat_neighbor_has_exporter_trigger = { GOOD = $GOOD$ TIER = ally } }
+		mlat_import_from_neighbor_effect = { GOOD = $GOOD$ TIER = ally CD = $CD$ }
+	}
+	# 2. Great relations
+	else_if = {
+		limit = { mlat_region_has_exporter_trigger = { GOOD = $GOOD$ TIER = great } }
+		mlat_import_from_region_effect = { GOOD = $GOOD$ TIER = great CD = $CD$ }
+	}
+	else_if = {
+		limit = { mlat_neighbor_has_exporter_trigger = { GOOD = $GOOD$ TIER = great } }
+		mlat_import_from_neighbor_effect = { GOOD = $GOOD$ TIER = great CD = $CD$ }
+	}
+	# 3. Good relations
+	else_if = {
+		limit = { mlat_region_has_exporter_trigger = { GOOD = $GOOD$ TIER = good } }
+		mlat_import_from_region_effect = { GOOD = $GOOD$ TIER = good CD = $CD$ }
+	}
+	else_if = {
+		limit = { mlat_neighbor_has_exporter_trigger = { GOOD = $GOOD$ TIER = good } }
+		mlat_import_from_neighbor_effect = { GOOD = $GOOD$ TIER = good CD = $CD$ }
+	}
+	# 4. Anyone who does not dislike us
+	else_if = {
+		limit = { mlat_region_has_exporter_trigger = { GOOD = $GOOD$ TIER = neutral } }
+		mlat_import_from_region_effect = { GOOD = $GOOD$ TIER = neutral CD = $CD$ }
+	}
+	else_if = {
+		limit = { mlat_neighbor_has_exporter_trigger = { GOOD = $GOOD$ TIER = neutral } }
+		mlat_import_from_neighbor_effect = { GOOD = $GOOD$ TIER = neutral CD = $CD$ }
+	}
+}
+
+# v1.16. State scope (scope:mlat_importer). Fill pass: one more foreign import of a good the
+# state already has (imports or produces). Never from our own states: that earns no commerce
+# and gives no new bonus. At most one new route per good per month.
+mlat_try_fill_effect = {
+	if = {
+		limit = {
+			mlat_fill_wants_good_trigger = { GOOD = $GOOD$ }
+			mlat_nearby_foreign_surplus_trigger = { GOOD = $GOOD$ }
+		}
+		mlat_foreign_ladder_effect = { GOOD = $GOOD$ CD = fcd }
 	}
 }
 
@@ -213,7 +294,7 @@ mlat_import_from_region_effect = {
 	region = {
 		random_region_state = {
 			limit = { mlat_foreign_exporter_trigger = { GOOD = $GOOD$ TIER = $TIER$ } }
-			mlat_add_route_effect = { GOOD = $GOOD$ }
+			mlat_add_route_effect = { GOOD = $GOOD$ CD = $CD$ }
 		}
 	}
 }
@@ -227,7 +308,7 @@ mlat_import_from_neighbor_effect = {
 			}
 			random_region_state = {
 				limit = { mlat_foreign_exporter_trigger = { GOOD = $GOOD$ TIER = $TIER$ } }
-				mlat_add_route_effect = { GOOD = $GOOD$ }
+				mlat_add_route_effect = { GOOD = $GOOD$ CD = $CD$ }
 			}
 		}
 	}
@@ -244,8 +325,9 @@ mlat_add_route_effect = {
 			target = scope:mlat_exporter
 			goods = $GOOD$
 		}
+		# cd = import pass (missing goods), fcd = fill pass (goods the state already has)
 		set_variable = {
-			name = mlat_cd_$GOOD$
+			name = mlat_$CD$_$GOOD$
 			days = 365
 		}
 	}

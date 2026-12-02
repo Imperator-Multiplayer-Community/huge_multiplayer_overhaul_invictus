@@ -1,0 +1,24 @@
+﻿# Crisis of the Republic (MLDC) - modifiers.
+
+# While the dictator rules there are no elections (the term is pushed 100 years away).
+mldc_dictator_rule = {
+	election_term_duration = 100
+	monthly_tyranny = 0.03
+}
+
+# Crisis of the Republic tiers (only one at a time).
+mldc_crisis_calm = {
+	global_citizen_happyness = 0.03
+}
+mldc_crisis_restless = {
+	character_loyalty = -2
+}
+mldc_crisis_seething = {
+	character_loyalty = -4
+	stability_monthly_change = -0.01
+}
+mldc_crisis_brink = {
+	character_loyalty = -8
+	stability_monthly_change = -0.03
+	global_citizen_happyness = -0.05
+}

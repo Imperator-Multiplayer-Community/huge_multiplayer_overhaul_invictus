@@ -1,0 +1,147 @@
+﻿appoint_dictator = {
+
+	on_other_nation = no
+	on_own_nation = yes
+	needs_senate_approval = yes
+	
+	sound = "event:/SFX/UI/Character/Unique/sfx_ui_character_appoint_dictator"
+	
+	potential_trigger = {
+		hidden:scope:target = {
+			employer = scope:actor
+			is_alive = yes
+			is_ruler = yes
+			is_mercenary = no
+			NOT = { employer = { tag = REB } }
+			NOT = { employer = { tag = BAR } }
+		}
+		hidden:scope:actor = {
+			is_republic = yes
+			NOT = {
+				has_variable = dictatorship_enabled
+			}
+			NOT = { has_variable = mldc_dictatorship } # Molon Labe: Crisis of the Republic
+		}
+	}
+	
+	allowed_trigger = {
+		hidden:scope:actor = {
+			can_pay_price = appoint_dictator
+			has_senate_approval > 0.75
+			OR = {
+				war = yes
+				has_civil_war = yes
+			}
+			NOT = {
+				has_variable = dictatorship_enabled
+			}
+		}
+	}
+	
+	effect = {
+		# Molon Labe (Crisis of the Republic): the dictator keeps the republic and its laws,
+		# rules without the senate and without elections, and stays until he restores the
+		# Republic, dies without a named successor, or a civil war decides the matter.
+		# The Invictus ach_dictator_appointed variable is no longer set, so the Invictus
+		# "dictator steps down when the war ends" chain (ip_republic.34 / .23 / .32) never fires.
+		scope:actor = {
+			pay_price = appoint_dictator
+			mldc_start_dictatorship_effect = yes
+			hidden_effect = {
+				trigger_event = { id = mldc.4 }
+			}
+		}
+		custom_tooltip = "mldc_appoint_dictator_effect_tt"
+	}
+	
+}	
+
+unappoint_dictator = {
+
+	on_other_nation = no
+	on_own_nation = yes
+	
+	sound = "event:/SFX/UI/Character/Unique/sfx_ui_character_hold_triumph"
+	
+	potential_trigger = {
+		hidden:scope:target = {
+			employer = scope:actor
+			is_alive = yes
+			is_ruler = yes
+			has_variable = dictator_holding_power
+		}
+		hidden:scope:actor = {
+			is_republic = yes
+			has_variable = dictatorship_enabled
+		}
+	}
+	
+	allowed_trigger = {
+		hidden:scope:actor = {
+			has_variable = dictatorship_enabled
+		}
+		OR = {
+			AND = {
+				scope:target = {
+					popularity < 20
+				}
+				scope:actor = { 
+					stability >= 90
+				}
+			}
+			scope:actor = {
+				NOT = {
+					has_country_modifier = electoral_extension_mod
+				}
+			}
+			scope:target = {
+				custom_tooltip = {
+					text = "not_dictator_any_more"
+					NOT = {
+						has_variable = dictator_holding_power
+					}
+				}
+			}
+		}
+	}
+	
+	effect = {
+		scope:actor = {
+			set_ignore_senate_approval = no
+			hidden_effect = {
+				remove_variable = dictatorship_enabled
+			}
+			if = {
+				limit = {
+					has_country_modifier = electoral_extension_mod
+				}
+				remove_country_modifier = electoral_extension_mod
+			}
+			if = {
+				limit = {
+					has_country_modifier = dictatorial_extension
+				}
+				remove_country_modifier = dictatorial_extension
+			}
+			hidden_effect = {
+				set_variable = {
+					name = ach_dictator_stands_down
+					value = scope:target
+				}
+			}
+			if = {
+				limit = {
+					has_variable = ach_dictator_appointed
+				}
+				remove_variable = ach_dictator_appointed
+			}
+			add_stability = -25
+			add_tyranny = -5
+		}
+		scope:target = {
+			remove_variable = dictator_holding_power
+		}
+		custom_tooltip = "unappoint_dictator_effect_tooltip"
+	}
+	
+}

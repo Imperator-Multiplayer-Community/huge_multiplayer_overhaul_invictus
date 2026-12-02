@@ -1,0 +1,12 @@
+﻿l_english:
+ # Claims through subjects (MLSC), suggested by Pope
+ mlsc_fabricate_claim:0 "Fabricate Claim via Subject"
+ mlsc_not_running_tt:0 "We are not already fabricating a claim through a subject"
+ mlsc_has_target_tt:0 "They own a province we have no claim on that borders one of our subjects"
+ mlsc_effect_tt:0 "In #Y 1 year#! we gain a claim on their most populous province that borders one of our subjects. If no such province is left by then, the political influence is refunded."
+ mlsc.2.t:0 "Claim Fabricated"
+ mlsc.2.desc:0 "Working through [SCOPE.sC('mlsc_subject').GetName], our agents have stirred up old grievances. We now have a claim on [SCOPE.sP('mlsc_province').GetName], held by [SCOPE.sC('mlsc_target').GetName]."
+ mlsc.2.a:0 "Excellent"
+ mlsc.3.t:0 "Fabrication Failed"
+ mlsc.3.desc:0 "Our attempt to fabricate a claim through our subjects came to nothing: no suitable province next to our subjects' lands is left. The political influence we spent is returned."
+ mlsc.3.a:0 "A pity"

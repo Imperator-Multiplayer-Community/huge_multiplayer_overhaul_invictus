@@ -1,0 +1,44 @@
+﻿# Tribal Customs (MLTC): tribes-only check for the governor policy, players only
+# (the AI never picks the policy). Monthly: every territory under the policy in a
+# country that is not a tribe gets mltc_not_a_tribe (40 days, renewed each month);
+# territories that left the policy, or whose country became a tribe, lose it.
+
+monthly_country_pulse = {
+	on_actions = {
+		mltc_tribal_customs_pulse
+	}
+}
+
+mltc_tribal_customs_pulse = {
+	trigger = {
+		is_ai = no
+	}
+	effect = {
+		every_owned_province = {
+			limit = {
+				OR = {
+					governor_policy = mltc_tribal_customs
+					has_province_modifier = mltc_not_a_tribe
+				}
+			}
+			if = {
+				limit = {
+					has_province_modifier = mltc_not_a_tribe
+				}
+				remove_province_modifier = mltc_not_a_tribe
+			}
+			if = {
+				limit = {
+					governor_policy = mltc_tribal_customs
+					owner = {
+						is_tribal = no
+					}
+				}
+				add_province_modifier = {
+					name = mltc_not_a_tribe
+					duration = 40
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,5 @@
+﻿l_english:
+ mlsl_free_the_slaves:0 "Free the Slaves"
+ mlsl_free_the_slaves_desc:0 "Our chieftains release every slave in our lands to live as free tribesmen. Their former owners receive a small payment of silver as compensation."
+ mlsl_has_slaves_tt:0 "There is at least one slave in our provinces"
+ mlsl_free_all_slaves_tt:0 "Every slave in our provinces becomes a #Y tribesman#!"

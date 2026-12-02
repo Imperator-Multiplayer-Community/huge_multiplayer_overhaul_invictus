@@ -1,0 +1,158 @@
+﻿# Crisis of the Republic (MLDC) - the dictator's tools to keep the crisis under control.
+country_decisions = {
+
+	# Buy the senate's patience with political influence.
+	mldc_concessions_to_senate = {
+		potential = {
+			mldc_dictatorship_active_trigger = yes
+		}
+		allow = {
+			has_civil_war = no
+			political_influence >= 100
+			custom_tooltip = {
+				text = mldc_cd_concessions_tt
+				NOT = { has_variable = mldc_cd_concessions }
+			}
+		}
+		effect = {
+			add_political_influence = -100
+			add_tyranny = -3
+			custom_tooltip = mldc_concessions_crisis_tt
+			hidden_effect = {
+				change_variable = {
+					name = mldc_crisis
+					add = -10
+				}
+				mldc_clamp_crisis_effect = yes
+				set_variable = {
+					name = mldc_cd_concessions
+					days = 730
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				var:mldc_crisis < 40
+			}
+		}
+	}
+
+	# Buy the people's favour with gold.
+	mldc_bread_and_games = {
+		potential = {
+			mldc_dictatorship_active_trigger = yes
+		}
+		allow = {
+			has_civil_war = no
+			treasury >= mldc_bread_and_games_cost_svalue
+			custom_tooltip = {
+				text = mldc_cd_bread_and_games_tt
+				NOT = { has_variable = mldc_cd_bread_and_games }
+			}
+		}
+		effect = {
+			add_treasury = {
+				value = mldc_bread_and_games_cost_svalue
+				multiply = -1
+			}
+			current_ruler = {
+				add_popularity = 10
+			}
+			custom_tooltip = mldc_bread_and_games_crisis_tt
+			hidden_effect = {
+				change_variable = {
+					name = mldc_crisis
+					add = -5
+				}
+				mldc_clamp_crisis_effect = yes
+				set_variable = {
+					name = mldc_cd_bread_and_games
+					days = 365
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				var:mldc_crisis < 30
+			}
+		}
+	}
+
+	# Kill the two most powerful disloyal enemies of the regime and seize their wealth.
+	mldc_proscriptions = {
+		potential = {
+			mldc_dictatorship_active_trigger = yes
+		}
+		allow = {
+			has_civil_war = no
+			custom_tooltip = {
+				text = mldc_proscription_target_tt
+				any_character = { mldc_proscription_target_trigger = yes }
+			}
+			custom_tooltip = {
+				text = mldc_cd_proscriptions_tt
+				NOT = { has_variable = mldc_cd_proscriptions }
+			}
+		}
+		effect = {
+			custom_tooltip = mldc_proscriptions_effect_tt
+			add_tyranny = 15
+			add_stability = -5
+			hidden_effect = {
+				ordered_character = {
+					limit = { mldc_proscription_target_trigger = yes }
+					order_by = power_base
+					max = 2
+					check_range_bounds = no
+					save_scope_as = mldc_proscribed
+					root = {
+						add_treasury = scope:mldc_proscribed.wealth
+					}
+					death = {
+						death_reason = death_assassinated
+					}
+				}
+				change_variable = {
+					name = mldc_crisis
+					add = -20
+				}
+				mldc_clamp_crisis_effect = yes
+				set_variable = {
+					name = mldc_cd_proscriptions
+					days = 1825
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				var:mldc_crisis < 70
+			}
+		}
+	}
+
+	# Lay down the dictatorship of one's own free will, like Sulla or Cincinnatus.
+	mldc_restore_republic = {
+		potential = {
+			mldc_dictatorship_active_trigger = yes
+		}
+		allow = {
+			has_civil_war = no
+		}
+		effect = {
+			mldc_restore_republic_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				var:mldc_crisis < 85
+			}
+		}
+	}
+}

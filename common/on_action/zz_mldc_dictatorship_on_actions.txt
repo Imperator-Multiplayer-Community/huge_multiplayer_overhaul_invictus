@@ -1,0 +1,73 @@
+﻿# Crisis of the Republic (MLDC) - on_actions.
+
+# Monthly: move the Crisis of the Republic meter (only countries ruled by a dictator).
+monthly_country_pulse = {
+	on_actions = {
+		mldc_crisis_pulse
+	}
+}
+
+mldc_crisis_pulse = {
+	trigger = {
+		has_variable = mldc_dictatorship
+	}
+	events = {
+		mldc.1
+	}
+}
+
+# New ruler: Invictus and the base game strip the dictator's powers on every ruler change.
+# A day later mldc.7 gives them back to the same dictator or to his named successor,
+# or ends the dictatorship.
+on_ruler_change = {
+	on_actions = {
+		mldc_ruler_change
+	}
+}
+
+mldc_ruler_change = {
+	trigger = {
+		has_variable = mldc_dictatorship
+	}
+	effect = {
+		trigger_event = {
+			id = mldc.7
+			days = 1
+		}
+	}
+}
+
+# Civil war won by the dictator (root = the dictator's country): Republic or crown.
+on_civil_war_won = {
+	on_actions = {
+		mldc_civil_war_won
+	}
+}
+
+mldc_civil_war_won = {
+	trigger = {
+		has_variable = mldc_dictatorship
+	}
+	events = {
+		mldc.5
+	}
+}
+
+# Civil war won by the senate's side (root = the winning rebels, scope:losing_side = the dictator).
+on_civil_war_lost = {
+	on_actions = {
+		mldc_civil_war_lost
+	}
+}
+
+mldc_civil_war_lost = {
+	effect = {
+		if = {
+			limit = { has_variable = mldc_dictatorship }
+			mldc_end_dictatorship_effect = yes
+		}
+	}
+	events = {
+		mldc.6
+	}
+}

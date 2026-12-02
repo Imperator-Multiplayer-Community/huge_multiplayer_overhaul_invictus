@@ -1206,6 +1206,30 @@ base_window = {
 								}
 							}
 
+							# MLSC (suggested by Pope): fabricate a claim on a province bordering one of our subjects
+							margin_widget = {
+								size = { 0 28 }
+								layoutpolicy_horizontal = expanding
+								margin = { 14 0 }
+								margin_right = 7
+								datacontext = "[GetScriptedGui('mlsc_fabricate_claim_via_subject')]"
+								visible = "[And(Not(DiplomaticView.GetTargetCountry.IsBarbarian), ScriptedGui.IsShown(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End))]"
+
+								text_button_square = {
+									size = { 100% 28 }
+									layoutpolicy_horizontal = expanding
+									enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									blockoverride "On_click" {
+										onclick = "[ScriptedGui.Execute(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									}
+									blockoverride "Center_text"
+									{
+										text = "mlsc_fabricate_claim"
+									}
+								}
+							}
+
 
 							vbox = {
 								layoutpolicy_vertical = expanding

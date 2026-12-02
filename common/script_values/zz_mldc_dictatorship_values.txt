@@ -1,0 +1,110 @@
+﻿# Crisis of the Republic (MLDC) - script values (country scope).
+
+# How much the Crisis of the Republic meter (0-100) moves each month while a dictator rules.
+# At 100 the senate's side rises in civil war.
+# v1.15 (toned down for multiplayer): an average dictator should last about two successions.
+# It always rises by at least 0.1 a month; only the decisions bring it down.
+mldc_crisis_monthly_svalue = {
+	# Every month in power wears on the Republic.
+	value = 0.1
+	# Without a war the emergency looks over and the dictatorship looks like tyranny.
+	if = {
+		limit = { war = no }
+		add = 0.1
+	}
+	# Tyranny above 25: up to +0.375 a month at 100 tyranny.
+	if = {
+		limit = { tyranny > 25 }
+		add = {
+			value = tyranny
+			subtract = 25
+			divide = 200
+		}
+	}
+	# Low stability feeds the crisis (up to +1 at 0), high stability calms it (up to -0.4 at 100).
+	if = {
+		limit = { stability < 50 }
+		add = {
+			value = 50
+			subtract = stability
+			divide = 50
+		}
+	}
+	else_if = {
+		limit = { stability > 60 }
+		subtract = {
+			value = stability
+			subtract = 60
+			divide = 100
+		}
+	}
+	# A popular dictator is tolerated, an unpopular one is not.
+	if = {
+		limit = {
+			current_ruler = { popularity >= 75 }
+		}
+		subtract = 0.2
+	}
+	else_if = {
+		limit = {
+			current_ruler = { popularity < 40 }
+		}
+		add = 0.2
+	}
+	# Every disloyal character (loyalty below 33) adds +0.05, up to +0.3.
+	add = {
+		value = 0
+		every_character = {
+			limit = {
+				is_adult = yes
+				is_ruler = no
+				loyalty < 33
+			}
+			add = 0.05
+		}
+		max = 0.3
+	}
+	min = 0.1
+}
+
+# Bread and Games: six months of income, at least 50 gold.
+mldc_bread_and_games_cost_svalue = {
+	value = has_monthly_income
+	multiply = 6
+	min = 50
+}
+
+# States the senate's side takes when the civil war starts: two thirds of the non-capital states
+# times the share of instability (stability 40 -> 40% of them, stability 85 -> 10%), at least one.
+mldc_civil_war_states_svalue = {
+	value = 0
+	every_country_state = {
+		limit = { is_capital_state = no }
+		add = 1
+	}
+	multiply = {
+		value = 100
+		subtract = stability
+	}
+	divide = 150
+	min = 1
+}
+
+# Same for a nation with only its capital state: cities instead of states.
+mldc_civil_war_cities_svalue = {
+	value = num_of_cities
+	subtract = 1
+	multiply = {
+		value = 100
+		subtract = stability
+	}
+	divide = 150
+	min = 1
+}
+
+# The senate's side takes 30% of the treasury with it.
+mldc_rebel_treasury_svalue = {
+	value = treasury
+	multiply = 0.3
+	min = 0
+}

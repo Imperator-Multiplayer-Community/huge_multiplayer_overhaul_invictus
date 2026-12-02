@@ -1,0 +1,18 @@
+﻿# Molon Labe SubMod: Free the Slaves compensation (country scope)
+mlsl_total_slaves_svalue = {
+	value = 0
+	every_owned_province = {
+		add = num_of_slaves
+	}
+}
+
+mlsl_slave_compensation_svalue = {
+	value = mlsl_total_slaves_svalue
+	multiply = 0.1
+	min = 1
+}
+
+mlsl_slave_compensation_negative_svalue = {
+	value = mlsl_slave_compensation_svalue
+	multiply = -1
+}

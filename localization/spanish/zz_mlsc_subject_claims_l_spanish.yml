@@ -1,0 +1,12 @@
+﻿l_spanish:
+ # Claims through subjects (MLSC), suggested by Pope
+ mlsc_fabricate_claim:0 "Fabricar reclamación vía súbdito"
+ mlsc_not_running_tt:0 "No estamos ya fabricando una reclamación a través de un súbdito"
+ mlsc_has_target_tt:0 "Poseen una provincia que no reclamamos y que limita con uno de nuestros súbditos"
+ mlsc_effect_tt:0 "En #Y 1 año#! obtenemos una reclamación sobre su provincia más poblada que limite con uno de nuestros súbditos. Si para entonces no queda ninguna, se devuelve la influencia política."
+ mlsc.2.t:0 "Reclamación fabricada"
+ mlsc.2.desc:0 "A través de [SCOPE.sC('mlsc_subject').GetName], nuestros agentes han avivado viejos agravios. Ahora tenemos una reclamación sobre [SCOPE.sP('mlsc_province').GetName], en manos de [SCOPE.sC('mlsc_target').GetName]."
+ mlsc.2.a:0 "Excelente"
+ mlsc.3.t:0 "Fabricación fallida"
+ mlsc.3.desc:0 "Nuestro intento de fabricar una reclamación a través de nuestros súbditos no ha dado fruto: ya no queda ninguna provincia adecuada junto a sus tierras. Se nos devuelve la influencia política gastada."
+ mlsc.3.a:0 "Una lástima"

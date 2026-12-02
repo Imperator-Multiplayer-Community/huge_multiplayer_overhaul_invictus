@@ -18,6 +18,22 @@ mlat_wants_good_trigger = {
 	NOT = { any_state_province = { trade_goods = $GOOD$ } }
 }
 
+# v1.16. State scope (the importing state), fill pass: it has a free route and already has
+# this good (imports it or produces it). Missing goods are left to the import pass, so its
+# one-year cooldown after a cancelled route still holds.
+mlat_fill_wants_good_trigger = {
+	unused_trade_routes >= 1
+	NOT = { has_variable = mlat_fcd_$GOOD$ }
+	root = { is_trade_goods_allowed = $GOOD$ }
+	OR = {
+		trade_good_imports = {
+			target = $GOOD$
+			value >= 1
+		}
+		any_state_province = { trade_goods = $GOOD$ }
+	}
+}
+
 # State scope (a candidate exporting state): has a spare unit of the good and the engine
 # would allow scope:mlat_importer to import it from here.
 mlat_exporter_base_trigger = {

@@ -1,0 +1,6 @@
+[h2]Version 1.15[/h2]
+[list]
+[*][b]Changed:[/b] Crisis of the Republic toned down for multiplayer, so an average dictatorship lasts about two successions. It now always rises by at least 0.1 a month. Monthly ticks: time in power +0.1, peace +0.1, tyranny above 25 up to +0.375, stability below 50 up to +1, stability above 60 up to -0.4, unpopular/popular ruler +0.2/-0.2, disloyal characters +0.05 each (max +0.3).
+[*][b]Changed:[/b] decisions adjusted to the slower pace: Concessions to the Senate -10 crisis, Bread and Games -5, Proscriptions -20. Name as Successor +3 crisis, heir taking power +10. Higher crisis tiers lower loyalty a bit less (-2/-4/-8).
+[*][b]Changed:[/b] the two disabled "Demand a Line of Succession" inventions now explain why they are locked instead of showing "Always false".
+[/list]

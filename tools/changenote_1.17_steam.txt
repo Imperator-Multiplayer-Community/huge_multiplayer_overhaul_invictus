@@ -1,0 +1,5 @@
+[h2]Version 1.17[/h2]
+[list]
+[*][b]New:[/b] Tribal Customs governor policy. Every territory of the province gets +15% tribesmen desired ratio, so fewer tribesmen promote away to freemen. Only tribal countries benefit: if a country that is not a tribe uses it, the bonus is cancelled from the next month.
+[*][b]New:[/b] Free the Slaves decision for tribes. Every slave in your provinces becomes a tribesman. The only cost is a small compensation to the former owners: 0.1 gold per slave pop, at least 1 gold. It can be taken again whenever you own slaves, and the AI never takes it. Freed tribesmen count towards levy size (slaves don't).
+[/list]

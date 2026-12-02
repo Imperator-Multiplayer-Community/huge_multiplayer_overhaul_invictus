@@ -1,0 +1,5 @@
+﻿# Tribal Customs (MLTC): cancels the policy bonus for countries that are not tribes.
+# Must stay the exact opposite of local_tribesmen_desired_pop_ratio in zz_mltc_governor_policies.txt.
+mltc_not_a_tribe = {
+	local_tribesmen_desired_pop_ratio = -0.15
+}

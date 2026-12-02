@@ -1,0 +1,72 @@
+﻿# Claims through subjects (MLSC) - events.
+# mlsc.1: hidden, one year after the button was used - checks the fabrication can still finish.
+# mlsc.2: success - claim on the target's most populous province bordering one of our subjects.
+# mlsc.3: failed (no such province left, the target is gone, or it became our subject or overlord) -
+#         the 10 political influence is refunded.
+namespace = mlsc
+
+mlsc.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { mlsc_fabrication_still_valid_trigger = yes }
+			trigger_event = { id = mlsc.2 }
+		}
+		else = {
+			trigger_event = { id = mlsc.3 }
+		}
+	}
+}
+
+mlsc.2 = {
+	type = country_event
+	title = mlsc.2.t
+	desc = mlsc.2.desc
+	picture = war_council
+
+	immediate = {
+		var:mlsc_fab_target = {
+			save_scope_as = mlsc_target
+			ordered_owned_province = {
+				limit = {
+					mlsc_subject_claimable_province_trigger = { OVERLORD = root }
+				}
+				order_by = total_population
+				save_scope_as = mlsc_province
+				add_claim = root
+				random_neighbor_province = {
+					limit = {
+						exists = owner
+						owner = { is_subject_of = root }
+					}
+					owner = { save_scope_as = mlsc_subject }
+				}
+			}
+		}
+		remove_variable = mlsc_fab_target
+		# Old Imperator bug: make the new claim show up on the Declare War screen at once.
+		mlhu_refresh_claims_effect = yes
+	}
+
+	option = {
+		name = mlsc.2.a
+	}
+}
+
+mlsc.3 = {
+	type = country_event
+	title = mlsc.3.t
+	desc = mlsc.3.desc
+	picture = throneroom
+
+	immediate = {
+		remove_variable = mlsc_fab_target
+	}
+
+	option = {
+		name = mlsc.3.a
+		add_political_influence = 10
+	}
+}

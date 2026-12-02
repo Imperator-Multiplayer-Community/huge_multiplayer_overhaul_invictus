@@ -1,0 +1,12 @@
+﻿l_french:
+ # Claims through subjects (MLSC), suggested by Pope
+ mlsc_fabricate_claim:0 "Fabriquer une revendication via un sujet"
+ mlsc_not_running_tt:0 "Nous ne fabriquons pas déjà une revendication via un sujet"
+ mlsc_has_target_tt:0 "Ils possèdent une province que nous ne revendiquons pas, voisine de l'un de nos sujets"
+ mlsc_effect_tt:0 "Dans #Y 1 an#!, nous obtenons une revendication sur leur province la plus peuplée voisine de l'un de nos sujets. S'il n'en reste aucune à ce moment-là, l'influence politique est remboursée."
+ mlsc.2.t:0 "Revendication fabriquée"
+ mlsc.2.desc:0 "En passant par [SCOPE.sC('mlsc_subject').GetName], nos agents ont ravivé de vieux griefs. Nous revendiquons désormais [SCOPE.sP('mlsc_province').GetName], détenue par [SCOPE.sC('mlsc_target').GetName]."
+ mlsc.2.a:0 "Excellent"
+ mlsc.3.t:0 "Échec de la fabrication"
+ mlsc.3.desc:0 "Notre tentative de fabriquer une revendication via nos sujets a échoué : il ne reste aucune province adaptée voisine de leurs terres. L'influence politique dépensée nous est rendue."
+ mlsc.3.a:0 "Dommage"

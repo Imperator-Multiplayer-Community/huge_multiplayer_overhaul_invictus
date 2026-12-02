@@ -1,0 +1,40 @@
+﻿# Molon Labe SubMod: Free the Slaves (tribes only)
+# Every slave pop in the nation's provinces becomes a tribesman.
+# The former owners get a small compensation: 0.1 gold per slave pop, at least 1 gold.
+country_decisions = {
+	mlsl_free_the_slaves = {
+		potential = {
+			is_tribal = yes
+			num_of_cities >= 1
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = mlsl_has_slaves_tt
+				any_owned_province = {
+					num_of_slaves >= 1
+				}
+			}
+			treasury >= mlsl_slave_compensation_svalue
+		}
+
+		effect = {
+			# Pay first: the cost is counted from the slaves before they are freed
+			add_treasury = mlsl_slave_compensation_negative_svalue
+			custom_tooltip = mlsl_free_all_slaves_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = { num_of_slaves >= 1 }
+					every_pops_in_province = {
+						limit = { pop_type = slaves }
+						set_pop_type = tribesmen
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

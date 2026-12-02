@@ -1,0 +1,5 @@
+﻿l_french:
+ mlsl_free_the_slaves:0 "Libérer les esclaves"
+ mlsl_free_the_slaves_desc:0 "Nos chefs libèrent tous les esclaves de nos terres, qui vivront désormais en membres libres de la tribu. Leurs anciens maîtres reçoivent une petite somme d'argent en compensation."
+ mlsl_has_slaves_tt:0 "Il y a au moins un esclave dans nos provinces"
+ mlsl_free_all_slaves_tt:0 "Tous les esclaves de nos provinces deviennent des #Y membres de tribu#!"

@@ -1,0 +1,5 @@
+﻿l_german:
+ mlsl_free_the_slaves:0 "Die Sklaven befreien"
+ mlsl_free_the_slaves_desc:0 "Unsere Häuptlinge lassen alle Sklaven in unseren Landen frei, damit sie als freie Stammesangehörige leben. Ihre früheren Besitzer erhalten eine kleine Silberzahlung als Entschädigung."
+ mlsl_has_slaves_tt:0 "In unseren Provinzen gibt es mindestens einen Sklaven"
+ mlsl_free_all_slaves_tt:0 "Alle Sklaven in unseren Provinzen werden zu #Y Stammesangehörigen#!"

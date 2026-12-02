@@ -1,0 +1,12 @@
+﻿l_german:
+ # Claims through subjects (MLSC), suggested by Pope
+ mlsc_fabricate_claim:0 "Anspruch über Untertan fälschen"
+ mlsc_not_running_tt:0 "Wir fälschen nicht bereits einen Anspruch über einen Untertan"
+ mlsc_has_target_tt:0 "Sie besitzen eine Provinz ohne unseren Anspruch, die an einen unserer Untertanen grenzt"
+ mlsc_effect_tt:0 "In #Y 1 Jahr#! erhalten wir einen Anspruch auf ihre bevölkerungsreichste Provinz, die an einen unserer Untertanen grenzt. Gibt es dann keine solche Provinz mehr, wird der politische Einfluss erstattet."
+ mlsc.2.t:0 "Anspruch gefälscht"
+ mlsc.2.desc:0 "Über [SCOPE.sC('mlsc_subject').GetName] haben unsere Agenten alte Streitigkeiten neu entfacht. Wir haben nun einen Anspruch auf [SCOPE.sP('mlsc_province').GetName], im Besitz von [SCOPE.sC('mlsc_target').GetName]."
+ mlsc.2.a:0 "Ausgezeichnet"
+ mlsc.3.t:0 "Fälschung gescheitert"
+ mlsc.3.desc:0 "Unser Versuch, über unsere Untertanen einen Anspruch zu fälschen, ist gescheitert: Es gibt keine geeignete Provinz mehr an ihren Grenzen. Der aufgewendete politische Einfluss wird erstattet."
+ mlsc.3.a:0 "Schade"

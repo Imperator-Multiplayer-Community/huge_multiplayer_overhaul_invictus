@@ -1,0 +1,19 @@
+﻿# Tribal Customs (MLTC) - new governor policy, v1.17.
+# Raises the tribesmen desired pop ratio in every territory of the province,
+# so fewer tribesmen promote away to freemen.
+# Governor policies have no potential/allow trigger, so the "tribes only" rule is
+# enforced by zz_mltc_on_actions.txt: a non-tribal country using this policy gets
+# the mltc_not_a_tribe province modifier, which cancels the bonus.
+
+mltc_tribal_customs = {
+	province = {
+		local_tribesmen_desired_pop_ratio = 0.15
+	}
+
+	# The AI never picks it: too niche, and it keeps AI nations out of the tribes-only check.
+	ai_will_do = {
+		modifier = {
+			factor = 0
+		}
+	}
+}

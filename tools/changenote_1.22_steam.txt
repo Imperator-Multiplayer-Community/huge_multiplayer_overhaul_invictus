@@ -1,0 +1,6 @@
+[h2]Version 1.22[/h2]
+[list]
+[*][b]Unify Your Home Lands:[/b] Call of Kinship no longer costs 40 political influence up front. Starting it swears the [i]Oath of Kinship[/i], a debt that falls due 10 years later: own half your homeland by then and it is forgiven; own a quarter and you pay half (−25% monthly political influence for 5 years); otherwise you pay in full (−25% for 10 years). Abandoning the mission always means paying in full.
+[*][b]Forced client states (asked by Pope):[/b] the war score you need now depends on how big they are: their population as a share of yours, never less than 50%. Half your size or smaller: 50%. Your own size: 100%. A nation bigger than yours can never be forced. The button's tooltip shows the war score needed.
+[*][b]Enforce Peace is back.[/b] The game ties it to the Great Power land rank, which no nation reaches in this mod, so it had disappeared. A scripted [i]Enforce Peace[/i] button now lets Great Powers (6,000+ pops) demand that a nation end a war it leads, if neither they nor any other Great Power take part in it. The nation makes peace (white peace) or refuses, and the Great Power joins the war against it.
+[/list]

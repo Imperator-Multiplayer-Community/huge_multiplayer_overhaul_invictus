@@ -1,0 +1,21 @@
+﻿# Great Power by population (MLGP). No nation reaches the Great Power rank by land in this mod, so a
+# Great Power by population keeps its land rank (normally Major Power, 100-499 territories) and gets
+# this modifier on top: the difference between Great Power (nation_rank_5) and Major Power
+# (nation_rank_4) as set in zz_mlrk_rank_modifiers.txt, mod penalties included. Together they equal
+# the old Great Power rank (-25% commerce, -5% tax, +300% mercenary cost and the vanilla bonuses).
+mlgp_great_power_modifier = {
+	diplomatic_range_modifier = 1
+	change_governor_policy_cost_modifier = -0.2
+	general_loyalty = -2.5
+	admiral_loyalty = -2.5
+	governor_loyalty = -2.5
+	integrate_speed = 0.05
+	monthly_political_influence_modifier = 0.05
+	civil_war_threshold = -0.03
+	war_score_cost = -0.05
+	happiness_for_same_culture_modifier = 0.04
+	monthly_wage_modifier = 0.05
+	global_tax_modifier = -0.05
+	global_commerce_modifier = -0.10
+	recruit_mercenary_cost_modifier = 1
+}

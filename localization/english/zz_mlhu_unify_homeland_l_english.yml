@@ -8,8 +8,8 @@
  mlhu_cooldown_tt: "We will not be able to take this mission again for #Y 20#! years."
 
  mlhu_task_1: "Call of Kinship"
- mlhu_task_1_DESC: "Proclaim to all our kin that we are the rightful protectors of our people, and lay claim to every land where they are the majority. Spreading the word takes a year."
- mlhu_task_1_tt: "We gain a #Y claim#! on every homeland territory we do not own."
+ mlhu_task_1_DESC: "Proclaim to all our kin that we are the rightful protectors of our people, and lay claim to every land of our region where they live. Spreading the word takes a year. It costs nothing now, but we swear an oath to our people that falls due in 10 years."
+ mlhu_task_1_tt: "We gain a #Y claim#! on every homeland territory we do not own, and on every territory of our home region where at least one pop of our primary culture lives."
 
  mlhu_task_2: "Secure the Heartland"
  mlhu_task_2_DESC: "Words are not enough. We must hold a real share of our homeland, and keep it for a year, before others take us seriously."
@@ -40,6 +40,14 @@
  mlhu_heart_of_the_people: "Heart of the People"
  mlhu_kin_under_one_roof: "Kin Under One Roof"
  mlhu_homeland_united: "Homeland United"
+ mlhu_oath_of_kinship: "Oath of Kinship"
+ mlhu_oath_of_kinship_desc: "We have sworn to unite our people. When this oath ends the debt falls due: forgiven if we own half our homeland by then, halved if we own a quarter, paid in full otherwise."
+ mlhu_oath_debt: "Debt of Kinship"
+ mlhu_oath_debt_desc: "We swore to unite our people and did not deliver. Our word is worth less until the debt is paid."
+
+ mlhu_oath_start_tt: "We swear the #Y Oath of Kinship#!: no cost now, but the debt falls due in #Y 10 years#!.\n - Own #Y half#! of our homeland by then: forgiven.\n - Own a #Y quarter#!: we pay half (#R −25% monthly political influence for 5 years#!).\n - Less: we pay in full (#R −25% monthly political influence for 10 years#!)."
+ mlhu_oath_abort_tt: "Abandoning the mission breaks the #Y Oath of Kinship#!: when it falls due we pay it #R in full#!."
+ mlhu_oath_kept_tt: "The debt of the #Y Oath of Kinship#! is forgiven."
 
  mlhu.11.t: "The Call of Kinship"
  mlhu.11.desc: "For a full year our heralds have travelled the roads of our homeland, telling every village and town of our people that we are their rightful protectors. Now the whole region knows our claim."
@@ -62,3 +70,10 @@
  mlhu.17.t: "The Homeland United"
  mlhu.17.desc: "For the first time in memory, our people stand united under one rule. Our ancestors would be proud."
  mlhu.17.a: "Glory to our people!"
+ mlhu.20.t: "The Oath of Kinship"
+ mlhu.20.desc_kept: "Ten years ago we swore to unite our people. Half our homeland now lives under our rule, and our kin say that we have kept our word."
+ mlhu.20.desc_half: "Ten years ago we swore to unite our people. A quarter of our homeland lives under our rule, but no more. Our kin say that we have kept only half our word, and the elders are slow to heed us."
+ mlhu.20.desc_broken: "Ten years ago we swore to unite our people. That oath has not been kept, and our kin no longer believe us. The elders and the great families remember broken promises, and they are slow to heed us."
+ mlhu.20.a: "We kept our word."
+ mlhu.20.b: "We will do better."
+ mlhu.20.c: "Words are cheap; deeds are not."

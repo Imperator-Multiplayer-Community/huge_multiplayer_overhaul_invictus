@@ -1,0 +1,62 @@
+﻿# Enforce Peace (MLEP) - v1.22, button in the diplomacy window. Root = the player, scope:target = the
+# country whose diplomacy window is open. A Great Power (MLGP, 6,000+ pops) demands that the target
+# end a war it leads. The target accepts (white peace) or refuses, and then we join that war against it.
+# Players only on the asking side (the AI never presses buttons); the target may be a player or the AI.
+mlep_enforce_peace = {
+	scope = country
+
+	saved_scopes = {
+		target
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_shown = {
+		is_ai = no
+		has_variable = mlgp_great_power
+		scope:target = {
+			NOT = { this = root }
+			any_current_war = { always = yes }
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = mlep_not_subject_tt
+			scope:target = { is_subject = no }
+		}
+		custom_tooltip = {
+			text = mlep_not_ally_tt
+			NOT = { alliance_with = scope:target }
+			NOT = { war_with = scope:target }
+		}
+		custom_tooltip = {
+			text = mlep_war_tt
+			scope:target = {
+				any_current_war = {
+					mlep_enforceable_war_trigger = { TARGET = scope:target ENFORCER = root }
+				}
+			}
+		}
+		custom_tooltip = {
+			text = mlep_not_pending_tt
+			scope:target = { NOT = { has_variable = mlep_pending } }
+		}
+	}
+
+	effect = {
+		custom_tooltip = mlep_effect_tt
+		hidden_effect = {
+			save_scope_as = mlep_enforcer
+			scope:target = {
+				set_variable = {
+					name = mlep_pending
+					days = 30
+				}
+				trigger_event = { id = mlep.1 }
+			}
+		}
+	}
+}

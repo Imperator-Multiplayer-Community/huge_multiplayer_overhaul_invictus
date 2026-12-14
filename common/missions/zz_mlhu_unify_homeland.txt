@@ -8,6 +8,8 @@
 # v1.12: one tree or the other - hidden once the nation has started an Invictus mission tree.
 # Progress is measured by a monthly event (mlhu.1) instead of list triggers inside the tasks, and
 # every reward is given by an event (mlhu.11-17). The first four tasks take a year each.
+# v1.22: Call of Kinship costs no political influence up front: it swears the Oath of Kinship, a debt
+# settled 10 years later by event mlhu.20 (see mlhu_swear_oath_effect).
 
 mlhu_unify_homeland = {
 	header = "mission_image_general"
@@ -88,6 +90,10 @@ mlhu_unify_homeland = {
 
 	on_abort = {
 		custom_tooltip = mlhu_cooldown_tt
+		if = {
+			limit = { has_variable = mlhu_oath_sworn }
+			custom_tooltip = mlhu_oath_abort_tt
+		}
 		hidden_effect = {
 			mlhu_clear_progress_effect = yes
 		}
@@ -105,16 +111,18 @@ mlhu_unify_homeland = {
 	}
 
 	# 1. Call of Kinship (1 year) - claim every homeland territory we don't hold
+	# v1.22: no political influence up front. Starting it swears the Oath of Kinship, a debt that falls
+	# due after 10 years (event mlhu.20): forgiven if we own half the homeland by then, halved if we own
+	# a quarter, paid in full otherwise (and always in full if we abandoned the mission).
 	mlhu_task_1 = {
 		icon = task_political
 		duration = 365
 
-		allow = {
-			political_influence >= 40
-		}
-
 		on_start = {
-			add_political_influence = -40
+			custom_tooltip = mlhu_oath_start_tt
+			hidden_effect = {
+				mlhu_swear_oath_effect = yes
+			}
 		}
 
 		on_completion = {

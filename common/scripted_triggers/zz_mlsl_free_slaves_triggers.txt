@@ -1,0 +1,21 @@
+﻿# Molon Labe SubMod: Free the Slaves / Adopt into the Kin
+# Pop scope. Needs scope:mlsl_slave_province (the province the pop lives in) saved beforehand.
+# True for a slave of the owner's primary culture, or of a culture adopted into the kin.
+mlsl_is_kin_slave_trigger = {
+	pop_type = slaves
+	OR = {
+		pop_culture = scope:mlsl_slave_province.owner.culture
+		AND = {
+			save_temporary_scope_as = mlsl_slave_pop
+			scope:mlsl_slave_province.owner = {
+				any_country_culture = {
+					has_country_culture_modifier = mlsl_adopted_kin
+					save_temporary_scope_as = mlsl_kin_culture
+					scope:mlsl_slave_pop = {
+						pop_culture = scope:mlsl_kin_culture.culture
+					}
+				}
+			}
+		}
+	}
+}

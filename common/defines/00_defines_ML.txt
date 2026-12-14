@@ -6,3 +6,9 @@ NDiplomacy = {
 	TRUCE_YEARS = 5 # every truce starts at 5 years (vanilla 3); script (zz_mltr) lengthens it by game date and nation rank
 	SCALED_TRUCE_YEARS = 0 # no extra years scaled by warscore (vanilla 5)
 }
+
+NCountry = {
+	# MLGP: no nation reaches Great Power by land (vanilla 500 territories). Great Power status comes
+	# from population instead: 6,000 pops (common/scripted_triggers/zz_mlgp_great_power_triggers.txt).
+	RANK_MAJOR_POWER = 100000
+}

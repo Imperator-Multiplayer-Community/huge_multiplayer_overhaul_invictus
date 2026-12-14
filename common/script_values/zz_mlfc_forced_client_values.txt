@@ -1,0 +1,11 @@
+﻿# Forced client state (MLFC) - v1.22, asked by Pope: the war score a forced client state costs.
+# Country scope = the player using the button; scope:target = the beaten player.
+# Their population as a share of ours, never less than 50%:
+#   half our size or smaller -> 50%   |   three quarters -> 75%   |   our size -> 100%
+#   bigger than us -> over 100%, which no war score reaches: they cannot be forced at all.
+mlfc_client_war_score_cost = {
+	value = scope:target.country_population
+	multiply = 100
+	divide = country_population
+	min = 50
+}

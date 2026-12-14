@@ -1,0 +1,130 @@
+﻿# Forced client state (MLFC) - effects.
+
+# ROOT forces $TARGET$ to become its forced client state. Country scope (ROOT).
+mlfc_force_client_effect = {
+	save_scope_as = mlfc_overlord
+	$TARGET$ = { save_scope_as = mlfc_client }
+	# The client's part in the war ends: a white peace if it leads its side, otherwise it leaves the war.
+	every_current_war = {
+		limit = {
+			any_war_participant = { this = scope:mlfc_client }
+		}
+		if = {
+			limit = { is_war_leader = scope:mlfc_client }
+			force_white_peace = THIS
+		}
+		else = {
+			remove_from_war = scope:mlfc_client
+		}
+	}
+	scope:mlfc_client = {
+		# A subject cannot have subjects of its own
+		every_subject = {
+			save_scope_as = mlfc_old_subject
+			scope:mlfc_client = { release_subject = scope:mlfc_old_subject }
+		}
+		set_variable = mlfc_being_forced
+	}
+	make_subject = {
+		target = scope:mlfc_client
+		type = mlfc_forced_client
+	}
+	scope:mlfc_client = {
+		set_variable = {
+			name = mlfc_overlord
+			value = scope:mlfc_overlord
+		}
+		if = {
+			limit = { has_variable = mlfc_bid_used }
+			remove_variable = mlfc_bid_used
+		}
+		if = {
+			limit = { has_variable = mlfc_bid_failed }
+			remove_variable = mlfc_bid_failed
+		}
+		trigger_event = { id = mlfc.1 }
+	}
+	set_variable = {
+		name = mlfc_new_client
+		value = scope:mlfc_client
+		days = 30
+	}
+	# Overlords of forced client states may not hold alliances: 30 days' grace starts now.
+	mlgp_start_alliance_grace_effect = yes
+	trigger_event = { id = mlfc.2 }
+}
+
+# Monthly check of a forced client state (country scope = the client), by mlfc_client_pulse.
+# Its one independence war: under way (war with the overlord) -> mlfc_bid_used; over while it is still
+# the overlord's subject -> mlfc_bid_failed (no new bid, the overlord may annex it).
+mlfc_client_check_effect = {
+	if = {
+		limit = { NOT = { exists = var:mlfc_overlord } }
+		mlfc_clear_client_effect = yes
+	}
+	else_if = {
+		limit = { war_with = var:mlfc_overlord }
+		if = {
+			limit = { NOT = { has_variable = mlfc_bid_used } }
+			set_variable = mlfc_bid_used
+		}
+	}
+	else_if = {
+		limit = { is_subject_of = var:mlfc_overlord }
+		if = {
+			limit = {
+				has_variable = mlfc_bid_used
+				NOT = { has_variable = mlfc_bid_failed }
+			}
+			set_variable = mlfc_bid_failed
+			if = {
+				limit = { is_ai = no }
+				trigger_event = { id = mlfc.3 }
+			}
+			save_scope_as = mlfc_client
+			var:mlfc_overlord = {
+				if = {
+					limit = { is_ai = no }
+					set_variable = {
+						name = mlfc_failed_client
+						value = scope:mlfc_client
+						days = 30
+					}
+					trigger_event = { id = mlfc.4 }
+				}
+			}
+		}
+	}
+	else = {
+		# Free again: it won its independence war, or its overlord let it go.
+		set_variable = {
+			name = mlfc_former_overlord
+			value = var:mlfc_overlord
+			days = 30
+		}
+		if = {
+			limit = { is_ai = no }
+			trigger_event = { id = mlfc.5 }
+		}
+		mlfc_clear_client_effect = yes
+	}
+}
+
+mlfc_clear_client_effect = {
+	if = {
+		limit = { has_variable = mlfc_being_forced }
+		remove_variable = mlfc_being_forced
+	}
+	if = {
+		limit = { has_variable = mlfc_overlord }
+		remove_variable = mlfc_overlord
+	}
+	if = {
+		limit = { has_variable = mlfc_bid_used }
+		remove_variable = mlfc_bid_used
+	}
+	if = {
+		limit = { has_variable = mlfc_bid_failed }
+		remove_variable = mlfc_bid_failed
+	}
+}

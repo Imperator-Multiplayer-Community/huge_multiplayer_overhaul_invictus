@@ -1,0 +1,139 @@
+﻿# Enforce Peace (MLEP) - v1.22, events.
+# mlep.1: the target is told to make peace (accept: white peace; refuse: the Great Power joins against it).
+# mlep.2 / mlep.3: the Great Power hears the answer.
+namespace = mlep
+
+mlep.1 = {
+	type = country_event
+	title = mlep.1.t
+	desc = mlep.1.desc
+	picture = council_country
+
+	trigger = {
+		exists = scope:mlep_enforcer
+		any_current_war = {
+			mlep_enforceable_war_trigger = { TARGET = root ENFORCER = scope:mlep_enforcer }
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			save_scope_as = mlep_target
+			# One enemy leader, for the text
+			random_current_war = {
+				limit = {
+					mlep_enforceable_war_trigger = { TARGET = root ENFORCER = scope:mlep_enforcer }
+				}
+				save_scope_as = mlep_war
+				if = {
+					limit = { any_war_attacker = { this = root } }
+					every_war_defender = {
+						save_scope_as = mlep_candidate
+						if = {
+							limit = { scope:mlep_war = { is_war_leader = scope:mlep_candidate } }
+							save_scope_as = mlep_enemy
+						}
+					}
+				}
+				else = {
+					every_war_attacker = {
+						save_scope_as = mlep_candidate
+						if = {
+							limit = { scope:mlep_war = { is_war_leader = scope:mlep_candidate } }
+							save_scope_as = mlep_enemy
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Accept: every war it may be forced out of ends in a white peace
+	option = {
+		name = mlep.1.a
+		custom_tooltip = mlep_accept_tt
+		hidden_effect = {
+			every_current_war = {
+				limit = {
+					mlep_enforceable_war_trigger = { TARGET = root ENFORCER = scope:mlep_enforcer }
+				}
+				force_white_peace = THIS
+			}
+			scope:mlep_enforcer = { trigger_event = { id = mlep.2 } }
+		}
+		ai_chance = {
+			factor = 1
+			# A nation bigger than the Great Power is not easily cowed
+			modifier = {
+				factor = 0.25
+				country_population > scope:mlep_enforcer.country_population
+			}
+		}
+	}
+
+	# Refuse: the Great Power joins those wars on the other side
+	option = {
+		name = mlep.1.b
+		custom_tooltip = mlep_refuse_tt
+		hidden_effect = {
+			every_current_war = {
+				limit = {
+					mlep_enforceable_war_trigger = { TARGET = root ENFORCER = scope:mlep_enforcer }
+				}
+				if = {
+					limit = { any_war_attacker = { this = root } }
+					scope:mlep_enforcer = {
+						add_to_war = {
+							target = PREV
+							attacker = no
+							leader = no
+						}
+					}
+				}
+				else = {
+					scope:mlep_enforcer = {
+						add_to_war = {
+							target = PREV
+							attacker = yes
+							leader = no
+						}
+					}
+				}
+			}
+			scope:mlep_enforcer = { trigger_event = { id = mlep.3 } }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			remove_variable = mlep_pending
+		}
+	}
+}
+
+# The Great Power: they accepted
+mlep.2 = {
+	type = country_event
+	title = mlep.2.t
+	desc = mlep.2.desc
+	picture = council_country
+
+	option = {
+		name = mlep.2.a
+	}
+}
+
+# The Great Power: they refused, we are now at war with them
+mlep.3 = {
+	type = country_event
+	title = mlep.3.t
+	desc = mlep.3.desc
+	picture = council_country
+
+	option = {
+		name = mlep.3.a
+	}
+}

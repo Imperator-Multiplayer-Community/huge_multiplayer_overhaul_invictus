@@ -1,0 +1,5 @@
+[h2]Version 1.21[/h2]
+[list]
+[*][b]Changed:[/b] Great Powers (6,000 pops or more) can ally anyone again, other Great Powers and smaller nations included. Their alliances are no longer dissolved.
+[*]Only the overlord of a forced client state is still barred from alliances: they end after 30 days' warning (your player allies are told too), and any alliance made later is dissolved at the next monthly check.
+[/list]

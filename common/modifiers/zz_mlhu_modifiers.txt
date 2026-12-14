@@ -21,3 +21,12 @@ mlhu_homeland_united = {
 	diplomatic_reputation = 1
 	land_morale_modifier = 0.05
 }
+
+# v1.22 - Oath of Kinship (see mlhu_swear_oath_effect)
+# Reminder while the oath runs (no effect of its own; the debt falls due when it ends).
+mlhu_oath_of_kinship = {
+}
+# The debt: 5 years (half) or 10 years (in full).
+mlhu_oath_debt = {
+	monthly_political_influence_modifier = -0.25
+}

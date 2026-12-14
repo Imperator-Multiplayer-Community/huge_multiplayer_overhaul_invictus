@@ -1,0 +1,410 @@
+﻿# Forced client state (MLFC) - triggers. ROOT = the player using the button, $TARGET$ = the beaten player.
+
+# We lead our side in a war against them.
+mlfc_leading_war_against_trigger = {
+	any_current_war = {
+		is_war_leader = ROOT
+		OR = {
+			AND = {
+				any_war_attacker = { this = ROOT }
+				any_war_defender = { this = $TARGET$ }
+			}
+			AND = {
+				any_war_defender = { this = ROOT }
+				any_war_attacker = { this = $TARGET$ }
+			}
+		}
+	}
+}
+
+# ... and our war score in that war is at least what they are worth (v1.22, asked by Pope):
+# mlfc_client_war_score_cost, their population as a share of ours, never less than 50%. A nation bigger
+# than us costs over 100% and can never be forced. Checked in 1% steps (a war score cannot be compared
+# with a script value directly). Needs scope:target (the button saves it).
+mlfc_winning_war_against_trigger = {
+	any_current_war = {
+		is_war_leader = ROOT
+		OR = {
+			AND = {
+				any_war_attacker = { this = ROOT }
+				any_war_defender = { this = $TARGET$ }
+			}
+			AND = {
+				any_war_defender = { this = ROOT }
+				any_war_attacker = { this = $TARGET$ }
+			}
+		}
+		OR = {
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 50 }
+				war_score = {
+					target = ROOT
+					value >= 50
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 51 }
+				war_score = {
+					target = ROOT
+					value >= 51
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 52 }
+				war_score = {
+					target = ROOT
+					value >= 52
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 53 }
+				war_score = {
+					target = ROOT
+					value >= 53
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 54 }
+				war_score = {
+					target = ROOT
+					value >= 54
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 55 }
+				war_score = {
+					target = ROOT
+					value >= 55
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 56 }
+				war_score = {
+					target = ROOT
+					value >= 56
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 57 }
+				war_score = {
+					target = ROOT
+					value >= 57
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 58 }
+				war_score = {
+					target = ROOT
+					value >= 58
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 59 }
+				war_score = {
+					target = ROOT
+					value >= 59
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 60 }
+				war_score = {
+					target = ROOT
+					value >= 60
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 61 }
+				war_score = {
+					target = ROOT
+					value >= 61
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 62 }
+				war_score = {
+					target = ROOT
+					value >= 62
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 63 }
+				war_score = {
+					target = ROOT
+					value >= 63
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 64 }
+				war_score = {
+					target = ROOT
+					value >= 64
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 65 }
+				war_score = {
+					target = ROOT
+					value >= 65
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 66 }
+				war_score = {
+					target = ROOT
+					value >= 66
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 67 }
+				war_score = {
+					target = ROOT
+					value >= 67
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 68 }
+				war_score = {
+					target = ROOT
+					value >= 68
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 69 }
+				war_score = {
+					target = ROOT
+					value >= 69
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 70 }
+				war_score = {
+					target = ROOT
+					value >= 70
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 71 }
+				war_score = {
+					target = ROOT
+					value >= 71
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 72 }
+				war_score = {
+					target = ROOT
+					value >= 72
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 73 }
+				war_score = {
+					target = ROOT
+					value >= 73
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 74 }
+				war_score = {
+					target = ROOT
+					value >= 74
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 75 }
+				war_score = {
+					target = ROOT
+					value >= 75
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 76 }
+				war_score = {
+					target = ROOT
+					value >= 76
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 77 }
+				war_score = {
+					target = ROOT
+					value >= 77
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 78 }
+				war_score = {
+					target = ROOT
+					value >= 78
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 79 }
+				war_score = {
+					target = ROOT
+					value >= 79
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 80 }
+				war_score = {
+					target = ROOT
+					value >= 80
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 81 }
+				war_score = {
+					target = ROOT
+					value >= 81
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 82 }
+				war_score = {
+					target = ROOT
+					value >= 82
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 83 }
+				war_score = {
+					target = ROOT
+					value >= 83
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 84 }
+				war_score = {
+					target = ROOT
+					value >= 84
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 85 }
+				war_score = {
+					target = ROOT
+					value >= 85
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 86 }
+				war_score = {
+					target = ROOT
+					value >= 86
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 87 }
+				war_score = {
+					target = ROOT
+					value >= 87
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 88 }
+				war_score = {
+					target = ROOT
+					value >= 88
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 89 }
+				war_score = {
+					target = ROOT
+					value >= 89
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 90 }
+				war_score = {
+					target = ROOT
+					value >= 90
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 91 }
+				war_score = {
+					target = ROOT
+					value >= 91
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 92 }
+				war_score = {
+					target = ROOT
+					value >= 92
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 93 }
+				war_score = {
+					target = ROOT
+					value >= 93
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 94 }
+				war_score = {
+					target = ROOT
+					value >= 94
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 95 }
+				war_score = {
+					target = ROOT
+					value >= 95
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 96 }
+				war_score = {
+					target = ROOT
+					value >= 96
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 97 }
+				war_score = {
+					target = ROOT
+					value >= 97
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 98 }
+				war_score = {
+					target = ROOT
+					value >= 98
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 99 }
+				war_score = {
+					target = ROOT
+					value >= 99
+				}
+			}
+			AND = {
+				ROOT = { mlfc_client_war_score_cost <= 100 }
+				war_score = {
+					target = ROOT
+					value >= 100
+				}
+			}
+		}
+	}
+}
+
+# They are no bigger than us (v1.22): a forced client state may cost at most 100% war score.
+mlfc_not_too_big_trigger = {
+	mlfc_client_war_score_cost <= 100
+}
+
+# We occupy their capital.
+mlfc_holds_capital_trigger = {
+	$TARGET$ = {
+		exists = capital_scope
+		capital_scope = { controller = ROOT }
+	}
+}

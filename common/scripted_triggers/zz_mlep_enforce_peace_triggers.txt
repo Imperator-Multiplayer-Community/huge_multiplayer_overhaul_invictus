@@ -1,0 +1,11 @@
+﻿# Enforce Peace (MLEP) - v1.22. The game's own Enforce Peace is hard-coded to the Great Power land rank
+# (500 territories), which no nation reaches in this mod since Great Power status comes from population
+# (MLGP, v1.20). This scripted version brings it back for those Great Powers.
+
+# War scope. A war $ENFORCER$ may enforce peace on: $TARGET$ leads its side, $ENFORCER$ takes no part
+# in it, and no Great Power takes part in it ("a war which does not involve another powerful nation").
+mlep_enforceable_war_trigger = {
+	is_war_leader = $TARGET$
+	NOT = { any_war_participant = { this = $ENFORCER$ } }
+	NOT = { any_war_participant = { has_variable = mlgp_great_power } }
+}

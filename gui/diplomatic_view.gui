@@ -1230,6 +1230,78 @@ base_window = {
 								}
 							}
 
+							# MLFC (v1.20, suggested by Krook): make a beaten player our forced client state
+							margin_widget = {
+								size = { 0 28 }
+								layoutpolicy_horizontal = expanding
+								margin = { 14 0 }
+								margin_right = 7
+								datacontext = "[GetScriptedGui('mlfc_force_client_state')]"
+								visible = "[ScriptedGui.IsShown(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+
+								text_button_square = {
+									size = { 100% 28 }
+									layoutpolicy_horizontal = expanding
+									enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									blockoverride "On_click" {
+										onclick = "[ScriptedGui.Execute(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									}
+									blockoverride "Center_text"
+									{
+										text = "mlfc_force_client"
+									}
+								}
+							}
+
+							# MLFC (v1.20): annex a forced client state that lost its one independence war
+							margin_widget = {
+								size = { 0 28 }
+								layoutpolicy_horizontal = expanding
+								margin = { 14 0 }
+								margin_right = 7
+								datacontext = "[GetScriptedGui('mlfc_annex_client_state')]"
+								visible = "[ScriptedGui.IsShown(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+
+								text_button_square = {
+									size = { 100% 28 }
+									layoutpolicy_horizontal = expanding
+									enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									blockoverride "On_click" {
+										onclick = "[ScriptedGui.Execute(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									}
+									blockoverride "Center_text"
+									{
+										text = "mlfc_annex_client"
+									}
+								}
+							}
+
+							# MLEP (v1.22): Enforce Peace for Great Powers by population (the game's own button needs the land rank)
+							margin_widget = {
+								size = { 0 28 }
+								layoutpolicy_horizontal = expanding
+								margin = { 14 0 }
+								margin_right = 7
+								datacontext = "[GetScriptedGui('mlep_enforce_peace')]"
+								visible = "[ScriptedGui.IsShown(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+
+								text_button_square = {
+									size = { 100% 28 }
+									layoutpolicy_horizontal = expanding
+									enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									blockoverride "On_click" {
+										onclick = "[ScriptedGui.Execute(GuiScope.SetRoot( Player.MakeScope ).AddScope('target', DiplomaticView.GetTargetCountry.MakeScope ).End)]"
+									}
+									blockoverride "Center_text"
+									{
+										text = "mlep_enforce_peace"
+									}
+								}
+							}
+
 
 							vbox = {
 								layoutpolicy_vertical = expanding

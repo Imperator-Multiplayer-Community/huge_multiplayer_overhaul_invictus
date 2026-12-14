@@ -1,0 +1,95 @@
+﻿# Forced client state (MLFC) - events (players only).
+# mlfc.1: we were made a forced client state (client). mlfc.2: we made one (overlord).
+# mlfc.3: our independence war failed (client). mlfc.4: their independence war failed, we may annex (overlord).
+# mlfc.5: we are free again (client).
+namespace = mlfc
+
+mlfc.1 = {
+	type = country_event
+	title = mlfc.1.t
+	desc = mlfc.1.desc
+	picture = diadochi_surrender_general
+
+	immediate = {
+		if = {
+			limit = { exists = var:mlfc_overlord }
+			var:mlfc_overlord = { save_scope_as = mlfc_overlord }
+		}
+	}
+
+	option = {
+		name = mlfc.1.a
+	}
+}
+
+mlfc.2 = {
+	type = country_event
+	title = mlfc.2.t
+	desc = mlfc.2.desc
+	picture = diadochi_surrender_general
+
+	immediate = {
+		if = {
+			limit = { exists = var:mlfc_new_client }
+			var:mlfc_new_client = { save_scope_as = mlfc_client }
+		}
+	}
+
+	option = {
+		name = mlfc.2.a
+	}
+}
+
+mlfc.3 = {
+	type = country_event
+	title = mlfc.3.t
+	desc = mlfc.3.desc
+	picture = war_council
+
+	immediate = {
+		if = {
+			limit = { exists = var:mlfc_overlord }
+			var:mlfc_overlord = { save_scope_as = mlfc_overlord }
+		}
+	}
+
+	option = {
+		name = mlfc.3.a
+	}
+}
+
+mlfc.4 = {
+	type = country_event
+	title = mlfc.4.t
+	desc = mlfc.4.desc
+	picture = throneroom
+
+	immediate = {
+		if = {
+			limit = { exists = var:mlfc_failed_client }
+			var:mlfc_failed_client = { save_scope_as = mlfc_client }
+		}
+	}
+
+	option = {
+		name = mlfc.4.a
+	}
+}
+
+mlfc.5 = {
+	type = country_event
+	title = mlfc.5.t
+	desc = mlfc.5.desc
+	picture = council_country
+
+	immediate = {
+		if = {
+			limit = { exists = var:mlfc_former_overlord }
+			var:mlfc_former_overlord = { save_scope_as = mlfc_overlord }
+		}
+	}
+
+	option = {
+		name = mlfc.5.a
+	}
+}

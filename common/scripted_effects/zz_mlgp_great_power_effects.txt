@@ -1,0 +1,95 @@
+﻿# Great Power by population (MLGP) - effects. Country scope. Run monthly by mlgp_monthly_pulse.
+
+# Gains or loses Great Power status by population.
+mlgp_update_status_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = mlgp_great_power }
+			mlgp_reaches_great_power_trigger = yes
+		}
+		set_variable = mlgp_great_power
+		add_country_modifier = {
+			name = mlgp_great_power_modifier
+			duration = -1
+		}
+		if = {
+			limit = { is_ai = no }
+			trigger_event = { id = mlgp.1 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = mlgp_great_power
+			mlgp_keeps_great_power_trigger = no
+		}
+		remove_variable = mlgp_great_power
+		remove_country_modifier = mlgp_great_power_modifier
+		if = {
+			limit = { is_ai = no }
+			trigger_event = { id = mlgp.2 }
+		}
+	}
+}
+
+# The alliance ban (overlords of forced client states) starts: 30 days' grace, and every player ally is told (mlgp.3).
+mlgp_start_alliance_grace_effect = {
+	if = {
+		limit = { NOT = { has_variable = mlgp_alliance_warned } }
+		set_variable = mlgp_alliance_warned
+		set_variable = {
+			name = mlgp_alliance_grace
+			days = 30
+		}
+		every_allied_country = {
+			limit = { is_ai = no }
+			set_variable = {
+				name = mlgp_partner
+				value = ROOT
+				days = 30
+			}
+			trigger_event = { id = mlgp.3 }
+		}
+	}
+}
+
+# Overlords of forced client states may not hold alliances (Great Powers may). After the 30 days'
+# grace, every alliance is dissolved; alliances made later are dissolved at the next monthly pulse.
+mlgp_alliance_ban_effect = {
+	if = {
+		limit = { mlgp_alliance_banned_trigger = no }
+		if = {
+			limit = { has_variable = mlgp_alliance_warned }
+			remove_variable = mlgp_alliance_warned
+		}
+		if = {
+			limit = { has_variable = mlgp_alliance_grace }
+			remove_variable = mlgp_alliance_grace
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_variable = mlgp_alliance_warned } }
+		mlgp_start_alliance_grace_effect = yes
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = mlgp_alliance_grace }
+			any_allied_country = { always = yes }
+		}
+		if = {
+			limit = { is_ai = no }
+			trigger_event = { id = mlgp.5 }
+		}
+		every_allied_country = {
+			if = {
+				limit = { is_ai = no }
+				set_variable = {
+					name = mlgp_partner
+					value = ROOT
+					days = 30
+				}
+				trigger_event = { id = mlgp.4 }
+			}
+			break_alliance = ROOT
+		}
+	}
+}

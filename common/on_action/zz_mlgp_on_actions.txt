@@ -1,0 +1,32 @@
+﻿# Great Power by population (MLGP) and the alliance ban for overlords of forced client states (MLFC). Monthly; the trigger skips almost every nation at once.
+monthly_country_pulse = {
+	on_actions = {
+		mlgp_monthly_pulse
+		mlfc_client_pulse
+	}
+}
+
+mlgp_monthly_pulse = {
+	trigger = {
+		OR = {
+			has_variable = mlgp_great_power
+			has_variable = mlgp_alliance_warned
+			country_population >= 5700
+			any_subject = { is_subject_type = mlfc_forced_client }
+		}
+	}
+	effect = {
+		mlgp_update_status_effect = yes
+		mlgp_alliance_ban_effect = yes
+	}
+}
+
+# Forced client states (MLFC): tracks their one independence war.
+mlfc_client_pulse = {
+	trigger = {
+		has_variable = mlfc_overlord
+	}
+	effect = {
+		mlfc_client_check_effect = yes
+	}
+}

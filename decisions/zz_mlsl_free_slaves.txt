@@ -1,6 +1,7 @@
 ﻿# Molon Labe SubMod: Free the Slaves (tribes only)
-# Every slave pop in the nation's provinces becomes a tribesman.
-# The former owners get a small compensation: 0.1 gold per slave pop, at least 1 gold.
+# Slaves of our own primary culture, and of every culture adopted into the kin
+# (Adopt into the Kin culture decision), become tribesmen. Other slaves stay slaves.
+# The former owners get a small compensation: 0.1 gold per freed slave pop, at least 1 gold.
 country_decisions = {
 	mlsl_free_the_slaves = {
 		potential = {
@@ -13,6 +14,10 @@ country_decisions = {
 				text = mlsl_has_slaves_tt
 				any_owned_province = {
 					num_of_slaves >= 1
+					save_temporary_scope_as = mlsl_slave_province
+					any_pops_in_province = {
+						mlsl_is_kin_slave_trigger = yes
+					}
 				}
 			}
 			treasury >= mlsl_slave_compensation_svalue
@@ -25,8 +30,9 @@ country_decisions = {
 			hidden_effect = {
 				every_owned_province = {
 					limit = { num_of_slaves >= 1 }
+					save_temporary_scope_as = mlsl_slave_province
 					every_pops_in_province = {
-						limit = { pop_type = slaves }
+						limit = { mlsl_is_kin_slave_trigger = yes }
 						set_pop_type = tribesmen
 					}
 				}

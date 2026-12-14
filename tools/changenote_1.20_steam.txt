@@ -1,0 +1,10 @@
+[h2]Version 1.20[/h2]
+[list]
+[*][b]New: Great Powers by population[/b] (suggested by Krook). No nation becomes a Great Power by land any more (500 territories in the base game). An independent nation with [b]6,000 pops[/b] or more becomes a Great Power instead. It keeps its land rank (usually Major Power) and gets a [i]Great Power[/i] modifier that brings it up to the old Great Power bonuses and burdens. It loses the status below 5,700 pops.
+[*]Great Powers may not hold alliances. When a nation becomes one, its alliances end after 30 days' warning, and any alliance made later is dissolved at the next monthly check. Players and their player allies get an event at each step.
+[*][b]New: Forced client states[/b] (suggested by Krook). In an enemy player's diplomacy window, [i]Force Client State[/i] works when you lead your side in a war against them, have at least 50% war score in that war and occupy their capital. They become your forced client state instead of being destroyed. If they lead their side the war ends in a white peace, otherwise they leave it, and their own subjects are released.
+[*]A forced client state pays like a client state, joins your wars and costs no diplomatic slot. It gets [b]one[/b] independence war of its own. If it loses, it can never declare independence again and you can annex it with [i]Annex Client State[/i] (for example at the end of the session).
+[*]While you hold a forced client state you may not hold alliances, with the same 30 days' warning. Players only, on both sides.
+[*][b]Changed:[/b] Unify Your Home Lands now also claims every territory of your home region held by another nation where at least one pop of your primary culture lives, majority or not (tasks 1 and 5). The homeland that the conquest tasks count is unchanged.
+[*][b]Changed:[/b] Longer truces for Great Powers (+3 years) now apply to Great Powers by population.
+[/list]

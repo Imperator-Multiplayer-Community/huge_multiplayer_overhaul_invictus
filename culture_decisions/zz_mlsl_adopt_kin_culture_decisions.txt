@@ -1,0 +1,51 @@
+﻿# Molon Labe SubMod: Adopt into the Kin (tribes only)
+# Taken on one culture at a time from that culture's window. Slaves of an adopted culture
+# (and always slaves of our own primary culture) can be freed as tribesmen with Free the Slaves.
+# Kin of our own culture group: 20 political influence. Other peoples: 40 political influence and -5 stability.
+culture_decisions = {
+	mlsl_adopt_into_the_kin = {
+		potential = {
+			is_tribal = yes
+			NOT = { primary_culture = scope:target_culture.culture }
+		}
+		allow = {
+			custom_tooltip = {
+				text = mlsl_not_yet_adopted_tt
+				scope:target_culture = {
+					NOT = { has_country_culture_modifier = mlsl_adopted_kin }
+				}
+			}
+			custom_tooltip = {
+				text = mlsl_adopt_cost_tt
+				OR = {
+					AND = {
+						root.culture.culture_group = scope:target_culture.culture.culture_group
+						political_influence >= 20
+					}
+					political_influence >= 40
+				}
+			}
+			stability >= 30
+		}
+		effect = {
+			if = {
+				limit = { root.culture.culture_group = scope:target_culture.culture.culture_group }
+				add_political_influence = -20
+			}
+			else = {
+				add_political_influence = -40
+				add_stability = -5
+			}
+			scope:target_culture = {
+				add_country_culture_modifier = {
+					name = mlsl_adopted_kin
+					duration = -1
+				}
+			}
+			custom_tooltip = mlsl_adopted_kin_effect_tt
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

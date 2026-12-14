@@ -93,6 +93,9 @@ mlhu_clear_progress_effect = {
 }
 
 # Claims on every homeland territory we don't own, made visible to the Declare War screen.
+# v1.20: also on every territory of our home region (our capital's region) held by another nation
+# where at least one pop of our primary culture lives, majority or not. The homeland list itself
+# (what the ownership tasks count) is unchanged.
 mlhu_claim_homeland_effect = {
 	custom_tooltip = mlhu_task_1_tt
 	hidden_effect = {
@@ -101,6 +104,21 @@ mlhu_claim_homeland_effect = {
 			variable = mlhu_homeland
 			limit = { NOT = { owner = scope:mlhu_country } }
 			add_claim = scope:mlhu_country
+		}
+		if = {
+			limit = { exists = capital_scope }
+			capital_scope.region = {
+				every_region_province = {
+					limit = {
+						is_sea = no
+						has_owner = yes
+						NOT = { owner = scope:mlhu_country }
+						NOT = { owner = { is_subject_of = scope:mlhu_country } }
+						any_pops_in_province = { pop_culture = scope:mlhu_country.culture }
+					}
+					add_claim = scope:mlhu_country
+				}
+			}
 		}
 		mlhu_refresh_claims_effect = yes
 	}
@@ -119,5 +137,24 @@ mlhu_refresh_tree_cache_effect = {
 			name = mlhu_tree_check_cd
 			days = 180
 		}
+	}
+}
+
+# v1.22 - Oath of Kinship. Call of Kinship (task 1) costs nothing up front: it swears an oath to our
+# people, a debt that falls due 10 years later (event mlhu.20):
+#   - we own half the homeland (or have finished the mission)  -> forgiven
+#   - we own a quarter                                          -> half the debt (5 years of the malus)
+#   - less, or we abandoned the mission                         -> the full debt (10 years of the malus)
+# The malus is mlhu_oath_debt: -25% monthly political influence.
+# The 20-year cooldown after abandoning the mission is longer than the oath, so a nation never owes two.
+mlhu_swear_oath_effect = {
+	set_variable = mlhu_oath_sworn
+	add_country_modifier = {
+		name = mlhu_oath_of_kinship
+		duration = 3650
+	}
+	trigger_event = {
+		id = mlhu.20
+		days = 3650
 	}
 }

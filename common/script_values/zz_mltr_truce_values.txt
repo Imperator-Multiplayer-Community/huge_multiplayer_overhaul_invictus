@@ -22,12 +22,19 @@ mltr_truce_years = {
 		limit = { current_date >= 575.1.1 }
 		add = 1
 	}
-	# Nation rank: the higher of the two sides counts
+	# Nation rank: the higher of the two sides counts.
+	# Great Power status comes from population in this mod (MLGP), not from the land rank.
 	if = {
 		limit = {
 			OR = {
 				rank = great_power
-				scope:mltr_b = { rank = great_power }
+				has_variable = mlgp_great_power
+				scope:mltr_b = {
+					OR = {
+						rank = great_power
+						has_variable = mlgp_great_power
+					}
+				}
 			}
 		}
 		add = 3

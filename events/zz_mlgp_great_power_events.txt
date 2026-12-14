@@ -1,0 +1,75 @@
+﻿# Great Power by population (MLGP) - events (players only).
+# mlgp.1: we became a Great Power. mlgp.2: we are no longer one.
+# mlgp.3: an ally became the overlord of a forced client state: the alliance ends in 30 days.
+# mlgp.4: that alliance has been dissolved. mlgp.5: our alliances have been dissolved.
+namespace = mlgp
+
+mlgp.1 = {
+	type = country_event
+	title = mlgp.1.t
+	desc = mlgp.1.desc
+	picture = throneroom
+
+	option = {
+		name = mlgp.1.a
+		custom_tooltip = mlgp_great_power_tt
+	}
+}
+
+mlgp.2 = {
+	type = country_event
+	title = mlgp.2.t
+	desc = mlgp.2.desc
+	picture = council_country
+
+	option = {
+		name = mlgp.2.a
+	}
+}
+
+mlgp.3 = {
+	type = country_event
+	title = mlgp.3.t
+	desc = mlgp.3.desc
+	picture = war_council
+
+	immediate = {
+		if = {
+			limit = { exists = var:mlgp_partner }
+			var:mlgp_partner = { save_scope_as = mlgp_partner }
+		}
+	}
+
+	option = {
+		name = mlgp.3.a
+	}
+}
+
+mlgp.4 = {
+	type = country_event
+	title = mlgp.4.t
+	desc = mlgp.4.desc
+	picture = war_council
+
+	immediate = {
+		if = {
+			limit = { exists = var:mlgp_partner }
+			var:mlgp_partner = { save_scope_as = mlgp_partner }
+		}
+	}
+
+	option = {
+		name = mlgp.4.a
+	}
+}
+
+mlgp.5 = {
+	type = country_event
+	title = mlgp.5.t
+	desc = mlgp.5.desc
+	picture = council_country
+
+	option = {
+		name = mlgp.5.a
+	}
+}

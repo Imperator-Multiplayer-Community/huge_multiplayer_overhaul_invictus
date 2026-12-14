@@ -1,0 +1,24 @@
+﻿# Forced client state (MLFC): replaces the base game's independence war goal (00_default.txt;
+# Invictus does not change it). Same values, plus: a forced client state gets only one
+# independence war of its own.
+independence_wargoal = {
+	type = independence
+
+	allow = {
+		is_subject = yes
+		trigger_if = {
+			limit = { is_subject_type = mlfc_forced_client }
+			custom_tooltip = {
+				text = mlfc_bid_left_tt
+				NOT = { has_variable = mlfc_bid_used }
+			}
+		}
+	}
+
+	attacker = {
+		conquer_cost = -0.5
+	}
+	defender = {
+		conquer_cost = -0.5
+	}
+}

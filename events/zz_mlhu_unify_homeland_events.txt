@@ -129,3 +129,91 @@ mlhu.17 = {
 		}
 	}
 }
+
+# v1.22 - The Oath of Kinship falls due, 10 years after Call of Kinship began (mlhu_swear_oath_effect).
+# mlhu_oath_result: 1 = forgiven, 2 = half the debt, 3 = the full debt.
+mlhu.20 = {
+	type = country_event
+	title = mlhu.20.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:mlhu_oath_result = 1 }
+				desc = mlhu.20.desc_kept
+			}
+			triggered_desc = {
+				trigger = { var:mlhu_oath_result = 2 }
+				desc = mlhu.20.desc_half
+			}
+			triggered_desc = {
+				desc = mlhu.20.desc_broken
+			}
+		}
+	}
+	picture = council_country
+
+	trigger = {
+		has_variable = mlhu_oath_sworn
+	}
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					OR = {
+						has_variable = mlhu_homeland_done
+						AND = {
+							mlhu_mission_running_trigger = yes
+							mlhu_owns_homeland_share_trigger = { PCT = 50 }
+						}
+					}
+				}
+				set_variable = { name = mlhu_oath_result value = 1 }
+			}
+			else_if = {
+				limit = {
+					mlhu_mission_running_trigger = yes
+					mlhu_owns_homeland_share_trigger = { PCT = 25 }
+				}
+				set_variable = { name = mlhu_oath_result value = 2 }
+			}
+			else = {
+				set_variable = { name = mlhu_oath_result value = 3 }
+			}
+		}
+	}
+
+	# Oath kept: forgiven
+	option = {
+		name = mlhu.20.a
+		trigger = { var:mlhu_oath_result = 1 }
+		custom_tooltip = mlhu_oath_kept_tt
+	}
+
+	# Partly kept: half the debt
+	option = {
+		name = mlhu.20.b
+		trigger = { var:mlhu_oath_result = 2 }
+		add_country_modifier = {
+			name = mlhu_oath_debt
+			duration = 1825
+		}
+	}
+
+	# Broken: the full debt
+	option = {
+		name = mlhu.20.c
+		trigger = { var:mlhu_oath_result = 3 }
+		add_country_modifier = {
+			name = mlhu_oath_debt
+			duration = 3650
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			remove_variable = mlhu_oath_sworn
+			remove_variable = mlhu_oath_result
+		}
+	}
+}

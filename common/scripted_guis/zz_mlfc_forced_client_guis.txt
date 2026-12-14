@@ -1,0 +1,89 @@
+﻿# Forced client state (MLFC) - buttons in the diplomacy window. Root = the player, scope:target = the
+# country whose diplomacy window is open. Players only, on both sides: the AI never uses them.
+
+# Force Client State: we lead our side in a war against them, our war score is at least what they are
+# worth (their population as a share of ours, at least 50%; v1.22) and we occupy their capital.
+# They become our forced client state instead of being destroyed.
+mlfc_force_client_state = {
+	scope = country
+
+	saved_scopes = {
+		target
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_shown = {
+		is_ai = no
+		scope:target = { is_ai = no }
+		war_with = scope:target
+	}
+
+	is_valid = {
+		is_subject = no
+		scope:target = { is_subject = no }
+		custom_tooltip = {
+			text = mlfc_war_leader_tt
+			mlfc_leading_war_against_trigger = { TARGET = scope:target }
+		}
+		custom_tooltip = {
+			text = mlfc_not_too_big_tt
+			mlfc_not_too_big_trigger = yes
+		}
+		custom_tooltip = {
+			text = mlfc_war_score_tt
+			mlfc_winning_war_against_trigger = { TARGET = scope:target }
+		}
+		custom_tooltip = {
+			text = mlfc_capital_tt
+			mlfc_holds_capital_trigger = { TARGET = scope:target }
+		}
+	}
+
+	effect = {
+		custom_tooltip = mlfc_force_effect_tt
+		hidden_effect = {
+			mlfc_force_client_effect = { TARGET = scope:target }
+		}
+	}
+}
+
+# Annex Client State: our forced client state lost its one independence war. Its whole land becomes ours.
+mlfc_annex_client_state = {
+	scope = country
+
+	saved_scopes = {
+		target
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_shown = {
+		scope:target = {
+			is_subject_of = root
+			is_subject_type = mlfc_forced_client
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = mlfc_bid_failed_tt
+			scope:target = { has_variable = mlfc_bid_failed }
+		}
+	}
+
+	effect = {
+		custom_tooltip = mlfc_annex_effect_tt
+		hidden_effect = {
+			scope:target = {
+				every_owned_province = {
+					set_owned_by = root
+				}
+			}
+		}
+	}
+}

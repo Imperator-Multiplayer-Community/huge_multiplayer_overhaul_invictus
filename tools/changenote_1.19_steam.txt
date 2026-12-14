@@ -1,0 +1,6 @@
+[h2]Version 1.19[/h2]
+[list]
+[*][b]New:[/b] Adopt into the Kin culture decision (tribes only). Take it from a culture's window to swear that people to your gods and hearths. Peoples of your own culture group cost 20 political influence; peoples from other culture groups cost 40 political influence and 5 stability. Needs at least 30 stability. Adopted cultures get +4% happiness.
+[*][b]Changed:[/b] Free the Slaves now only frees slaves of your own primary culture and of cultures adopted into the kin. Slaves of other cultures stay slaves. The compensation (0.1 gold per freed slave pop, at least 1 gold) only counts the slaves who are actually freed.
+[*]The AI never takes either decision.
+[/list]

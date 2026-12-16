@@ -105,6 +105,20 @@ mldc_end_dictatorship_effect = {
 	}
 }
 
+# The republic has been recovered from a dictatorship: no new dictator for 10 years (3650 days).
+# Not used when the dictator takes the crown.
+mldc_start_cooldown_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_country_modifier = mldc_republic_restored } }
+			add_country_modifier = {
+				name = mldc_republic_restored
+				duration = 3650
+			}
+		}
+	}
+}
+
 mldc_clear_crisis_tiers_effect = {
 	if = {
 		limit = { has_country_modifier = mldc_crisis_calm }
@@ -362,6 +376,8 @@ mldc_start_civil_war_effect = {
 mldc_restore_republic_effect = {
 	custom_tooltip = mldc_restore_republic_tt
 	mldc_end_dictatorship_effect = yes
+	custom_tooltip = mldc_cooldown_starts_tt
+	mldc_start_cooldown_effect = yes
 	add_stability = 10
 	add_tyranny = -10
 	current_ruler = {

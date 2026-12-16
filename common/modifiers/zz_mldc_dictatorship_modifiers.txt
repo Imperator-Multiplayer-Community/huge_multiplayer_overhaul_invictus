@@ -6,6 +6,11 @@ mldc_dictator_rule = {
 	monthly_tyranny = 0.03
 }
 
+# Timer after a dictatorship ends (no effect of its own): while it runs no new dictator can be
+# appointed. Its length is set in mldc_start_cooldown_effect.
+mldc_republic_restored = {
+}
+
 # Crisis of the Republic tiers (only one at a time).
 mldc_crisis_calm = {
 	global_citizen_happyness = 0.03

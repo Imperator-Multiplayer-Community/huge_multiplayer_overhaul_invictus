@@ -6,6 +6,8 @@
  # Modifiers
  mldc_dictator_rule:0 "Rule of the Dictator"
  mldc_dictator_rule_desc:0 "A dictator governs the Republic. The senate cannot overrule him and there are no elections while he rules."
+ mldc_republic_restored:0 "The Republic Restored"
+ mldc_republic_restored_desc:0 "The Republic has only just been recovered from a dictatorship. The senate will not hand such powers to anyone until this ends."
  mldc_crisis_calm:0 "Crisis of the Republic: Calm"
  mldc_crisis_calm_desc:0 "The senate is cowed and the people are content with their dictator (crisis below 25)."
  mldc_crisis_restless:0 "Crisis of the Republic: Restless"
@@ -39,6 +41,8 @@
  mldc_bread_and_games_crisis_tt:0 "Crisis of the Republic #G -5#!"
  mldc_proscriptions_effect_tt:0 "The #Y two most powerful disloyal characters#! are killed and their wealth goes to our treasury.\nCrisis of the Republic #G -20#!"
  mldc_restore_republic_tt:0 "The dictatorship ends: the senate's approval and the elections return. The Republic #Y keeps all its laws#!."
+ mldc_cooldown_starts_tt:0 "No new dictator can be appointed for #Y 10 years#!."
+ mldc_cd_dictator_tt:0 "The Republic has not been recovered from a dictatorship in the last #Y 10 years#!"
  mldc_crown_dictator_tt:0 "The Republic becomes a #Y Dictatorship#!, a monarchy: the republican laws are replaced by monarchy laws (the military law carries over)."
  mldc_invention_disabled_tt:0 "#R Disabled by Molon Labe:#! a republic becomes a monarchy only by winning a dictator's civil war (Crisis of the Republic)."
  mldc_heir_crisis_tt:0 "Crisis of the Republic #R +10#!"

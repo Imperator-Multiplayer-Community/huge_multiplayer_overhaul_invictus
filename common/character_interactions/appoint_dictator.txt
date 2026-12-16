@@ -36,6 +36,13 @@
 				has_variable = dictatorship_enabled
 			}
 		}
+		# Molon Labe: no new dictator for 10 years after a dictatorship ends (mldc_start_cooldown_effect)
+		custom_tooltip = {
+			text = mldc_cd_dictator_tt
+			NOT = {
+				scope:actor = { has_country_modifier = mldc_republic_restored }
+			}
+		}
 	}
 	
 	effect = {

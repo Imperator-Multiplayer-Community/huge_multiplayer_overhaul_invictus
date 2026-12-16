@@ -1,0 +1,4 @@
+[h2]Version 1.23[/h2]
+[list]
+[*][b]Fixed (reported by Aries):[/b] a republic could appoint a dictator and restore the Republic over and over for free stability. After the Republic is recovered from a dictatorship (restored by decision, after a civil war, or because the dictator died without a successor), no new dictator can be appointed for 10 years. The country modifier [i]The Republic Restored[/i] shows the time left.
+[/list]

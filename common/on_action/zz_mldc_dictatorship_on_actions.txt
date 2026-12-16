@@ -65,6 +65,7 @@ mldc_civil_war_lost = {
 		if = {
 			limit = { has_variable = mldc_dictatorship }
 			mldc_end_dictatorship_effect = yes
+			mldc_start_cooldown_effect = yes
 		}
 	}
 	events = {

@@ -119,10 +119,12 @@ mldc.6 = {
 
 	immediate = {
 		set_ignore_senate_approval = no
+		mldc_start_cooldown_effect = yes
 	}
 
 	option = {
 		name = mldc.6.a
+		custom_tooltip = mldc_cooldown_starts_tt
 	}
 }
 
@@ -211,9 +213,11 @@ mldc.9 = {
 
 	immediate = {
 		mldc_end_dictatorship_effect = yes
+		mldc_start_cooldown_effect = yes
 	}
 
 	option = {
 		name = mldc.9.a
+		custom_tooltip = mldc_cooldown_starts_tt
 	}
 }

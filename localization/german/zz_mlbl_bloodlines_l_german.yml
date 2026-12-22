@@ -1,0 +1,17 @@
+﻿l_german:
+ # One House (MLBL) and Too Few Brides (MLBR), v1.28
+ mlbl.1.t:0 "Eine vergessene Blutlinie"
+ mlbl.1.desc:0 "Bis letzte Woche war [SCOPE.sChar('mlbl_claimant').GetName] ein Niemand. Dann brachte ein alter Diener einen Siegelring, ein Bündel Briefe und einen Stammbaum hervor, und nun spricht die ganze Stadt davon. Es heißt, er trage eine Blutlinie, die alle für erloschen hielten: #Y [SCOPE.sChar('mlbl_claimant').Custom('mlbl_house_name')]#!."
+ mlbl.1.a:0 "Das Blut ist echt. Alle sollen es wissen."
+ mlbl.1.b:0 "Noch ein Fälscher mit einem Ring. Schickt ihn fort."
+ mlbl_accept_tt:0 "Seine Kinder können die Blutlinie erben."
+ mlbl_refuse_tt:0 "Die Blutlinie bleibt verloren. Nach #Y 15#! Jahren kann jemand anderes sie beanspruchen."
+ mlbr.1.t:0 "Zu wenige Bräute"
+ mlbr.1.desc:0 "Den Heiratsvermittlern gehen die Namen aus. Mindestens fünf erwachsene Männer in unserem Land sind unverheiratet, und es gibt kaum noch eine ledige Frau unter 26. Wenn nichts geschieht, werden einige unserer Häuser mit den Männern enden, die heute ihren Namen tragen."
+ mlbr.1.a:0 "Heißt Familien aus der Fremde willkommen."
+ mlbr.1.b:0 "Ruft ein Haus aus dem Exil zurück."
+ mlbr.1.c:0 "Lasst der Natur ihren Lauf."
+ mlbr_migrants_tt:0 "#Y 3#! unverheiratete Frauen im Alter von 17 bis 22 Jahren kommen in unser Land. Sie gehören zu einer unserer integrierten Kulturen."
+ mlbr_exiles_great_tt:0 "Ein Paar kehrt mit zwei unverheirateten Töchtern, 17 und 19 Jahre alt, und einem jungen Sohn aus dem Exil zurück. Sie werden eine unserer #Y großen Familien#!."
+ mlbr_exiles_minor_tt:0 "Ein Paar kehrt mit zwei unverheirateten Töchtern, 17 und 19 Jahre alt, und einem jungen Sohn aus dem Exil zurück. Sie bleiben #Y unbedeutende Charaktere#!, denn wir haben keinen Platz für eine weitere große Familie."
+ mlbr_refuse_tt:0 "Niemand kommt. Die Frage wird #Y 5#! Jahre lang nicht mehr gestellt."

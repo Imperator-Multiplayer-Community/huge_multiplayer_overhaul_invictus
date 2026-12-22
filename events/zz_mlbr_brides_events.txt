@@ -1,0 +1,34 @@
+﻿# Too Few Brides (MLBR), v1.28 - event (players only).
+namespace = mlbr
+
+mlbr.1 = {
+	type = country_event
+	title = mlbr.1.t
+	desc = mlbr.1.desc
+	picture = greek_marketplace
+
+	left_portrait = root.current_ruler
+
+	option = {
+		name = mlbr.1.a
+		custom_tooltip = mlbr_migrants_tt
+		hidden_effect = { mlbr_migrants_effect = yes }
+	}
+
+	option = {
+		name = mlbr.1.b
+		if = {
+			limit = { num_of_families < num_allowed_families }
+			custom_tooltip = mlbr_exiles_great_tt
+		}
+		else = {
+			custom_tooltip = mlbr_exiles_minor_tt
+		}
+		hidden_effect = { mlbr_exiled_house_effect = yes }
+	}
+
+	option = {
+		name = mlbr.1.c
+		custom_tooltip = mlbr_refuse_tt
+	}
+}

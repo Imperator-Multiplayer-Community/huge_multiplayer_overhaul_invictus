@@ -1,0 +1,23 @@
+[h2]Version 1.28 - One House Each[/h2]
+
+Late-game rulers could collect as many as 16 bloodlines, while the men of their court found nobody to marry.
+
+[h3]Bloodlines[/h3]
+[list]
+[*][b]One house per child.[/b] Children take their father's bloodline, or their mother's if he has none. A parent with several passes on one of them at random.
+[*][b]Smaller bonuses[/b], close to Molon Labe's: for example -1.5% build cost instead of -10%, and 2.5% commerce instead of 5%.
+[*]Every bloodline costs a little health (-0.02).
+[*][b]Lost bloodlines can come back.[/b] From 470 AUC, when a house has been extinct for about 15 years, an obscure young man of the same culture may turn out to carry it. If he lives in your country, you decide whether to believe him.
+[*]Exceptions, so Invictus missions and decisions still work: the ruling families of Macedon, Cappadocia, Kalinga and the Tamil kingdoms can add the bloodlines those ask for.
+[/list]
+
+[h3]Too Few Brides[/h3]
+[list]
+[*]Once a year the game checks whether you have 5 or more bachelors and fewer than 2 unmarried women under 26. If so, you can [b]welcome three women from abroad[/b], [b]recall an exiled house[/b] (a couple with two unmarried daughters and a son) or do nothing. At most once every 5 years.
+[*]AI nations with 100 pops or more get two women without an event, at most once every 10 years.
+[/list]
+
+[h3]Good to know[/h3]
+[list]
+[*]Safe to add to an existing save. The smaller bonuses apply at once. Characters who already have several bloodlines keep them, but their future children get one.
+[/list]

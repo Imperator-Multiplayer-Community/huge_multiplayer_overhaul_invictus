@@ -1,0 +1,17 @@
+﻿l_spanish:
+ # One House (MLBL) and Too Few Brides (MLBR), v1.28
+ mlbl.1.t:0 "Un linaje olvidado"
+ mlbl.1.desc:0 "Hasta la semana pasada, [SCOPE.sChar('mlbl_claimant').GetName] no era nadie. Entonces un viejo criado sacó un anillo de sello, un fajo de cartas y un árbol genealógico, y ahora toda la ciudad habla de ello. Dicen que lleva un linaje que todos creían extinguido: #Y [SCOPE.sChar('mlbl_claimant').Custom('mlbl_house_name')]#!."
+ mlbl.1.a:0 "La sangre es auténtica. Que se sepa."
+ mlbl.1.b:0 "Otro falsificador con un anillo. Que se marche."
+ mlbl_accept_tt:0 "Sus hijos podrán heredar el linaje."
+ mlbl_refuse_tt:0 "El linaje sigue perdido. Otra persona podrá reclamarlo pasados #Y 15#! años."
+ mlbr.1.t:0 "Faltan esposas"
+ mlbr.1.desc:0 "A las casamenteras se les han acabado los nombres. Al menos cinco hombres adultos de nuestro país están solteros y apenas queda una mujer soltera menor de 26 años. Si no se hace nada, algunas de nuestras casas acabarán con los hombres que hoy llevan su nombre."
+ mlbr.1.a:0 "Acojamos a familias del extranjero."
+ mlbr.1.b:0 "Hagamos volver a una casa del exilio."
+ mlbr.1.c:0 "Que la naturaleza siga su curso."
+ mlbr_migrants_tt:0 "#Y 3#! mujeres solteras, de entre 17 y 22 años, se unen a nuestro país. Pertenecen a una de nuestras culturas integradas."
+ mlbr_exiles_great_tt:0 "Una pareja vuelve del exilio con dos hijas solteras, de 17 y 19 años, y un hijo pequeño. Se convierten en una de nuestras #Y grandes familias#!."
+ mlbr_exiles_minor_tt:0 "Una pareja vuelve del exilio con dos hijas solteras, de 17 y 19 años, y un hijo pequeño. Siguen siendo #Y personajes menores#!, porque no tenemos sitio para otra gran familia."
+ mlbr_refuse_tt:0 "No viene nadie. El asunto no volverá a plantearse hasta dentro de #Y 5#! años."

@@ -1,0 +1,114 @@
+﻿# Too Few Brides (MLBR), v1.28 - effects. Country scope.
+
+mlbr_create_woman_effect = {
+	create_character = {
+		female = yes
+		age = $AGE$
+		culture = $CULTURE$
+		religion = root.religion
+	}
+}
+
+# AI nations: two women, no event.
+mlbr_ai_brides_effect = {
+	mlbr_create_woman_effect = { AGE = 18 CULTURE = root.culture }
+	mlbr_create_woman_effect = { AGE = 21 CULTURE = root.culture }
+}
+
+# Three women of one of the country's integrated cultures (or its own).
+mlbr_migrants_effect = {
+	random_country_culture = {
+		limit = { is_integrated = yes }
+		save_scope_as = mlbr_culture
+	}
+	if = {
+		limit = { exists = scope:mlbr_culture }
+		mlbr_create_woman_effect = { AGE = 17 CULTURE = scope:mlbr_culture.culture }
+		mlbr_create_woman_effect = { AGE = 19 CULTURE = scope:mlbr_culture.culture }
+		mlbr_create_woman_effect = { AGE = 22 CULTURE = scope:mlbr_culture.culture }
+	}
+	else = {
+		mlbr_create_woman_effect = { AGE = 17 CULTURE = root.culture }
+		mlbr_create_woman_effect = { AGE = 19 CULTURE = root.culture }
+		mlbr_create_woman_effect = { AGE = 22 CULTURE = root.culture }
+	}
+}
+
+# A couple with two grown daughters and a young son. A great family if there is a free slot.
+mlbr_exiled_house_effect = {
+	create_character = {
+		female = no
+		age = 42
+		culture = root.culture
+		religion = root.religion
+		save_scope_as = mlbr_head
+	}
+	create_character = {
+		female = yes
+		age = 38
+		culture = root.culture
+		religion = root.religion
+		save_scope_as = mlbr_wife
+	}
+	scope:mlbr_head = { marry_character = scope:mlbr_wife }
+	if = {
+		limit = { num_of_families < num_allowed_families }
+		create_family = scope:mlbr_head
+		scope:mlbr_head = {
+			family = { save_scope_as = mlbr_house }
+		}
+		create_character = {
+			female = yes
+			age = 19
+			father = scope:mlbr_head
+			mother = scope:mlbr_wife
+			family = scope:mlbr_house
+			culture = root.culture
+			religion = root.religion
+		}
+		create_character = {
+			female = yes
+			age = 17
+			father = scope:mlbr_head
+			mother = scope:mlbr_wife
+			family = scope:mlbr_house
+			culture = root.culture
+			religion = root.religion
+		}
+		create_character = {
+			female = no
+			age = 11
+			father = scope:mlbr_head
+			mother = scope:mlbr_wife
+			family = scope:mlbr_house
+			culture = root.culture
+			religion = root.religion
+		}
+	}
+	else = {
+		create_character = {
+			female = yes
+			age = 19
+			father = scope:mlbr_head
+			mother = scope:mlbr_wife
+			culture = root.culture
+			religion = root.religion
+		}
+		create_character = {
+			female = yes
+			age = 17
+			father = scope:mlbr_head
+			mother = scope:mlbr_wife
+			culture = root.culture
+			religion = root.religion
+		}
+		create_character = {
+			female = no
+			age = 11
+			father = scope:mlbr_head
+			mother = scope:mlbr_wife
+			culture = root.culture
+			religion = root.religion
+		}
+	}
+}

@@ -1,0 +1,17 @@
+﻿l_english:
+ # One House (MLBL) and Too Few Brides (MLBR), v1.28
+ mlbl.1.t:0 "A Forgotten Bloodline"
+ mlbl.1.desc:0 "Until last week [SCOPE.sChar('mlbl_claimant').GetName] was nobody in particular. Then an old servant produced a seal ring, a bundle of letters and a family tree, and now the whole city is talking about it. They say he carries the #Y [SCOPE.sChar('mlbl_claimant').Custom('mlbl_house_name')]#!, a line everyone believed had died out."
+ mlbl.1.a:0 "The blood is true. Let it be known."
+ mlbl.1.b:0 "Another forger with a ring. Send him away."
+ mlbl_accept_tt:0 "His children can inherit the bloodline."
+ mlbl_refuse_tt:0 "The bloodline stays lost. Somebody else may claim it after #Y 15#! years."
+ mlbr.1.t:0 "Too Few Brides"
+ mlbr.1.desc:0 "The matchmakers have run out of names. At least five grown men in our country are unmarried, and there is hardly a single woman under 26 left for them. If nothing is done, some of our houses will end with the men who carry their names today."
+ mlbr.1.a:0 "Welcome families from abroad."
+ mlbr.1.b:0 "Recall a house from exile."
+ mlbr.1.c:0 "Let nature take its course."
+ mlbr_migrants_tt:0 "#Y 3#! unmarried women, aged 17 to 22, join our country. They belong to one of our integrated cultures."
+ mlbr_exiles_great_tt:0 "A couple returns from exile with two unmarried daughters, aged 17 and 19, and a young son. They become one of our #Y great families#!."
+ mlbr_exiles_minor_tt:0 "A couple returns from exile with two unmarried daughters, aged 17 and 19, and a young son. They stay #Y minor characters#!, because we have no room for another great family."
+ mlbr_refuse_tt:0 "Nobody comes. The matter will not be raised again for #Y 5#! years."

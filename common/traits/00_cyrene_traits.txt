@@ -1,0 +1,35 @@
+﻿# Molon Labe SubMod v1.28: copy of the Invictus file. Every inherited bloodline gives smaller
+# bonuses and health -0.02 (as in Molon Labe). The other traits are unchanged.
+
+magas = {    
+	type = status
+	health = -0.02
+	
+	prominence = 20
+	country = {
+		omen_power = 0.025
+		improve_relation_impact = 0.05
+	}
+}
+
+battiad = {
+	type = status
+	health = -0.02
+	
+	prominence = 20
+	country = {
+		happiness_for_wrong_culture_group_modifier = 0.025
+		research_points_modifier = 0.025
+	}
+}
+
+cyr_geography = {
+	type = status 
+
+	prominence = 50
+	country = {
+		diplomatic_range_modifier = 2
+		control_range_modifier = 2
+	}
+}
+

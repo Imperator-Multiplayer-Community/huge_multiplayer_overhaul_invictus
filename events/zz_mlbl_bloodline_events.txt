@@ -1,0 +1,34 @@
+﻿# One House (MLBL), v1.28 - event.
+# mlbl.1: an obscure man in our country claims a bloodline that had died out (players only).
+namespace = mlbl
+
+mlbl.1 = {
+	type = country_event
+	title = mlbl.1.t
+	desc = mlbl.1.desc
+	picture = scribe_tools
+
+	left_portrait = scope:mlbl_claimant
+
+	trigger = {
+		exists = scope:mlbl_claimant
+		scope:mlbl_claimant = { is_alive = yes }
+	}
+
+	option = {
+		name = mlbl.1.a
+		scope:mlbl_claimant = {
+			mlbl_accept_claim_effect = yes
+			hidden_effect = { mlbl_clear_claim_effect = yes }
+		}
+		custom_tooltip = mlbl_accept_tt
+	}
+
+	option = {
+		name = mlbl.1.b
+		custom_tooltip = mlbl_refuse_tt
+		hidden_effect = {
+			scope:mlbl_claimant = { mlbl_clear_claim_effect = yes }
+		}
+	}
+}

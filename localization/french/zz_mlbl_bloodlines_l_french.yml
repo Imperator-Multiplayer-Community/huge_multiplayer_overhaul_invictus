@@ -1,0 +1,17 @@
+﻿l_french:
+ # One House (MLBL) and Too Few Brides (MLBR), v1.28
+ mlbl.1.t:0 "Une lignée oubliée"
+ mlbl.1.desc:0 "La semaine dernière encore, [SCOPE.sChar('mlbl_claimant').GetName] n'était personne. Puis un vieux serviteur a produit un sceau, une liasse de lettres et un arbre généalogique, et toute la ville en parle. On dit qu'il porte la lignée suivante, que tout le monde croyait éteinte : #Y [SCOPE.sChar('mlbl_claimant').Custom('mlbl_house_name')]#!."
+ mlbl.1.a:0 "Ce sang est authentique. Qu'on le fasse savoir."
+ mlbl.1.b:0 "Encore un faussaire avec une bague. Renvoyez-le."
+ mlbl_accept_tt:0 "Ses enfants pourront hériter de la lignée."
+ mlbl_refuse_tt:0 "La lignée reste perdue. Quelqu'un d'autre pourra la revendiquer après #Y 15#! ans."
+ mlbr.1.t:0 "Trop peu d'épouses"
+ mlbr.1.desc:0 "Les marieuses sont à court de noms. Au moins cinq hommes adultes de notre pays sont célibataires, et il ne reste presque aucune femme célibataire de moins de 26 ans. Si rien n'est fait, certaines de nos maisons s'éteindront avec les hommes qui en portent aujourd'hui le nom."
+ mlbr.1.a:0 "Accueillons des familles de l'étranger."
+ mlbr.1.b:0 "Rappelons une maison en exil."
+ mlbr.1.c:0 "Laissons faire la nature."
+ mlbr_migrants_tt:0 "#Y 3#! femmes célibataires, âgées de 17 à 22 ans, rejoignent notre pays. Elles appartiennent à l'une de nos cultures intégrées."
+ mlbr_exiles_great_tt:0 "Un couple revient d'exil avec deux filles célibataires, âgées de 17 et 19 ans, et un jeune fils. Ils deviennent l'une de nos #Y grandes familles#!."
+ mlbr_exiles_minor_tt:0 "Un couple revient d'exil avec deux filles célibataires, âgées de 17 et 19 ans, et un jeune fils. Ils restent des #Y personnages mineurs#!, car nous n'avons pas de place pour une autre grande famille."
+ mlbr_refuse_tt:0 "Personne ne vient. La question ne sera plus soulevée avant #Y 5#! ans."

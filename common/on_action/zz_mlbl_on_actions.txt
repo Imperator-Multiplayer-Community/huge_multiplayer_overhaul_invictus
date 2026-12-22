@@ -1,0 +1,51 @@
+﻿# One House (MLBL): lost bloodlines. Too Few Brides (MLBR). v1.28. Both yearly.
+yearly_country_pulse = {
+	on_actions = {
+		mlbl_lost_houses_pulse
+		mlbr_brides_pulse
+	}
+}
+
+# The first nation whose year comes round checks for the whole world; the others skip.
+mlbl_lost_houses_pulse = {
+	trigger = {
+		NOT = { has_global_variable = mlbl_world_cd }
+		current_date >= 470.1.1
+	}
+	effect = {
+		mlbl_world_check_effect = yes
+	}
+}
+
+# Five or more bachelors and fewer than two brides. Players choose what to do, at most every
+# 5 years. AI nations of 100 pops or more get two women, at most every 10 years: the small ones
+# (3 out of 4) are skipped to keep the number of characters down.
+mlbr_brides_pulse = {
+	trigger = {
+		NOT = { has_variable = mlbr_cd }
+		current_date >= 455.1.1
+		has_land = yes
+		OR = {
+			is_ai = no
+			country_population >= 100
+		}
+		mlbr_shortage_trigger = yes
+	}
+	effect = {
+		if = {
+			limit = { is_ai = yes }
+			set_variable = {
+				name = mlbr_cd
+				days = 3650
+			}
+			mlbr_ai_brides_effect = yes
+		}
+		else = {
+			set_variable = {
+				name = mlbr_cd
+				days = 1820
+			}
+			trigger_event = { id = mlbr.1 }
+		}
+	}
+}

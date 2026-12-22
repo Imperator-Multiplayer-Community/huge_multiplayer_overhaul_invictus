@@ -1,0 +1,1611 @@
+﻿# One House (MLBL), v1.28 - effects.
+# Invictus gives a child every bloodline of both parents, so rulers piled up as many as 16.
+# Here a child gets one house: the father's or, if the father has none, the mother's.
+# A parent with several bloodlines passes on one of them at random.
+
+# These two override Invictus (common/scripted_effects/00_bloodlines_inheritance_inv.txt).
+# The first runs the day after every birth, the second at game start and once a decade.
+bloodline_on_born_effect = {
+	mlbl_inherit_one_house_effect = yes
+	mlbl_mission_houses_effect = yes
+	if = {
+		limit = { mlbl_has_house_trigger = yes }
+		mlbl_note_houses_effect = yes
+	}
+}
+
+bloodline_setup_effect = {
+	every_character = {
+		mlbl_inherit_one_house_effect = yes
+		mlbl_mission_houses_effect = yes
+		if = {
+			limit = { mlbl_has_house_trigger = yes }
+			mlbl_note_houses_effect = yes
+		}
+	}
+}
+
+# Character scope. A character who already has a house never gets a second one by birth.
+mlbl_inherit_one_house_effect = {
+	if = {
+		limit = { mlbl_has_house_trigger = no }
+		if = {
+			limit = {
+				exists = father
+				father = { mlbl_has_house_trigger = yes }
+			}
+			random_list = {
+				1 = {
+					trigger = { father = { has_trait = achaemenid } }
+					force_add_trait = achaemenid
+				}
+				1 = {
+					trigger = { father = { has_trait = aeacidae } }
+					force_add_trait = aeacidae
+				}
+				1 = {
+					trigger = { father = { has_trait = agathocles } }
+					force_add_trait = agathocles
+				}
+				1 = {
+					trigger = { father = { has_trait = agiad } }
+					force_add_trait = agiad
+				}
+				1 = {
+					trigger = { father = { has_trait = alcimachid } }
+					force_add_trait = alcimachid
+				}
+				1 = {
+					trigger = { father = { has_trait = antigonids } }
+					force_add_trait = antigonids
+				}
+				1 = {
+					trigger = { father = { has_trait = antipatrid } }
+					force_add_trait = antipatrid
+				}
+				1 = {
+					trigger = { father = { has_trait = argeads } }
+					force_add_trait = argeads
+				}
+				1 = {
+					trigger = { father = { has_trait = arsaces } }
+					force_add_trait = arsaces
+				}
+				1 = {
+					trigger = { father = { has_trait = atropates } }
+					force_add_trait = atropates
+				}
+				1 = {
+					trigger = { father = { has_trait = barca } }
+					force_add_trait = barca
+				}
+				1 = {
+					trigger = { father = { has_trait = brennus } }
+					force_add_trait = brennus
+				}
+				1 = {
+					trigger = { father = { has_trait = claudii } }
+					force_add_trait = claudii
+				}
+				1 = {
+					trigger = { father = { has_trait = cornelii } }
+					force_add_trait = cornelii
+				}
+				1 = {
+					trigger = { father = { has_trait = demosthenid } }
+					force_add_trait = demosthenid
+				}
+				1 = {
+					trigger = { father = { has_trait = diodotus } }
+					force_add_trait = diodotus
+				}
+				1 = {
+					trigger = { father = { has_trait = fabii } }
+					force_add_trait = fabii
+				}
+				1 = {
+					trigger = { father = { has_trait = illyrius } }
+					force_add_trait = illyrius
+				}
+				1 = {
+					trigger = { father = { has_trait = lagids } }
+					force_add_trait = lagids
+				}
+				1 = {
+					trigger = { father = { has_trait = maurya } }
+					force_add_trait = maurya
+				}
+				1 = {
+					trigger = { father = { has_trait = mithridates } }
+					force_add_trait = mithridates
+				}
+				1 = {
+					trigger = { father = { has_trait = orontid } }
+					force_add_trait = orontid
+				}
+				1 = {
+					trigger = { father = { has_trait = seleucids } }
+					force_add_trait = seleucids
+				}
+				1 = {
+					trigger = { father = { has_trait = sophytid } }
+					force_add_trait = sophytid
+				}
+				1 = {
+					trigger = { father = { has_trait = spartocid } }
+					force_add_trait = spartocid
+				}
+				1 = {
+					trigger = { father = { has_trait = superbus } }
+					force_add_trait = superbus
+				}
+				1 = {
+					trigger = { father = { has_trait = vercingetorix } }
+					force_add_trait = vercingetorix
+				}
+				1 = {
+					trigger = { father = { has_trait = zadok } }
+					force_add_trait = zadok
+				}
+				1 = {
+					trigger = { father = { has_trait = aeetes } }
+					force_add_trait = aeetes
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_aratus } }
+					force_add_trait = blood_of_aratus
+				}
+				1 = {
+					trigger = { father = { has_trait = attalid } }
+					force_add_trait = attalid
+				}
+				1 = {
+					trigger = { father = { has_trait = battiad } }
+					force_add_trait = battiad
+				}
+				1 = {
+					trigger = { father = { has_trait = chera } }
+					force_add_trait = chera
+				}
+				1 = {
+					trigger = { father = { has_trait = chola } }
+					force_add_trait = chola
+				}
+				1 = {
+					trigger = { father = { has_trait = dido } }
+					force_add_trait = dido
+				}
+				1 = {
+					trigger = { father = { has_trait = eumenid } }
+					force_add_trait = eumenid
+				}
+				1 = {
+					trigger = { father = { has_trait = kalinga } }
+					force_add_trait = kalinga
+				}
+				1 = {
+					trigger = { father = { has_trait = magas } }
+					force_add_trait = magas
+				}
+				1 = {
+					trigger = { father = { has_trait = ariovistid } }
+					force_add_trait = ariovistid
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_menander } }
+					force_add_trait = blood_of_menander
+				}
+				1 = {
+					trigger = { father = { has_trait = magonid } }
+					force_add_trait = magonid
+				}
+				1 = {
+					trigger = { father = { has_trait = pandya } }
+					force_add_trait = pandya
+				}
+				1 = {
+					trigger = { father = { has_trait = pharnabazid } }
+					force_add_trait = pharnabazid
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_porus } }
+					force_add_trait = blood_of_porus
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_vijaya } }
+					force_add_trait = blood_of_vijaya
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_zipoetes } }
+					force_add_trait = blood_of_zipoetes
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_aretid } }
+					force_add_trait = blood_of_aretid
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_bharata } }
+					force_add_trait = blood_of_bharata
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_david } }
+					force_add_trait = blood_of_david
+				}
+				1 = {
+					trigger = { father = { has_trait = hannonid } }
+					force_add_trait = hannonid
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_obodid } }
+					force_add_trait = blood_of_obodid
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_pharnavazid } }
+					force_add_trait = blood_of_pharnavazid
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_shaushtatar } }
+					force_add_trait = blood_of_shaushtatar
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_forcos } }
+					force_add_trait = blood_of_forcos
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_pandava } }
+					force_add_trait = blood_of_pandava
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_arhan } }
+					force_add_trait = blood_of_arhan
+				}
+				1 = {
+					trigger = { father = { has_trait = arganthonios } }
+					force_add_trait = arganthonios
+				}
+				1 = {
+					trigger = { father = { has_trait = antenorid } }
+					force_add_trait = antenorid
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_midas } }
+					force_add_trait = blood_of_midas
+				}
+				1 = {
+					trigger = { father = { has_trait = saba } }
+					force_add_trait = saba
+				}
+				1 = {
+					trigger = { father = { has_trait = ateas } }
+					force_add_trait = ateas
+				}
+				1 = {
+					trigger = { father = { has_trait = eurypontid } }
+					force_add_trait = eurypontid
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_teres } }
+					force_add_trait = blood_of_teres
+				}
+				1 = {
+					trigger = { father = { has_trait = teucer } }
+					force_add_trait = teucer
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_pylaemenes } }
+					force_add_trait = blood_of_pylaemenes
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_albion_kings } }
+					force_add_trait = blood_of_albion_kings
+				}
+				1 = {
+					trigger = { father = { has_trait = blood_of_germanic_kings } }
+					force_add_trait = blood_of_germanic_kings
+				}
+				1 = {
+					trigger = { father = { has_trait = balbid } }
+					force_add_trait = balbid
+				}
+				1 = {
+					trigger = { father = { has_trait = hecatomnid } }
+					force_add_trait = hecatomnid
+				}
+				1 = {
+					trigger = { father = { has_trait = oxyartid } }
+					force_add_trait = oxyartid
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				exists = mother
+				mother = { mlbl_has_house_trigger = yes }
+				# At game start houses spread down one generation at a time: wait if the
+				# father is about to get his own from his father.
+				trigger_if = {
+					limit = {
+						exists = father
+						father = { exists = father }
+					}
+					father = {
+						father = { mlbl_has_house_trigger = no }
+					}
+				}
+			}
+			random_list = {
+				1 = {
+					trigger = { mother = { has_trait = achaemenid } }
+					force_add_trait = achaemenid
+				}
+				1 = {
+					trigger = { mother = { has_trait = aeacidae } }
+					force_add_trait = aeacidae
+				}
+				1 = {
+					trigger = { mother = { has_trait = agathocles } }
+					force_add_trait = agathocles
+				}
+				1 = {
+					trigger = { mother = { has_trait = agiad } }
+					force_add_trait = agiad
+				}
+				1 = {
+					trigger = { mother = { has_trait = alcimachid } }
+					force_add_trait = alcimachid
+				}
+				1 = {
+					trigger = { mother = { has_trait = antigonids } }
+					force_add_trait = antigonids
+				}
+				1 = {
+					trigger = { mother = { has_trait = antipatrid } }
+					force_add_trait = antipatrid
+				}
+				1 = {
+					trigger = { mother = { has_trait = argeads } }
+					force_add_trait = argeads
+				}
+				1 = {
+					trigger = { mother = { has_trait = arsaces } }
+					force_add_trait = arsaces
+				}
+				1 = {
+					trigger = { mother = { has_trait = atropates } }
+					force_add_trait = atropates
+				}
+				1 = {
+					trigger = { mother = { has_trait = barca } }
+					force_add_trait = barca
+				}
+				1 = {
+					trigger = { mother = { has_trait = brennus } }
+					force_add_trait = brennus
+				}
+				1 = {
+					trigger = { mother = { has_trait = claudii } }
+					force_add_trait = claudii
+				}
+				1 = {
+					trigger = { mother = { has_trait = cornelii } }
+					force_add_trait = cornelii
+				}
+				1 = {
+					trigger = { mother = { has_trait = demosthenid } }
+					force_add_trait = demosthenid
+				}
+				1 = {
+					trigger = { mother = { has_trait = diodotus } }
+					force_add_trait = diodotus
+				}
+				1 = {
+					trigger = { mother = { has_trait = fabii } }
+					force_add_trait = fabii
+				}
+				1 = {
+					trigger = { mother = { has_trait = illyrius } }
+					force_add_trait = illyrius
+				}
+				1 = {
+					trigger = { mother = { has_trait = lagids } }
+					force_add_trait = lagids
+				}
+				1 = {
+					trigger = { mother = { has_trait = maurya } }
+					force_add_trait = maurya
+				}
+				1 = {
+					trigger = { mother = { has_trait = mithridates } }
+					force_add_trait = mithridates
+				}
+				1 = {
+					trigger = { mother = { has_trait = orontid } }
+					force_add_trait = orontid
+				}
+				1 = {
+					trigger = { mother = { has_trait = seleucids } }
+					force_add_trait = seleucids
+				}
+				1 = {
+					trigger = { mother = { has_trait = sophytid } }
+					force_add_trait = sophytid
+				}
+				1 = {
+					trigger = { mother = { has_trait = spartocid } }
+					force_add_trait = spartocid
+				}
+				1 = {
+					trigger = { mother = { has_trait = superbus } }
+					force_add_trait = superbus
+				}
+				1 = {
+					trigger = { mother = { has_trait = vercingetorix } }
+					force_add_trait = vercingetorix
+				}
+				1 = {
+					trigger = { mother = { has_trait = zadok } }
+					force_add_trait = zadok
+				}
+				1 = {
+					trigger = { mother = { has_trait = aeetes } }
+					force_add_trait = aeetes
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_aratus } }
+					force_add_trait = blood_of_aratus
+				}
+				1 = {
+					trigger = { mother = { has_trait = attalid } }
+					force_add_trait = attalid
+				}
+				1 = {
+					trigger = { mother = { has_trait = battiad } }
+					force_add_trait = battiad
+				}
+				1 = {
+					trigger = { mother = { has_trait = chera } }
+					force_add_trait = chera
+				}
+				1 = {
+					trigger = { mother = { has_trait = chola } }
+					force_add_trait = chola
+				}
+				1 = {
+					trigger = { mother = { has_trait = dido } }
+					force_add_trait = dido
+				}
+				1 = {
+					trigger = { mother = { has_trait = eumenid } }
+					force_add_trait = eumenid
+				}
+				1 = {
+					trigger = { mother = { has_trait = kalinga } }
+					force_add_trait = kalinga
+				}
+				1 = {
+					trigger = { mother = { has_trait = magas } }
+					force_add_trait = magas
+				}
+				1 = {
+					trigger = { mother = { has_trait = ariovistid } }
+					force_add_trait = ariovistid
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_menander } }
+					force_add_trait = blood_of_menander
+				}
+				1 = {
+					trigger = { mother = { has_trait = magonid } }
+					force_add_trait = magonid
+				}
+				1 = {
+					trigger = { mother = { has_trait = pandya } }
+					force_add_trait = pandya
+				}
+				1 = {
+					trigger = { mother = { has_trait = pharnabazid } }
+					force_add_trait = pharnabazid
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_porus } }
+					force_add_trait = blood_of_porus
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_vijaya } }
+					force_add_trait = blood_of_vijaya
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_zipoetes } }
+					force_add_trait = blood_of_zipoetes
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_aretid } }
+					force_add_trait = blood_of_aretid
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_bharata } }
+					force_add_trait = blood_of_bharata
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_david } }
+					force_add_trait = blood_of_david
+				}
+				1 = {
+					trigger = { mother = { has_trait = hannonid } }
+					force_add_trait = hannonid
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_obodid } }
+					force_add_trait = blood_of_obodid
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_pharnavazid } }
+					force_add_trait = blood_of_pharnavazid
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_shaushtatar } }
+					force_add_trait = blood_of_shaushtatar
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_forcos } }
+					force_add_trait = blood_of_forcos
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_pandava } }
+					force_add_trait = blood_of_pandava
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_arhan } }
+					force_add_trait = blood_of_arhan
+				}
+				1 = {
+					trigger = { mother = { has_trait = arganthonios } }
+					force_add_trait = arganthonios
+				}
+				1 = {
+					trigger = { mother = { has_trait = antenorid } }
+					force_add_trait = antenorid
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_midas } }
+					force_add_trait = blood_of_midas
+				}
+				1 = {
+					trigger = { mother = { has_trait = saba } }
+					force_add_trait = saba
+				}
+				1 = {
+					trigger = { mother = { has_trait = ateas } }
+					force_add_trait = ateas
+				}
+				1 = {
+					trigger = { mother = { has_trait = eurypontid } }
+					force_add_trait = eurypontid
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_teres } }
+					force_add_trait = blood_of_teres
+				}
+				1 = {
+					trigger = { mother = { has_trait = teucer } }
+					force_add_trait = teucer
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_pylaemenes } }
+					force_add_trait = blood_of_pylaemenes
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_albion_kings } }
+					force_add_trait = blood_of_albion_kings
+				}
+				1 = {
+					trigger = { mother = { has_trait = blood_of_germanic_kings } }
+					force_add_trait = blood_of_germanic_kings
+				}
+				1 = {
+					trigger = { mother = { has_trait = balbid } }
+					force_add_trait = balbid
+				}
+				1 = {
+					trigger = { mother = { has_trait = hecatomnid } }
+					force_add_trait = hecatomnid
+				}
+				1 = {
+					trigger = { mother = { has_trait = oxyartid } }
+					force_add_trait = oxyartid
+				}
+			}
+		}
+	}
+}
+
+# Character scope. The exceptions: Invictus missions and decisions that ask for a ruler with a
+# bloodline his mother brings. Only inside the ruling family of these nations.
+#  - Macedon (Last of the Argeads) and Cappadocia (Royalist): Argead blood from the mother.
+#  - Kalinga (Tamil Blood): any Tamil line from the mother.
+#  - Chola, Pandya, Chera, Tamilakam: the three Tamil lines add up until Unify Tamil Dynasties
+#    is taken, because that decision needs all three in one ruler.
+mlbl_mission_houses_effect = {
+	if = {
+		limit = {
+			exists = employer
+			employer = {
+				OR = {
+					tag = MAC
+					tag = CAP
+				}
+			}
+			from_ruler_family = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_trait = argeads }
+				exists = mother
+				mother = { has_trait = argeads }
+			}
+			force_add_trait = argeads
+		}
+	}
+	else_if = {
+		limit = {
+			exists = employer
+			employer = { tag = KAL }
+			from_ruler_family = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_trait = chola }
+				exists = mother
+				mother = { has_trait = chola }
+			}
+			force_add_trait = chola
+		}
+		if = {
+			limit = {
+				NOT = { has_trait = pandya }
+				exists = mother
+				mother = { has_trait = pandya }
+			}
+			force_add_trait = pandya
+		}
+		if = {
+			limit = {
+				NOT = { has_trait = chera }
+				exists = mother
+				mother = { has_trait = chera }
+			}
+			force_add_trait = chera
+		}
+	}
+	else_if = {
+		limit = {
+			exists = employer
+			employer = {
+				OR = {
+					tag = CHL
+					tag = PND
+					tag = CHR
+					tag = TAM
+				}
+				NOT = { has_variable = unified_tamil_dyansties }
+			}
+			from_ruler_family = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_trait = chola }
+				exists = father
+				father = { has_trait = chola }
+			}
+			force_add_trait = chola
+		}
+		if = {
+			limit = {
+				NOT = { has_trait = chola }
+				exists = mother
+				mother = { has_trait = chola }
+			}
+			force_add_trait = chola
+		}
+		if = {
+			limit = {
+				NOT = { has_trait = pandya }
+				exists = father
+				father = { has_trait = pandya }
+			}
+			force_add_trait = pandya
+		}
+		if = {
+			limit = {
+				NOT = { has_trait = pandya }
+				exists = mother
+				mother = { has_trait = pandya }
+			}
+			force_add_trait = pandya
+		}
+		if = {
+			limit = {
+				NOT = { has_trait = chera }
+				exists = father
+				father = { has_trait = chera }
+			}
+			force_add_trait = chera
+		}
+		if = {
+			limit = {
+				NOT = { has_trait = chera }
+				exists = mother
+				mother = { has_trait = chera }
+			}
+			force_add_trait = chera
+		}
+	}
+}
+
+# Character scope. Remembers which houses have existed in this game (mlbl_seen_*) and which
+# were alive in the last 15 years (mlbl_recent_*). Only a house that has existed and has been
+# gone for a while can resurface.
+mlbl_note_houses_effect = {
+	mlbl_note_house_effect = { HOUSE = achaemenid }
+	mlbl_note_house_effect = { HOUSE = aeacidae }
+	mlbl_note_house_effect = { HOUSE = agathocles }
+	mlbl_note_house_effect = { HOUSE = agiad }
+	mlbl_note_house_effect = { HOUSE = alcimachid }
+	mlbl_note_house_effect = { HOUSE = antigonids }
+	mlbl_note_house_effect = { HOUSE = antipatrid }
+	mlbl_note_house_effect = { HOUSE = argeads }
+	mlbl_note_house_effect = { HOUSE = arsaces }
+	mlbl_note_house_effect = { HOUSE = atropates }
+	mlbl_note_house_effect = { HOUSE = barca }
+	mlbl_note_house_effect = { HOUSE = brennus }
+	mlbl_note_house_effect = { HOUSE = claudii }
+	mlbl_note_house_effect = { HOUSE = cornelii }
+	mlbl_note_house_effect = { HOUSE = demosthenid }
+	mlbl_note_house_effect = { HOUSE = diodotus }
+	mlbl_note_house_effect = { HOUSE = fabii }
+	mlbl_note_house_effect = { HOUSE = illyrius }
+	mlbl_note_house_effect = { HOUSE = lagids }
+	mlbl_note_house_effect = { HOUSE = maurya }
+	mlbl_note_house_effect = { HOUSE = mithridates }
+	mlbl_note_house_effect = { HOUSE = orontid }
+	mlbl_note_house_effect = { HOUSE = seleucids }
+	mlbl_note_house_effect = { HOUSE = sophytid }
+	mlbl_note_house_effect = { HOUSE = spartocid }
+	mlbl_note_house_effect = { HOUSE = superbus }
+	mlbl_note_house_effect = { HOUSE = vercingetorix }
+	mlbl_note_house_effect = { HOUSE = zadok }
+	mlbl_note_house_effect = { HOUSE = aeetes }
+	mlbl_note_house_effect = { HOUSE = blood_of_aratus }
+	mlbl_note_house_effect = { HOUSE = attalid }
+	mlbl_note_house_effect = { HOUSE = battiad }
+	mlbl_note_house_effect = { HOUSE = chera }
+	mlbl_note_house_effect = { HOUSE = chola }
+	mlbl_note_house_effect = { HOUSE = dido }
+	mlbl_note_house_effect = { HOUSE = eumenid }
+	mlbl_note_house_effect = { HOUSE = kalinga }
+	mlbl_note_house_effect = { HOUSE = magas }
+	mlbl_note_house_effect = { HOUSE = ariovistid }
+	mlbl_note_house_effect = { HOUSE = blood_of_menander }
+	mlbl_note_house_effect = { HOUSE = magonid }
+	mlbl_note_house_effect = { HOUSE = pandya }
+	mlbl_note_house_effect = { HOUSE = pharnabazid }
+	mlbl_note_house_effect = { HOUSE = blood_of_porus }
+	mlbl_note_house_effect = { HOUSE = blood_of_vijaya }
+	mlbl_note_house_effect = { HOUSE = blood_of_zipoetes }
+	mlbl_note_house_effect = { HOUSE = blood_of_aretid }
+	mlbl_note_house_effect = { HOUSE = blood_of_bharata }
+	mlbl_note_house_effect = { HOUSE = blood_of_david }
+	mlbl_note_house_effect = { HOUSE = hannonid }
+	mlbl_note_house_effect = { HOUSE = blood_of_obodid }
+	mlbl_note_house_effect = { HOUSE = blood_of_pharnavazid }
+	mlbl_note_house_effect = { HOUSE = blood_of_shaushtatar }
+	mlbl_note_house_effect = { HOUSE = blood_of_forcos }
+	mlbl_note_house_effect = { HOUSE = blood_of_pandava }
+	mlbl_note_house_effect = { HOUSE = blood_of_arhan }
+	mlbl_note_house_effect = { HOUSE = arganthonios }
+	mlbl_note_house_effect = { HOUSE = antenorid }
+	mlbl_note_house_effect = { HOUSE = blood_of_midas }
+	mlbl_note_house_effect = { HOUSE = saba }
+	mlbl_note_house_effect = { HOUSE = ateas }
+	mlbl_note_house_effect = { HOUSE = eurypontid }
+	mlbl_note_house_effect = { HOUSE = blood_of_teres }
+	mlbl_note_house_effect = { HOUSE = teucer }
+	mlbl_note_house_effect = { HOUSE = blood_of_pylaemenes }
+	mlbl_note_house_effect = { HOUSE = blood_of_albion_kings }
+	mlbl_note_house_effect = { HOUSE = blood_of_germanic_kings }
+	mlbl_note_house_effect = { HOUSE = balbid }
+	mlbl_note_house_effect = { HOUSE = hecatomnid }
+	mlbl_note_house_effect = { HOUSE = oxyartid }
+}
+
+mlbl_note_house_effect = {
+	if = {
+		limit = { has_trait = $HOUSE$ }
+		set_global_variable = mlbl_seen_$HOUSE$
+		set_global_variable = {
+			name = mlbl_recent_$HOUSE$
+			days = 5475
+		}
+	}
+}
+
+# Country scope, one nation a year for the whole world (common/on_action/zz_mlbl_on_actions.txt).
+# Picks one of the 70 houses. If it has died out, an obscure man somewhere turns out to carry it.
+mlbl_world_check_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = mlbl_init } }
+		set_global_variable = mlbl_init
+		mlbl_init_effect = yes
+	}
+	set_global_variable = {
+		name = mlbl_world_cd
+		days = 350
+	}
+	random_list = {
+		1 = { mlbl_try_house_effect = { HOUSE = achaemenid CULTURE = pasargadi GROUP = persia } }
+		1 = { mlbl_try_house_effect = { HOUSE = aeacidae CULTURE = epirote GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = agathocles CULTURE = syracusan GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = agiad CULTURE = peloponnesian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = alcimachid CULTURE = thessalian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = antigonids CULTURE = macedonian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = antipatrid CULTURE = macedonian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = argeads CULTURE = macedonian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = arsaces CULTURE = parthian GROUP = persia } }
+		1 = { mlbl_try_house_effect = { HOUSE = atropates CULTURE = median GROUP = persia } }
+		1 = { mlbl_try_house_effect = { HOUSE = barca CULTURE = carthaginian GROUP = west_levantine } }
+		1 = { mlbl_try_house_effect = { HOUSE = brennus CULTURE = sennonian GROUP = gallic } }
+		1 = { mlbl_try_house_effect = { HOUSE = claudii CULTURE = roman GROUP = latin } }
+		1 = { mlbl_try_house_effect = { HOUSE = cornelii CULTURE = roman GROUP = latin } }
+		1 = { mlbl_try_house_effect = { HOUSE = demosthenid CULTURE = athenian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = diodotus CULTURE = macedonian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = fabii CULTURE = roman GROUP = latin } }
+		1 = { mlbl_try_house_effect = { HOUSE = illyrius CULTURE = taulantian GROUP = illyrian_group } }
+		1 = { mlbl_try_house_effect = { HOUSE = lagids CULTURE = macedonian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = maurya CULTURE = magadhi GROUP = pracyan } }
+		1 = { mlbl_try_house_effect = { HOUSE = mithridates CULTURE = pasargadi GROUP = persia } }
+		1 = { mlbl_try_house_effect = { HOUSE = orontid CULTURE = armenian GROUP = anatolian } }
+		1 = { mlbl_try_house_effect = { HOUSE = seleucids CULTURE = macedonian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = sophytid CULTURE = macedonian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = spartocid CULTURE = bosporan GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = superbus CULTURE = etruscan GROUP = latin } }
+		1 = { mlbl_try_house_effect = { HOUSE = vercingetorix CULTURE = arverni GROUP = gallic } }
+		1 = { mlbl_try_house_effect = { HOUSE = zadok CULTURE = hebrew GROUP = west_levantine } }
+		1 = { mlbl_try_house_effect = { HOUSE = aeetes CULTURE = colchian GROUP = caucasian } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_aratus CULTURE = achaean GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = attalid CULTURE = greco_pontic GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = battiad CULTURE = cyrenaican GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = chera CULTURE = cheran GROUP = indian } }
+		1 = { mlbl_try_house_effect = { HOUSE = chola CULTURE = cholan GROUP = indian } }
+		1 = { mlbl_try_house_effect = { HOUSE = dido CULTURE = phoenician GROUP = west_levantine } }
+		1 = { mlbl_try_house_effect = { HOUSE = eumenid CULTURE = thracian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = kalinga CULTURE = kalingan GROUP = pracyan } }
+		1 = { mlbl_try_house_effect = { HOUSE = magas CULTURE = macedonian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = ariovistid CULTURE = suebian GROUP = germanic } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_menander CULTURE = macedonian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = magonid CULTURE = carthaginian GROUP = west_levantine } }
+		1 = { mlbl_try_house_effect = { HOUSE = pandya CULTURE = pandyan GROUP = indian } }
+		1 = { mlbl_try_house_effect = { HOUSE = pharnabazid CULTURE = pasargadi GROUP = persia } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_porus CULTURE = purus GROUP = aryan } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_vijaya CULTURE = lankan GROUP = aryan } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_zipoetes CULTURE = bithynian GROUP = thrace_group } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_aretid CULTURE = nabatean GROUP = south_levantine } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_bharata CULTURE = kuru GROUP = aryan } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_david CULTURE = hebrew GROUP = west_levantine } }
+		1 = { mlbl_try_house_effect = { HOUSE = hannonid CULTURE = carthaginian GROUP = west_levantine } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_obodid CULTURE = nabatean GROUP = south_levantine } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_pharnavazid CULTURE = ibero GROUP = caucasian } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_shaushtatar CULTURE = mitanni GROUP = aryan } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_forcos CULTURE = nuragic GROUP = proto_european } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_pandava CULTURE = kuru GROUP = aryan } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_arhan CULTURE = albanian GROUP = caucasian } }
+		1 = { mlbl_try_house_effect = { HOUSE = arganthonios CULTURE = turdetanian GROUP = iberia } }
+		1 = { mlbl_try_house_effect = { HOUSE = antenorid CULTURE = venetic GROUP = latin } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_midas CULTURE = paphlagonian GROUP = anatolian } }
+		1 = { mlbl_try_house_effect = { HOUSE = saba CULTURE = sheban GROUP = south_arabian } }
+		1 = { mlbl_try_house_effect = { HOUSE = ateas CULTURE = scythian GROUP = scythian_east } }
+		1 = { mlbl_try_house_effect = { HOUSE = eurypontid CULTURE = peloponnesian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_teres CULTURE = odrysi GROUP = thrace_group } }
+		1 = { mlbl_try_house_effect = { HOUSE = teucer CULTURE = cypriot GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_pylaemenes CULTURE = paphlagonian GROUP = anatolian } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_albion_kings CULTURE = dumnonian GROUP = britannic } }
+		1 = { mlbl_try_house_effect = { HOUSE = blood_of_germanic_kings CULTURE = suebian GROUP = germanic } }
+		1 = { mlbl_try_house_effect = { HOUSE = balbid CULTURE = carthaginian GROUP = west_levantine } }
+		1 = { mlbl_try_house_effect = { HOUSE = hecatomnid CULTURE = carian GROUP = hellenic } }
+		1 = { mlbl_try_house_effect = { HOUSE = oxyartid CULTURE = bactrian GROUP = bactrian } }
+	}
+}
+
+# The houses that exist at game start, so a game saved before v1.28 can get back the ones it
+# already lost. Mission bloodlines only count once somebody has won them.
+mlbl_init_effect = {
+	set_global_variable = mlbl_seen_achaemenid
+	set_global_variable = mlbl_seen_aeacidae
+	set_global_variable = mlbl_seen_agathocles
+	set_global_variable = mlbl_seen_agiad
+	set_global_variable = mlbl_seen_alcimachid
+	set_global_variable = mlbl_seen_antigonids
+	set_global_variable = mlbl_seen_antipatrid
+	set_global_variable = mlbl_seen_argeads
+	set_global_variable = mlbl_seen_atropates
+	set_global_variable = mlbl_seen_barca
+	set_global_variable = mlbl_seen_brennus
+	set_global_variable = mlbl_seen_claudii
+	set_global_variable = mlbl_seen_cornelii
+	set_global_variable = mlbl_seen_demosthenid
+	set_global_variable = mlbl_seen_fabii
+	set_global_variable = mlbl_seen_illyrius
+	set_global_variable = mlbl_seen_lagids
+	set_global_variable = mlbl_seen_maurya
+	set_global_variable = mlbl_seen_mithridates
+	set_global_variable = mlbl_seen_orontid
+	set_global_variable = mlbl_seen_seleucids
+	set_global_variable = mlbl_seen_sophytid
+	set_global_variable = mlbl_seen_spartocid
+	set_global_variable = mlbl_seen_superbus
+	set_global_variable = mlbl_seen_zadok
+	set_global_variable = mlbl_seen_attalid
+	set_global_variable = mlbl_seen_chera
+	set_global_variable = mlbl_seen_chola
+	set_global_variable = mlbl_seen_eumenid
+	set_global_variable = mlbl_seen_kalinga
+	set_global_variable = mlbl_seen_magas
+	set_global_variable = mlbl_seen_magonid
+	set_global_variable = mlbl_seen_pandya
+	set_global_variable = mlbl_seen_pharnabazid
+	set_global_variable = mlbl_seen_blood_of_porus
+	set_global_variable = mlbl_seen_blood_of_vijaya
+	set_global_variable = mlbl_seen_blood_of_zipoetes
+	set_global_variable = mlbl_seen_blood_of_david
+	set_global_variable = mlbl_seen_hannonid
+	set_global_variable = mlbl_seen_blood_of_pandava
+	set_global_variable = mlbl_seen_blood_of_midas
+	set_global_variable = mlbl_seen_saba
+	set_global_variable = mlbl_seen_eurypontid
+	set_global_variable = mlbl_seen_blood_of_teres
+	set_global_variable = mlbl_seen_teucer
+	set_global_variable = mlbl_seen_blood_of_pylaemenes
+	set_global_variable = mlbl_seen_balbid
+	set_global_variable = mlbl_seen_hecatomnid
+	set_global_variable = mlbl_seen_oxyartid
+}
+
+mlbl_try_house_effect = {
+	if = {
+		limit = {
+			has_global_variable = mlbl_seen_$HOUSE$
+			NOT = { has_global_variable = mlbl_recent_$HOUSE$ }
+			NOT = {
+				any_country = {
+					any_character = { has_trait = $HOUSE$ }
+				}
+			}
+		}
+		# The house's own culture first, then its culture group.
+		if = {
+			limit = {
+				any_country = {
+					has_land = yes
+					any_character = {
+						has_culture = $CULTURE$
+						mlbl_claimant_trigger = yes
+					}
+				}
+			}
+			mlbl_resurface_effect = { HOUSE = $HOUSE$ KIND = has_culture WHICH = $CULTURE$ }
+		}
+		else_if = {
+			limit = {
+				any_country = {
+					has_land = yes
+					any_character = {
+						has_culture_group = $GROUP$
+						mlbl_claimant_trigger = yes
+					}
+				}
+			}
+			mlbl_resurface_effect = { HOUSE = $HOUSE$ KIND = has_culture_group WHICH = $GROUP$ }
+		}
+	}
+}
+
+mlbl_resurface_effect = {
+	set_global_variable = {
+		name = mlbl_world_cd
+		days = 1825
+	}
+	set_global_variable = {
+		name = mlbl_recent_$HOUSE$
+		days = 5475
+	}
+	random_country = {
+		limit = {
+			has_land = yes
+			any_character = {
+				$KIND$ = $WHICH$
+				mlbl_claimant_trigger = yes
+			}
+		}
+		random_character = {
+			limit = {
+				$KIND$ = $WHICH$
+				mlbl_claimant_trigger = yes
+			}
+			save_scope_as = mlbl_claimant
+		}
+		if = {
+			limit = { is_ai = yes }
+			scope:mlbl_claimant = { force_add_trait = $HOUSE$ }
+		}
+		else = {
+			scope:mlbl_claimant = { set_variable = mlbl_claim_$HOUSE$ }
+			trigger_event = { id = mlbl.1 }
+		}
+	}
+}
+
+# Character scope: the claimant is recognised.
+mlbl_accept_claim_effect = {
+	if = {
+		limit = { has_variable = mlbl_claim_achaemenid }
+		force_add_trait = achaemenid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_aeacidae }
+		force_add_trait = aeacidae
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_agathocles }
+		force_add_trait = agathocles
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_agiad }
+		force_add_trait = agiad
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_alcimachid }
+		force_add_trait = alcimachid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_antigonids }
+		force_add_trait = antigonids
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_antipatrid }
+		force_add_trait = antipatrid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_argeads }
+		force_add_trait = argeads
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_arsaces }
+		force_add_trait = arsaces
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_atropates }
+		force_add_trait = atropates
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_barca }
+		force_add_trait = barca
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_brennus }
+		force_add_trait = brennus
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_claudii }
+		force_add_trait = claudii
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_cornelii }
+		force_add_trait = cornelii
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_demosthenid }
+		force_add_trait = demosthenid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_diodotus }
+		force_add_trait = diodotus
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_fabii }
+		force_add_trait = fabii
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_illyrius }
+		force_add_trait = illyrius
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_lagids }
+		force_add_trait = lagids
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_maurya }
+		force_add_trait = maurya
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_mithridates }
+		force_add_trait = mithridates
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_orontid }
+		force_add_trait = orontid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_seleucids }
+		force_add_trait = seleucids
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_sophytid }
+		force_add_trait = sophytid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_spartocid }
+		force_add_trait = spartocid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_superbus }
+		force_add_trait = superbus
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_vercingetorix }
+		force_add_trait = vercingetorix
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_zadok }
+		force_add_trait = zadok
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_aeetes }
+		force_add_trait = aeetes
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_aratus }
+		force_add_trait = blood_of_aratus
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_attalid }
+		force_add_trait = attalid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_battiad }
+		force_add_trait = battiad
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_chera }
+		force_add_trait = chera
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_chola }
+		force_add_trait = chola
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_dido }
+		force_add_trait = dido
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_eumenid }
+		force_add_trait = eumenid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_kalinga }
+		force_add_trait = kalinga
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_magas }
+		force_add_trait = magas
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_ariovistid }
+		force_add_trait = ariovistid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_menander }
+		force_add_trait = blood_of_menander
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_magonid }
+		force_add_trait = magonid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_pandya }
+		force_add_trait = pandya
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_pharnabazid }
+		force_add_trait = pharnabazid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_porus }
+		force_add_trait = blood_of_porus
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_vijaya }
+		force_add_trait = blood_of_vijaya
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_zipoetes }
+		force_add_trait = blood_of_zipoetes
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_aretid }
+		force_add_trait = blood_of_aretid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_bharata }
+		force_add_trait = blood_of_bharata
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_david }
+		force_add_trait = blood_of_david
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_hannonid }
+		force_add_trait = hannonid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_obodid }
+		force_add_trait = blood_of_obodid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_pharnavazid }
+		force_add_trait = blood_of_pharnavazid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_shaushtatar }
+		force_add_trait = blood_of_shaushtatar
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_forcos }
+		force_add_trait = blood_of_forcos
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_pandava }
+		force_add_trait = blood_of_pandava
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_arhan }
+		force_add_trait = blood_of_arhan
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_arganthonios }
+		force_add_trait = arganthonios
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_antenorid }
+		force_add_trait = antenorid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_midas }
+		force_add_trait = blood_of_midas
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_saba }
+		force_add_trait = saba
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_ateas }
+		force_add_trait = ateas
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_eurypontid }
+		force_add_trait = eurypontid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_teres }
+		force_add_trait = blood_of_teres
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_teucer }
+		force_add_trait = teucer
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_pylaemenes }
+		force_add_trait = blood_of_pylaemenes
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_albion_kings }
+		force_add_trait = blood_of_albion_kings
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_germanic_kings }
+		force_add_trait = blood_of_germanic_kings
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_balbid }
+		force_add_trait = balbid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_hecatomnid }
+		force_add_trait = hecatomnid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_oxyartid }
+		force_add_trait = oxyartid
+	}
+}
+
+mlbl_clear_claim_effect = {
+	if = {
+		limit = { has_variable = mlbl_claim_achaemenid }
+		remove_variable = mlbl_claim_achaemenid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_aeacidae }
+		remove_variable = mlbl_claim_aeacidae
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_agathocles }
+		remove_variable = mlbl_claim_agathocles
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_agiad }
+		remove_variable = mlbl_claim_agiad
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_alcimachid }
+		remove_variable = mlbl_claim_alcimachid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_antigonids }
+		remove_variable = mlbl_claim_antigonids
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_antipatrid }
+		remove_variable = mlbl_claim_antipatrid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_argeads }
+		remove_variable = mlbl_claim_argeads
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_arsaces }
+		remove_variable = mlbl_claim_arsaces
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_atropates }
+		remove_variable = mlbl_claim_atropates
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_barca }
+		remove_variable = mlbl_claim_barca
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_brennus }
+		remove_variable = mlbl_claim_brennus
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_claudii }
+		remove_variable = mlbl_claim_claudii
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_cornelii }
+		remove_variable = mlbl_claim_cornelii
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_demosthenid }
+		remove_variable = mlbl_claim_demosthenid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_diodotus }
+		remove_variable = mlbl_claim_diodotus
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_fabii }
+		remove_variable = mlbl_claim_fabii
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_illyrius }
+		remove_variable = mlbl_claim_illyrius
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_lagids }
+		remove_variable = mlbl_claim_lagids
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_maurya }
+		remove_variable = mlbl_claim_maurya
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_mithridates }
+		remove_variable = mlbl_claim_mithridates
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_orontid }
+		remove_variable = mlbl_claim_orontid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_seleucids }
+		remove_variable = mlbl_claim_seleucids
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_sophytid }
+		remove_variable = mlbl_claim_sophytid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_spartocid }
+		remove_variable = mlbl_claim_spartocid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_superbus }
+		remove_variable = mlbl_claim_superbus
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_vercingetorix }
+		remove_variable = mlbl_claim_vercingetorix
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_zadok }
+		remove_variable = mlbl_claim_zadok
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_aeetes }
+		remove_variable = mlbl_claim_aeetes
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_aratus }
+		remove_variable = mlbl_claim_blood_of_aratus
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_attalid }
+		remove_variable = mlbl_claim_attalid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_battiad }
+		remove_variable = mlbl_claim_battiad
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_chera }
+		remove_variable = mlbl_claim_chera
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_chola }
+		remove_variable = mlbl_claim_chola
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_dido }
+		remove_variable = mlbl_claim_dido
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_eumenid }
+		remove_variable = mlbl_claim_eumenid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_kalinga }
+		remove_variable = mlbl_claim_kalinga
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_magas }
+		remove_variable = mlbl_claim_magas
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_ariovistid }
+		remove_variable = mlbl_claim_ariovistid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_menander }
+		remove_variable = mlbl_claim_blood_of_menander
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_magonid }
+		remove_variable = mlbl_claim_magonid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_pandya }
+		remove_variable = mlbl_claim_pandya
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_pharnabazid }
+		remove_variable = mlbl_claim_pharnabazid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_porus }
+		remove_variable = mlbl_claim_blood_of_porus
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_vijaya }
+		remove_variable = mlbl_claim_blood_of_vijaya
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_zipoetes }
+		remove_variable = mlbl_claim_blood_of_zipoetes
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_aretid }
+		remove_variable = mlbl_claim_blood_of_aretid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_bharata }
+		remove_variable = mlbl_claim_blood_of_bharata
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_david }
+		remove_variable = mlbl_claim_blood_of_david
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_hannonid }
+		remove_variable = mlbl_claim_hannonid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_obodid }
+		remove_variable = mlbl_claim_blood_of_obodid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_pharnavazid }
+		remove_variable = mlbl_claim_blood_of_pharnavazid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_shaushtatar }
+		remove_variable = mlbl_claim_blood_of_shaushtatar
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_forcos }
+		remove_variable = mlbl_claim_blood_of_forcos
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_pandava }
+		remove_variable = mlbl_claim_blood_of_pandava
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_arhan }
+		remove_variable = mlbl_claim_blood_of_arhan
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_arganthonios }
+		remove_variable = mlbl_claim_arganthonios
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_antenorid }
+		remove_variable = mlbl_claim_antenorid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_midas }
+		remove_variable = mlbl_claim_blood_of_midas
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_saba }
+		remove_variable = mlbl_claim_saba
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_ateas }
+		remove_variable = mlbl_claim_ateas
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_eurypontid }
+		remove_variable = mlbl_claim_eurypontid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_teres }
+		remove_variable = mlbl_claim_blood_of_teres
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_teucer }
+		remove_variable = mlbl_claim_teucer
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_pylaemenes }
+		remove_variable = mlbl_claim_blood_of_pylaemenes
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_albion_kings }
+		remove_variable = mlbl_claim_blood_of_albion_kings
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_blood_of_germanic_kings }
+		remove_variable = mlbl_claim_blood_of_germanic_kings
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_balbid }
+		remove_variable = mlbl_claim_balbid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_hecatomnid }
+		remove_variable = mlbl_claim_hecatomnid
+	}
+	if = {
+		limit = { has_variable = mlbl_claim_oxyartid }
+		remove_variable = mlbl_claim_oxyartid
+	}
+}

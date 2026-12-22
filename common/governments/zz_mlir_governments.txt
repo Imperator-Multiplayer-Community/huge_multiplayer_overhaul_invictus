@@ -1,0 +1,35 @@
+﻿# Imperial Republic (MLIR), v1.26: the republic's counterpart to Invictus's imperium.
+# Formed with the decision mlir_create_imperial_republic. The type is republic, so the senate,
+# the elections and the republican laws all stay.
+# As in every government, "bonus" needs the idea slots filled with matching ideas, "base" always applies.
+imperial_republic = {
+	military_ideas = 1
+	civic_ideas = 1
+	oratory_ideas = 1
+	religious_ideas = 1
+	type = republic
+
+	bonus = {
+		global_citizen_output = output_huge_svalue
+		global_citizen_happyness = happiness_large_svalue
+		global_manpower_modifier = 0.1
+		cultural_integration_speed_modifier = 0.25
+	}
+	base = {
+		country_civilization_value = 25
+		# Overmighty commanders: Marius, Sulla, Caesar.
+		general_loyalty = -5
+		governor_loyalty = -5
+	}
+
+	minimum_electable_age = 35
+
+	election_delay = 10
+	ruler_term = 5
+
+	has_co_ruler = yes
+
+	can_deify_ruler = no
+
+	color = hsv { 0.55  0.95  0.45 }
+}

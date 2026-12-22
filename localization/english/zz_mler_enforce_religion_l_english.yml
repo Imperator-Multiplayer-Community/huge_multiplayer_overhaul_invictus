@@ -1,0 +1,9 @@
+﻿l_english:
+ # Enforce Religion on client states (MLER), v1.25, suggested by Pope
+ mler_enforce_religion:0 "Enforce Religion"
+ mler_theocracy_tt:0 "We are a #Y $theocratic_monarchy$#!, a #Y $theocratic_republic$#! or an #Y $imperial_cult$#!"
+ mler_other_religion_tt:0 "Their state religion is different from ours"
+ mler_effect_tt:0 "[SCOPE.sC('target').GetName] adopts our state religion, #Y [SCOPE.GetRootScope.GetCountry.GetReligion.GetName]#!. Their ruler and the loyal members of the ruler's family convert too.\nTheir pops keep their own religion until they are converted."
+ mler.1.t:0 "The Faith of Our Overlord"
+ mler.1.desc:0 "[SCOPE.sC('mler_overlord').GetName] has ordered us to honour their gods. Our state religion is now #Y [SCOPE.GetRootScope.GetCountry.GetReligion.GetName]#!, and our ruler has bowed before the new altars. Our people still pray as their forefathers did."
+ mler.1.a:0 "We have little choice."

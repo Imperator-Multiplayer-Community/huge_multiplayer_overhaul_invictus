@@ -1,0 +1,24 @@
+[h2]Version 1.25 - From monarchy to republic, and Enforce Religion[/h2]
+
+[h3]New mission: The Throne Thrown Down[/h3]
+A monarchy can now overthrow its king and become a republic. Reworked from the Molon Labe mission of the same name.
+[list]
+[*][b]Who:[/b] independent monarchies with at least 5 territories. Players only. Pick it in the missions window.
+[*][b]Choose who leads:[/b] the people (Democratic Republic) or the great families (Oligarchic Republic).
+[*][b]Build Republican Support (0-100):[/b] pick a champion, let the people speak, build a court and a forum in your capital and arm the cause. Choices that cost more give more support. It takes at least three years, and your characters lose 5 loyalty meanwhile.
+[*][b]Other players can get involved:[/b] your envoys ask up to three neighbours for help, players first. They can send gold or agents, stay out, or warn your king.
+[*][b]The king falls:[/b] with 90 support and 50 stability he can give up the crown without a war. Otherwise he leads a [b]civil war[/b] and takes 20% to 75% of your states outside the capital's. The more support you have, the fewer he takes.
+[*][b]If you win:[/b] a republic led by your champion, +10 stability and a 10-year bonus. A law that allows legions carries over. No dictator can be appointed for the first 10 years.
+[*][b]If you lose:[/b] the monarchy returns.
+[*]The mission can be taken again after 20 years.
+[/list]
+
+[h3]New button: Enforce Religion on client states[/h3]
+Suggested by Pope.
+[list]
+[*]A [b]Theocratic Monarchy[/b] or an [b]Imperial Cult[/b] (the empire that deifies its rulers) can make its client state adopt its own state religion. [b]No cost.[/b] No other government type can do it.
+[*]The client state's ruler and the loyal members of the ruler's family convert too. Its pops keep their own religion until they are converted.
+[*]It works on normal client states and on Forced Client States. A player whose nation is converted gets an event.
+[*][b]Where to find it:[/b] open the diplomacy window of your client state and press [i]Enforce Religion[/i], below the other diplomatic actions. Hover over it to see what is missing.
+[/list]
+The AI does not use this button.

@@ -1,0 +1,11 @@
+﻿l_simp_chinese:
+ mlrc_league_cap_tt:0 "我们的同盟城市数量低于国家等级允许的上限 (#Y [SCOPE.ScriptValue('mlrc_tt_league_count')|0]/[SCOPE.ScriptValue('mlrc_tt_cap')|0]#!)"
+ mlrc_merc_cap_tt:0 "我们的佣兵国数量低于国家等级允许的上限 (#Y [SCOPE.ScriptValue('mlrc_tt_merc_count')|0]/[SCOPE.ScriptValue('mlrc_tt_cap')|0]#!)"
+ mlrc_league_law_tt:0 "我们已颁布法律#Y $republican_mediterranean_3$#!(罗马:#Y $lex_caecilia$#!,迦太基:#Y $republican_mediterranean_car_3$#!)"
+ mlrc_merc_law_tt:0 "我们已颁布法律#Y $mercenary_reliance$#!(迦太基:#Y $republic_military_recruitment_car_1$#!)"
+ mlrc_allows_league_cities_tt:0 "允许建立#Y 同盟城市#!:在城市的战术选项卡中将其变为贸易附属国。"
+ mlrc_allows_merc_states_tt:0 "允许建立#Y 佣兵国#!:在城市的战术选项卡中将其变为佣兵附属国。"
+ mlrc_mercenary_contract_law:0 "$mercenary_reliance$"
+ mlrc_mercenary_contract_law_desc:0 "既然有人愿意为白银而战,何必让我们的公民去送死?将领以契约雇佣,其中最优秀者将获得一座属于自己的城市。"
+ mlrc_mercenary_contract_law_rom:0 "$mercenary_reliance$"
+ mlrc_mercenary_contract_law_rom_desc:0 "既然有人愿意为白银而战,何必让我们的公民去送死?将领以契约雇佣,其中最优秀者将获得一座属于自己的城市。"

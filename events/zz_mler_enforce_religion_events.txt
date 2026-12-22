@@ -1,0 +1,14 @@
+﻿# Enforce Religion (MLER) - v1.25, events.
+# mler.1: our overlord made us adopt its state religion (client state, players only).
+namespace = mler
+
+mler.1 = {
+	type = country_event
+	title = mler.1.t
+	desc = mler.1.desc
+	picture = religious_rite
+
+	option = {
+		name = mler.1.a
+	}
+}

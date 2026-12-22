@@ -1,0 +1,46 @@
+﻿# A Senate That Bargains (MLSN), v1.27: the temporary answer to "take that culture's rights away".
+# The culture stays integrated.
+culture_decisions = {
+	mlsn_restrict_privileges = {
+		potential = {
+			is_republic = yes
+			NOT = { primary_culture = scope:target_culture.culture }
+			scope:target_culture = { is_integrated = yes }
+		}
+		allow = {
+			custom_tooltip = {
+				text = mlsn_cd_restricted_tt
+				scope:target_culture = {
+					NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+				}
+			}
+			stability >= 20
+		}
+		effect = {
+			mlsn_restrict_privileges_effect = yes
+			approval_effect = {
+				PARTY = optimates_party
+				VALUE = party_approval_small_svalue
+			}
+			approval_effect = {
+				PARTY = traditionalist_party
+				VALUE = party_approval_small_svalue
+			}
+			approval_effect = {
+				PARTY = populares_party
+				VALUE = party_disapproval_small_svalue
+			}
+			approval_effect = {
+				PARTY = democratic_party
+				VALUE = party_disapproval_small_svalue
+			}
+			approval_effect = {
+				PARTY = boni_party
+				VALUE = party_disapproval_small_svalue
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

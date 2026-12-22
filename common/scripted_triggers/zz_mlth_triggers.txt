@@ -1,0 +1,25 @@
+﻿# The Throne Thrown Down (MLTH) - triggers.
+
+# Country scope: the mission is running, or its last event is open.
+mlth_running_trigger = {
+	has_variable = mlth_support
+}
+
+# Character scope, root = the country: someone who could rule the republic.
+mlth_champion_candidate_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_ruler = no
+	from_ruler_family = no
+	is_mercenary = no
+	prisoner = no
+}
+
+# Country scope, root = the nation in revolution: a neighbour worth asking for help.
+mlth_can_be_asked_trigger = {
+	num_of_cities >= 1
+	has_civil_war = no
+	NOT = { war_with = root }
+	NOT = { is_subject_of = root }
+	NOT = { has_variable = mlth_asked }
+}

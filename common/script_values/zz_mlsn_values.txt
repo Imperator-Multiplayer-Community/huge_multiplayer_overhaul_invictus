@@ -1,0 +1,38 @@
+﻿# A Senate That Bargains (MLSN), v1.27 - script values.
+
+# Country scope, scope:agenda_culture set: number of rights that culture holds.
+mlsn_culture_rights_svalue = {
+	value = 0
+	scope:agenda_culture = {
+		if = {
+			limit = { has_country_culture_modifier = right_to_enter_contracts }
+			add = 1
+		}
+		if = {
+			limit = { has_country_culture_modifier = torture_protection }
+			add = 1
+		}
+		if = {
+			limit = { has_country_culture_modifier = inheritance_right }
+			add = 1
+		}
+		if = {
+			limit = { has_country_culture_modifier = right_of_marriage }
+			add = 1
+		}
+		if = {
+			limit = { has_country_culture_modifier = officer_right }
+			add = 1
+		}
+	}
+}
+
+# Price of Win Over the Senate: six months of income, at least 50 gold.
+mlsn_win_over_cost_svalue = {
+	value = has_monthly_income
+	multiply = 6
+	min = 50
+}
+
+mlsn_win_over_approval_svalue = 10
+mlsn_come_to_terms_approval_svalue = 10

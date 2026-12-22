@@ -1,0 +1,112 @@
+﻿# Free league cities (MLRC), v1.24. Replaces Invictus's file of the same name.
+# Changes: a republican maritime law instead of the invention (mlrc_has_league_law_trigger), no
+# political influence cost, and a cap by nation rank (zz_mlrc_release_city_values.txt).
+# pth_league_city_var is the Parthian mission reward: one league city without the law.
+league_city_button = {
+    scope = province
+	saved_scopes = {
+		player
+	}
+	confirm_title = "league_city_title"
+	confirm_text = "league_city_desc"
+    is_shown = { # Can be omitted as always true
+		scope:player = {
+			has_dlc = "Heirs of Alexander"
+			OR = {
+				is_republic = yes
+				mlrc_has_league_law_trigger = yes
+				has_variable = pth_league_city_var
+			}
+		}
+		has_owner = yes
+		controller = scope:player
+		owner = scope:player
+    }
+	ai_is_valid = {
+		always = no
+	}
+    is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = {
+					has_city_status = yes
+				}
+			}
+			has_city_status = yes
+		}
+		trigger_if = {
+			limit = {
+				scope:player = {
+					is_tribal = yes
+				}
+			}
+			scope:player = {
+				is_tribal = no
+			}
+		}
+		trigger_if = {
+			limit = {
+				is_capital = yes
+			}
+			is_capital = no
+		}
+		trigger_if = {
+			limit = {
+				scope:player = {
+					war = yes
+				}
+			}
+			scope:player = {
+				war = no 
+			}
+		}
+		custom_tooltip = {
+			text = mlrc_league_law_tt
+			scope:player = {
+				OR = {
+					mlrc_has_league_law_trigger = yes
+					has_variable = pth_league_city_var
+				}
+			}
+		}
+		custom_tooltip = {
+			text = mlrc_league_cap_tt
+			scope:player = { mlrc_league_count < mlrc_release_cap }
+		}
+    }
+	
+    effect = {
+		custom_tooltip = "LEAGUE_CITY_STATE_EFFECT_TT"
+		hidden_effect = {
+			owner = {
+				save_scope_as = pParent
+			}
+			create_country = {
+				create_character = {
+					culture = root.dominant_province_culture
+					religion = root.dominant_province_religion
+					age = 30
+					save_scope_as = saved_merc_leader
+				}
+				set_as_ruler = scope:saved_merc_leader
+				save_scope_as = pChild
+				scope:saved_merc_leader = {
+					add_martial = 2
+				}
+			}
+			scope:pChild = {
+				change_government = democratic_republic
+			}
+			scope:pParent = {
+				make_subject = {
+					target = scope:pChild
+					type = subject_league_city_state
+				}
+				if = {
+					limit = { has_variable = pth_league_city_var }
+					remove_variable = pth_league_city_var
+				}
+			}
+		}
+	}
+}

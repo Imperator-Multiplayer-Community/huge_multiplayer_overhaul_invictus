@@ -1,7 +1,7 @@
 ﻿l_simp_chinese:
  # Great Power by population (MLGP) and forced client states (MLFC), v1.20, suggested by Krook
  mlgp_great_power_modifier:0 "大国"
- mlgp_great_power_modifier_desc:0 "人口达到#Y 6000#!个或以上时，我们即为大国。本模组中大国地位取决于人口而非领土。人口低于#Y 5700#!时失去此地位。"
+ mlgp_great_power_modifier_desc:0 "人口达到#Y 6000#!个或以上时，我们即为大国。本模组中大国地位取决于人口而非领土。人口低于#Y 5700#!时失去此地位。我们的同盟城市和佣兵国的人口也计算在内。"
  mlgp_great_power_tt:0 "我们是#Y大国#!：享有大国的加成与负担。"
  mlgp.1.t:0 "大国"
  mlgp.1.desc:0 "我国人口已超过6000。已知世界的各国宫廷都称我们为大国，弱小的国家或寻求我们的友谊，或畏惧我们的怒火。\n\n只要人口不低于#Y 5700#!，我们就保持大国地位。"

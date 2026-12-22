@@ -1,0 +1,1611 @@
+﻿# A Senate That Bargains (MLSN), v1.27: what happens when the ruler's own party forces its demand.
+# Based on Invictus's senate_objectives and senate_objective_roman events, which stay untouched
+# but are no longer called for these demands.
+# 1-3 laws, 4-5 terms of office, 6-8 Roman laws, 9 and 11 rights for a culture, 10 and 12 privileges.
+namespace = mlsn
+
+mlsn.1 = { # Change Law Generic - Oligarchic
+	type = country_event
+	title = "senate_objectives.1.t"
+	desc = "senate_objectives.1.desc"
+	picture = council_country
+	left_portrait = current_ruler
+	right_portrait = scope:politician_scope
+
+	immediate = {
+		set_variable = force_agenda_active
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = oligarchic_party }
+				}
+			}
+			random_character = {
+				limit = { is_leader_of_party_type = oligarchic_party }
+				save_scope_as = politician_scope
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = { is_leader_of_party_type = oligarchic_party }
+				any_character = {
+					is_ruler = no
+					party_type = oligarchic_party
+				}
+			}
+			random_character = {
+				limit = {
+					is_ruler = no
+					party_type = oligarchic_party
+				}
+				save_scope_as = politician_scope
+			}
+		}
+	}
+
+	option = { # Allow: passes exactly the law the party asked for
+		name = "senate_objectives.1.a"
+		set_variable = {
+			name = party_law_change_cooldown
+			days = 7300 # 20 years
+			value = var:sen_obj_cha_law_oli_target
+		}
+		if = {
+			limit = { var:sen_obj_cha_law_oli_target = 1 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_religious_car_3
+			}
+			else = { change_law = republican_religious_3 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_oli_target = 2 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_integration_car_3
+			}
+			else = { change_law = republican_integration_3 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_oli_target = 3 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_citizen_car_2
+			}
+			else = { change_law = republican_citizen_2 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_oli_target = 5 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_mediterranean_car_2
+			}
+			else = { change_law = republican_mediterranean_2 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_oli_target = 6 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republic_corruption_car_4
+			}
+			else = { change_law = republic_corruption_4 }
+		}
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = oligarchic_party
+			VALUE = senate_agenda_passed_medium_svalue
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Come to terms
+		name = mlsn_come_to_terms_option
+		trigger = { NOT = { has_country_modifier = mlsn_terms_oligarchic } }
+		mlsn_come_to_terms_oligarchic_effect = yes
+		ai_chance = { factor = 0 }
+	}
+
+	option = { # Veto
+		name = "senate_objectives.1.b"
+		current_ruler = { add_popularity = subtract_popularity_large }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = oligarchic_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = oligarchic_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.2 = { # Change Law Generic - Democratic
+	type = country_event
+	title = "senate_objectives.2.t"
+	desc = "senate_objectives.2.desc"
+	picture = council_country
+	left_portrait = current_ruler
+	right_portrait = scope:politician_scope
+
+	immediate = {
+		set_variable = force_agenda_active
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = democratic_party }
+				}
+			}
+			random_character = {
+				limit = { is_leader_of_party_type = democratic_party }
+				save_scope_as = politician_scope
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = { is_leader_of_party_type = democratic_party }
+				any_character = {
+					is_ruler = no
+					party_type = democratic_party
+				}
+			}
+			random_character = {
+				limit = {
+					is_ruler = no
+					party_type = democratic_party
+				}
+				save_scope_as = politician_scope
+			}
+		}
+	}
+
+	option = { # Allow: passes exactly the law the party asked for
+		name = "senate_objectives.2.a"
+		set_variable = {
+			name = party_law_change_cooldown
+			days = 7300 # 20 years
+			value = var:sen_obj_cha_law_dem_target
+		}
+		if = {
+			limit = { var:sen_obj_cha_law_dem_target = 1 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_religious_car_4
+			}
+			else = { change_law = republican_religious_4 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_dem_target = 2 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_integration_car_2
+			}
+			else = { change_law = republican_integration_2 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_dem_target = 3 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_citizen_car_4
+			}
+			else = { change_law = republican_citizen_4 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_dem_target = 4 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_land_reform_car_3
+			}
+			else = { change_law = republican_land_reform_3 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_dem_target = 5 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_mediterranean_car_4
+			}
+			else = { change_law = republican_mediterranean_4 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_dem_target = 6 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republic_corruption_car_3
+			}
+			else = { change_law = republic_corruption_2 }
+		}
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = democratic_party
+			VALUE = senate_agenda_passed_medium_svalue
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Come to terms
+		name = mlsn_come_to_terms_option
+		trigger = { NOT = { has_country_modifier = mlsn_terms_democratic } }
+		mlsn_come_to_terms_democratic_effect = yes
+		ai_chance = { factor = 0 }
+	}
+
+	option = { # Veto
+		name = "senate_objectives.2.b"
+		current_ruler = { add_popularity = subtract_popularity_large }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = democratic_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = democratic_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.3 = { # Change Law Generic - Traditionalist
+	type = country_event
+	title = "senate_objectives.3.t"
+	desc = "senate_objectives.3.desc"
+	picture = council_country
+	left_portrait = current_ruler
+	right_portrait = scope:politician_scope
+
+	immediate = {
+		set_variable = force_agenda_active
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = traditionalist_party }
+				}
+			}
+			random_character = {
+				limit = { is_leader_of_party_type = traditionalist_party }
+				save_scope_as = politician_scope
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = { is_leader_of_party_type = traditionalist_party }
+				any_character = {
+					is_ruler = no
+					party_type = traditionalist_party
+				}
+			}
+			random_character = {
+				limit = {
+					is_ruler = no
+					party_type = traditionalist_party
+				}
+				save_scope_as = politician_scope
+			}
+		}
+	}
+
+	option = { # Allow: passes exactly the law the party asked for
+		name = "senate_objectives.3.a"
+		set_variable = {
+			name = party_law_change_cooldown
+			days = 7300 # 20 years
+			value = var:sen_obj_cha_law_tra_target
+		}
+		if = {
+			limit = { var:sen_obj_cha_law_tra_target = 1 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_religious_car_2
+			}
+			else = { change_law = republican_religious_2 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_tra_target = 2 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_integration_car_4
+			}
+			else = { change_law = republican_integration_4 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_tra_target = 3 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_citizen_car_3
+			}
+			else = { change_law = republican_citizen_3 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_tra_target = 4 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_mediterranean_car_3
+			}
+			else = { change_law = republican_mediterranean_3 }
+		}
+		else_if = {
+			limit = { var:sen_obj_cha_law_tra_target = 5 }
+			if = {
+				limit = { tag = CAR }
+				change_law = republic_corruption_car_2
+			}
+			else = { change_law = republic_corruption_1 }
+		}
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = traditionalist_party
+			VALUE = senate_agenda_passed_medium_svalue
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Come to terms
+		name = mlsn_come_to_terms_option
+		trigger = { NOT = { has_country_modifier = mlsn_terms_traditionalist } }
+		mlsn_come_to_terms_traditionalist_effect = yes
+		ai_chance = { factor = 0 }
+	}
+
+	option = { # Veto
+		name = "senate_objectives.3.b"
+		current_ruler = { add_popularity = subtract_popularity_large }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = traditionalist_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = traditionalist_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.4 = { # Lengthen Terms Generic - Oligarchic
+	type = country_event
+	title = "senate_objectives.7.t"
+	desc = "senate_objectives.7.desc"
+	picture = council_country
+	left_portrait = current_ruler
+
+	immediate = {
+		set_variable = force_agenda_active
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = oligarchic_party }
+				}
+			}
+			random_character = {
+				limit = { is_leader_of_party_type = oligarchic_party }
+				save_scope_as = politician_scope
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = { is_leader_of_party_type = oligarchic_party }
+				any_character = {
+					is_ruler = no
+					party_type = oligarchic_party
+				}
+			}
+			random_character = {
+				limit = {
+					is_ruler = no
+					party_type = oligarchic_party
+				}
+				save_scope_as = politician_scope
+			}
+		}
+	}
+
+	option = { # Allow
+		name = "senate_objectives.7.a"
+		if = {
+			limit = {
+				OR = {
+					has_law = republican_election_3
+					has_law = republican_election_car_3
+				}
+			} # 2 years
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_election_car_1
+			}
+			else = {
+				change_law = republican_election_1
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law = republican_election_1
+					has_law = republican_election_car_1
+				}
+			} # 5 years
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_election_car_4
+			}
+			else = {
+				change_law = republican_election_4
+			}
+		}
+		else = {
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_election_car_2
+			}
+			else = {
+				change_law = republican_election_2
+			}
+		}
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = oligarchic_party
+			VALUE = senate_agenda_passed_medium_svalue
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Come to terms
+		name = mlsn_come_to_terms_option
+		trigger = { NOT = { has_country_modifier = mlsn_terms_oligarchic } }
+		mlsn_come_to_terms_oligarchic_effect = yes
+		ai_chance = { factor = 0 }
+	}
+
+	option = { # Veto
+		name = "senate_objectives.7.b"
+		current_ruler = { add_popularity = subtract_popularity_large }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = oligarchic_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = oligarchic_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.5 = { # Shorten Terms Generic - Democratic
+	type = country_event
+	title = "senate_objectives.8.t"
+	desc = "senate_objectives.8.desc"
+	picture = council_country
+	left_portrait = current_ruler
+	right_portrait = scope:politician_scope
+
+	immediate = {
+		set_variable = force_agenda_active
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = democratic_party }
+				}
+			}
+			random_character = {
+				limit = { is_leader_of_party_type = democratic_party }
+				save_scope_as = politician_scope
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = { is_leader_of_party_type = democratic_party }
+				any_character = {
+					is_ruler = no
+					party_type = democratic_party
+				}
+			}
+			random_character = {
+				limit = {
+					is_ruler = no
+					party_type = democratic_party
+				}
+				save_scope_as = politician_scope
+			}
+		}
+	}
+
+	option = { # Allow
+		name = "senate_objectives.8.a"
+		if = {
+			limit = {
+				OR = {
+					has_law = republican_election_1
+					has_law = republican_election_car_1
+				}
+			} # 5 years
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_election_car_3
+			}
+			else = {
+				change_law = republican_election_3
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law = republican_election_2
+					has_law = republican_election_car_2
+				}
+			} # 10 years
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_election_car_1
+			}
+			else = {
+				change_law = republican_election_1
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law = republican_election_4
+					has_law = republican_election_car_4
+				}
+			} # Lifetime
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_election_car_2
+			}
+			else = {
+				change_law = republican_election_2
+			}
+		}
+		else = {
+			if = {
+				limit = { tag = CAR }
+				change_law = republican_election_car_3
+			}
+			else = {
+				change_law = republican_election_3
+			}
+		}
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = democratic_party
+			VALUE = senate_agenda_passed_medium_svalue
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Come to terms
+		name = mlsn_come_to_terms_option
+		trigger = { NOT = { has_country_modifier = mlsn_terms_democratic } }
+		mlsn_come_to_terms_democratic_effect = yes
+		ai_chance = { factor = 0 }
+	}
+
+	option = { # Veto
+		name = "senate_objectives.8.b"
+		current_ruler = { add_popularity = subtract_popularity_large }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = democratic_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = democratic_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.6 = { # Change Law - Optimates
+	type = country_event
+	title = senate_objective_roman.3.t
+	desc = senate_objective_roman.3.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+	right_portrait = scope:optimates_party_leader
+
+	trigger = {
+		any_character = {
+			employer = root
+			prisoner = no
+			party_type = optimates_party
+			is_ruler = no
+		}
+	}
+
+	immediate = {
+		set_variable = force_agenda_active
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = optimates_party }
+				}
+				any_character = {
+					employer = root
+					prisoner = no
+					is_leader_of_party_type = optimates_party
+				}
+			}
+			random_character = {
+				limit = {
+					employer = root
+					prisoner = no
+					is_leader_of_party_type = optimates_party
+				}
+				save_scope_as = optimates_party_leader
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = {
+					is_leader_of_party_type = optimates_party
+				}
+				any_character = {
+					employer = root
+					prisoner = no
+					is_ruler = no
+					party_type = optimates_party
+				}
+			}
+			random_character = {
+				limit = {
+					employer = root
+					prisoner = no
+					is_ruler = no
+					party_type = optimates_party
+				}
+				save_scope_as = optimates_party_leader
+			}
+		}
+	}
+
+	option = {
+		name = senate_objective_roman.3.a
+		set_variable = {
+			name = party_law_change_cooldown
+			days = 7300 # 20 years
+			value = root.var:sen_obj_cha_law_target_optimates
+		}
+		if = {
+			limit = {
+				has_variable = sen_obj_cha_law_target_optimates
+			}
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_optimates = 1
+				}
+				change_law = testamentum_militis
+			}
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_optimates = 2
+				}
+				change_law = senatus_consultum_ultimum
+			}
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_optimates = 3
+				}
+				change_law = lex_calpurnia
+			}
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_optimates = 4
+				}
+				change_law = lex_caecilia
+			}
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_optimates = 5
+				}
+				change_law = lex_domitia_de_sacerdotiis
+			}
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_optimates = 6
+				}
+				change_law = lex_papia
+			}
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_optimates = 7
+				}
+				change_law = lex_aelia_sentia
+			}
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_optimates = 8
+				}
+				change_law = cassian_reform
+			}
+			approval_with_custom_tooltip_effect = {
+				CUSTOM_TOOLTIP = senate_agenda_passed_tt
+				PARTY = optimates_party
+				VALUE = senate_agenda_passed_medium_svalue
+			}
+		}
+
+		ai_chance = { factor = 90 }
+	}
+	option = { # Come to terms
+		name = mlsn_come_to_terms_option
+		trigger = { NOT = { has_country_modifier = mlsn_terms_optimates } }
+		mlsn_come_to_terms_optimates_effect = yes
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = senate_objective_roman.3.b
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = optimates_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = optimates_agenda_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.7 = { # Change Law - Populares
+	type = country_event
+	title = senate_objective_roman.4.t
+	desc = senate_objective_roman.4.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+	right_portrait = scope:populares_party_leader
+
+	trigger = {
+		any_character = {
+			employer = root
+			prisoner = no
+			party_type = populares_party
+			is_ruler = no
+		}
+	}
+
+	immediate = {
+		set_variable = force_agenda_active
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = populares_party }
+				}
+				any_character = {
+					employer = root
+					prisoner = no
+					is_leader_of_party_type = populares_party
+				}
+			}
+			random_character = {
+				limit = {
+					employer = root
+					prisoner = no
+					is_leader_of_party_type = populares_party
+				}
+				save_scope_as = populares_party_leader
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = {
+					is_leader_of_party_type = populares_party
+				}
+				any_character = {
+					employer = root
+					prisoner = no
+					is_ruler = no
+					party_type = populares_party
+				}
+			}
+			random_character = {
+				limit = {
+					employer = root
+					prisoner = no
+					is_ruler = no
+					party_type = populares_party
+				}
+				save_scope_as = populares_party_leader
+			}
+		}
+	}
+
+	option = {
+		name = senate_objective_roman.4.a
+		set_variable = {
+			name = party_law_change_cooldown
+			days = 7300 # 20 years
+			value = root.var:sen_obj_cha_law_target_populares
+		}
+		if =  {
+			limit = {
+				has_variable = sen_obj_cha_law_target_populares
+			}
+			# Military Reforms #
+			if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 1
+				}
+				change_law = testamentum_militis
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 2
+				}
+				change_law = lex_porcia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 3
+				}
+				change_law = punic_reforms
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 4
+				}
+				change_law = marian_reforms
+			}
+			# Election Reforms #
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 5
+				}
+				change_law = leges_genuciae
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 6
+				}
+				change_law = senatus_consultum_ultimum
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 7
+				}
+				change_law = lex_antonia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 8
+				}
+				change_law = princeps_civitatis
+			}
+			# Assembly Endorsement #
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 9
+				}
+				change_law = lex_acilia_repetundarum
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 10
+				}
+				change_law = lex_cassia_de_senatu
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 11
+				}
+				change_law = no_laws_on_corruption
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 12
+				}
+				change_law = lex_calpurnia
+			}
+			# Maritime Laws #
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 13
+				}
+				change_law = lex_terentia_cassia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 14
+				}
+				change_law = lex_gabinia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 16
+				}
+				change_law = lex_claudia
+			}
+			# Religious Laws #
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 17
+				}
+				change_law = grant_religious_freedoms
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 18
+				}
+				change_law = lex_ogulnia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 19
+				}
+				change_law = lex_aelia_et_fufia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 20
+				}
+				change_law = lex_domitia_de_sacerdotiis
+			}
+			# Integration Laws #
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 21
+				}
+				change_law = lex_canuleia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 22
+				}
+				change_law = lex_papia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 23
+				}
+				change_law = lex_licinia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 24
+				}
+				change_law = lex_hortensia
+			}
+			# Citizenship Laws #
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 25
+				}
+				change_law = lex_aternia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 26
+				}
+				change_law = lex_fufia_caninia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 27
+				}
+				change_law = lex_plautia_papiria
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 28
+				}
+				change_law = lex_aelia_sentia
+			}
+			# Land Reforms #
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 29
+				}
+				change_law = cassian_reform
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 30
+				}
+				change_law = lex_servilia_glaucia
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 31
+				}
+				change_law = lex_sempronia_agraria
+			}
+			else_if =  {
+				limit = {
+					var:sen_obj_cha_law_target_populares = 32
+				}
+				change_law = gracchus_reforms
+			}
+			approval_with_custom_tooltip_effect = {
+				CUSTOM_TOOLTIP = senate_agenda_passed_tt
+				PARTY = populares_party
+				VALUE = senate_agenda_passed_medium_svalue
+			}
+		}
+
+		ai_chance = { factor = 90 }
+	}
+	option = { # Come to terms
+		name = mlsn_come_to_terms_option
+		trigger = { NOT = { has_country_modifier = mlsn_terms_populares } }
+		mlsn_come_to_terms_populares_effect = yes
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = senate_objective_roman.4.b
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = populares_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = populares_agenda_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.8 = { # Change Law - Boni
+	type = country_event
+	title = senate_objective_roman.13.t
+	desc = senate_objective_roman.13.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+	right_portrait = scope:boni_party_leader
+
+	trigger = {
+		any_character = {
+			employer = root
+			prisoner = no
+			party_type = boni_party
+			is_ruler = no
+		}
+	}
+
+	immediate = {
+		set_variable = force_agenda_active
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = boni_party }
+				}
+				any_character = {
+					employer = root
+					prisoner = no
+					is_leader_of_party_type = boni_party
+				}
+			}
+			random_character = {
+				limit = {
+					employer = root
+					prisoner = no
+					is_leader_of_party_type = boni_party
+				}
+				save_scope_as = boni_party_leader
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = {
+					is_leader_of_party_type = boni_party
+				}
+				any_character = {
+					employer = root
+					prisoner = no
+					is_ruler = no
+					party_type = boni_party
+				}
+			}
+			random_character = {
+				limit = {
+					employer = root
+					prisoner = no
+					is_ruler = no
+					party_type = boni_party
+				}
+				save_scope_as = boni_party_leader
+			}
+		}
+	}
+
+	option = {
+		name = senate_objective_roman.13.a
+		set_variable = {
+			name = party_law_change_cooldown
+			days = 7300 # 20 years
+			value = root.var:sen_obj_cha_law_target_boni
+		}
+		if = {
+			# Military Reforms
+			limit = {
+				has_variable = sen_obj_cha_law_target_boni
+			}
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_boni = 1
+				}
+				change_law = lex_porcia
+			}
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_boni = 2
+				}
+				change_law = punic_reforms
+			}
+			# Election Reforms
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_boni = 3
+				}
+				change_law = leges_genuciae
+			}
+			# Assembly Endorsements
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_boni = 4
+				}
+				change_law = no_laws_on_corruption
+			}
+			# Maritime laws
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_boni = 5
+				}
+				change_law = lex_claudia
+			}
+			# Religious Laws
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_boni = 6
+				}
+				change_law = lex_ogulnia
+			}
+			# Integration Laws
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_boni = 7
+				}
+				change_law = lex_hortensia
+			}
+			# Citizenship Laws
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_boni = 8
+				}
+				change_law = lex_fufia_caninia
+			}
+			# Land Reforms
+			if = {
+				limit = {
+					var:sen_obj_cha_law_target_boni = 9
+				}
+				change_law = lex_servilia_glaucia
+			}
+		}
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = boni_party
+			VALUE = senate_agenda_passed_medium_svalue
+		}
+
+		ai_chance = { factor = 90 }
+	}
+	option = { # Come to terms
+		name = mlsn_come_to_terms_option
+		trigger = { NOT = { has_country_modifier = mlsn_terms_boni } }
+		mlsn_come_to_terms_boni_effect = yes
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = senate_objective_roman.13.b
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = boni_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = boni_agenda_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.9 = { # Integrate Culture - Democratic
+	type = country_event
+	title = mlsn.9.t
+	desc = mlsn.9.desc
+	picture = council_country
+	left_portrait = current_ruler
+	right_portrait = scope:politician_scope
+
+	trigger = {
+		exists = scope:agenda_culture
+	}
+
+	immediate = {
+		set_variable = force_agenda_active
+		scope:agenda_culture = { save_scope_as = target_culture }
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = democratic_party }
+				}
+			}
+			random_character = {
+				limit = { is_leader_of_party_type = democratic_party }
+				save_scope_as = politician_scope
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = { is_leader_of_party_type = democratic_party }
+				any_character = {
+					is_ruler = no
+					party_type = democratic_party
+				}
+			}
+			random_character = {
+				limit = {
+					is_ruler = no
+					party_type = democratic_party
+				}
+				save_scope_as = politician_scope
+			}
+		}
+	}
+
+	option = { # Grant one new right
+		name = mlsn.9.a
+		mlsn_extend_right_effect = yes
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = democratic_party
+			VALUE = senate_agenda_passed_medium_svalue
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = { # Full citizenship, only if the player wants it
+		name = mlsn.9.b
+		scope:target_culture = { set_country_culture_right = citizen }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = democratic_party
+			VALUE = senate_agenda_passed_large_svalue
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = { # Veto
+		name = mlsn_refuse_option
+		current_ruler = { add_popularity = subtract_popularity_large }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = democratic_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = democratic_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.10 = { # Revoke Culture Rights - Traditionalist
+	type = country_event
+	title = mlsn.10.t
+	desc = mlsn.10.desc
+	picture = council_country
+	left_portrait = current_ruler
+	right_portrait = scope:politician_scope
+
+	trigger = {
+		exists = scope:mlsn_restrict_target
+		is_ai = no
+	}
+
+	immediate = {
+		set_variable = force_agenda_active
+		scope:mlsn_restrict_target = { save_scope_as = target_culture }
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = traditionalist_party }
+				}
+			}
+			random_character = {
+				limit = { is_leader_of_party_type = traditionalist_party }
+				save_scope_as = politician_scope
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = { is_leader_of_party_type = traditionalist_party }
+				any_character = {
+					is_ruler = no
+					party_type = traditionalist_party
+				}
+			}
+			random_character = {
+				limit = {
+					is_ruler = no
+					party_type = traditionalist_party
+				}
+				save_scope_as = politician_scope
+			}
+		}
+	}
+
+	option = { # Restrict the culture's privileges for a while
+		name = mlsn.10.a
+		mlsn_restrict_privileges_effect = yes
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = traditionalist_party
+			VALUE = senate_agenda_passed_medium_svalue
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Take citizenship away, only if the player wants it
+		name = mlsn.10.b
+		scope:target_culture = { set_country_culture_right = freemen }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = traditionalist_party
+			VALUE = senate_agenda_passed_large_svalue
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = { # Veto
+		name = mlsn_refuse_option
+		current_ruler = { add_popularity = subtract_popularity_large }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = traditionalist_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = traditionalist_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.11 = { # Increasing Citizenship Rights - Boni
+	type = country_event
+	title = mlsn.9.t
+	desc = mlsn.9.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+	right_portrait = scope:boni_party_leader
+
+	trigger = {
+		exists = scope:agenda_culture
+		any_character = {
+			employer = root
+			prisoner = no
+			party_type = boni_party
+			is_ruler = no
+		}
+	}
+
+	immediate = {
+		set_variable = force_agenda_active
+		scope:agenda_culture = { save_scope_as = target_culture }
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = boni_party }
+				}
+				any_character = {
+					employer = root
+					prisoner = no
+					is_leader_of_party_type = boni_party
+				}
+			}
+			random_character = {
+				limit = {
+					employer = root
+					prisoner = no
+					is_leader_of_party_type = boni_party
+				}
+				save_scope_as = boni_party_leader
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = {
+					is_leader_of_party_type = boni_party
+				}
+				any_character = {
+					employer = root
+					prisoner = no
+					is_ruler = no
+					party_type = boni_party
+				}
+			}
+			random_character = {
+				limit = {
+					employer = root
+					prisoner = no
+					is_ruler = no
+					party_type = boni_party
+				}
+				save_scope_as = boni_party_leader
+			}
+		}
+	}
+
+	option = { # Grant one new right
+		name = mlsn.9.a
+		mlsn_extend_right_effect = yes
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = boni_party
+			VALUE = senate_agenda_passed_medium_svalue
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = { # Full citizenship, only if the player wants it
+		name = mlsn.9.b
+		scope:target_culture = { set_country_culture_right = citizen }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = boni_party
+			VALUE = senate_agenda_passed_large_svalue
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = mlsn_refuse_option
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = boni_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = boni_agenda_cooldown
+		remove_variable = force_agenda_active
+	}
+}
+
+mlsn.12 = { # Removing Citizenship Rights - Optimates
+	type = country_event
+	title = mlsn.10.t
+	desc = mlsn.10.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+	right_portrait = scope:optimates_party_leader
+
+	trigger = {
+		exists = scope:mlsn_restrict_target
+		is_ai = no
+		any_character = {
+			employer = root
+			prisoner = no
+			party_type = optimates_party
+			is_ruler = no
+		}
+	}
+
+	immediate = {
+		set_variable = force_agenda_active
+		scope:mlsn_restrict_target = { save_scope_as = target_culture }
+		if = {
+			limit = {
+				current_ruler = {
+					NOT = { is_leader_of_party_type = optimates_party }
+				}
+				any_character = {
+					employer = root
+					prisoner = no
+					is_leader_of_party_type = optimates_party
+				}
+			}
+			random_character = {
+				limit = {
+					employer = root
+					prisoner = no
+					is_leader_of_party_type = optimates_party
+				}
+				save_scope_as = optimates_party_leader
+			}
+		}
+		else_if = {
+			limit = {
+				current_ruler = {
+					is_leader_of_party_type = optimates_party
+				}
+				any_character = {
+					employer = root
+					prisoner = no
+					is_ruler = no
+					party_type = optimates_party
+				}
+			}
+			random_character = {
+				limit = {
+					employer = root
+					prisoner = no
+					is_ruler = no
+					party_type = optimates_party
+				}
+				save_scope_as = optimates_party_leader
+			}
+		}
+	}
+
+	option = { # Restrict the culture's privileges for a while
+		name = mlsn.10.a
+		mlsn_restrict_privileges_effect = yes
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = optimates_party
+			VALUE = senate_agenda_passed_medium_svalue
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Take citizenship away, only if the player wants it
+		name = mlsn.10.b
+		scope:target_culture = { set_country_culture_right = freemen }
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senate_agenda_passed_tt
+			PARTY = optimates_party
+			VALUE = senate_agenda_passed_large_svalue
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = mlsn_refuse_option
+		approval_with_custom_tooltip_effect = {
+			CUSTOM_TOOLTIP = senatorial_veto_tt
+			PARTY = optimates_party
+			VALUE = senatorial_veto_approval_svalue
+		}
+
+		ai_chance = { factor = 10 }
+	}
+
+	after = {
+		set_variable = optimates_agenda_cooldown
+		remove_variable = force_agenda_active
+	}
+}

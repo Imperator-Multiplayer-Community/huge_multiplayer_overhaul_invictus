@@ -1,0 +1,96 @@
+﻿# A Senate That Bargains (MLSN), v1.27 - triggers.
+
+# Country scope: a republic whose senate still has a say (no dictator).
+mlsn_senate_rules_trigger = {
+	is_republic = yes
+	num_of_cities >= 1
+	NOR = {
+		has_variable = mldc_dictatorship
+		has_variable = dictatorship_enabled
+	}
+}
+
+# Country culture scope: at least one of the three rights open to every culture is still missing.
+mlsn_lacks_a_right_trigger = {
+	OR = {
+		NOT = { has_country_culture_modifier = right_to_enter_contracts }
+		NOT = { has_country_culture_modifier = torture_protection }
+		NOT = { has_country_culture_modifier = inheritance_right }
+	}
+}
+
+# Country scope, scope:agenda_culture set: the culture has more rights than when the senate asked.
+mlsn_rights_granted_trigger = {
+	exists = scope:agenda_culture
+	OR = {
+		scope:agenda_culture = { is_integrated = yes }
+		AND = {
+			has_variable = mlsn_rights_at_start
+			var:mlsn_rights_at_start < mlsn_culture_rights_svalue
+		}
+	}
+}
+
+# Country scope: league cities exist and hang on the current maritime law.
+mlsn_relies_on_maritime_law_trigger = {
+	mlrc_has_league_law_trigger = yes
+	any_subject = { is_subject_type = subject_league_city_state }
+}
+
+# Country scope: the oligarchic party has a law or term-of-office demand on the table.
+mlsn_oligarchic_law_demand_trigger = {
+	has_party_type = oligarchic_party
+	NOT = { has_variable = oligarchic_cooldown }
+	OR = {
+		has_variable = sen_obj_cha_law_oli_target
+		has_variable = sen_obj_len_ter_gen_ref
+		has_variable = sen_obj_len_ter_car_ref
+	}
+}
+
+# Country scope: the democratic party has a law or term-of-office demand on the table.
+mlsn_democratic_law_demand_trigger = {
+	has_party_type = democratic_party
+	NOT = { has_variable = democratic_cooldown }
+	OR = {
+		has_variable = sen_obj_cha_law_dem_target
+		has_variable = sen_obj_sho_ter_gen_ref
+		has_variable = sen_obj_sho_ter_car_ref
+	}
+}
+
+# Country scope: the traditionalist party has a law or term-of-office demand on the table.
+mlsn_traditionalist_law_demand_trigger = {
+	has_party_type = traditionalist_party
+	NOT = { has_variable = traditionalist_cooldown }
+	OR = {
+		has_variable = sen_obj_cha_law_tra_target
+	}
+}
+
+# Country scope: the optimates party has a law or term-of-office demand on the table.
+mlsn_optimates_law_demand_trigger = {
+	has_party_type = optimates_party
+	NOT = { has_variable = optimates_agenda_cooldown }
+	OR = {
+		has_variable = sen_obj_cha_law_target_optimates
+	}
+}
+
+# Country scope: the populares party has a law or term-of-office demand on the table.
+mlsn_populares_law_demand_trigger = {
+	has_party_type = populares_party
+	NOT = { has_variable = populares_agenda_cooldown }
+	OR = {
+		has_variable = sen_obj_cha_law_target_populares
+	}
+}
+
+# Country scope: the boni party has a law or term-of-office demand on the table.
+mlsn_boni_law_demand_trigger = {
+	has_party_type = boni_party
+	NOT = { has_variable = boni_agenda_cooldown }
+	OR = {
+		has_variable = sen_obj_cha_law_target_boni
+	}
+}

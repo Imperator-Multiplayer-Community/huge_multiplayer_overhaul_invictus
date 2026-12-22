@@ -1,7 +1,7 @@
 ﻿l_spanish:
  # Great Power by population (MLGP) and forced client states (MLFC), v1.20, suggested by Krook
  mlgp_great_power_modifier:0 "Gran potencia"
- mlgp_great_power_modifier_desc:0 "Con #Y 6.000#! pops o más contamos como gran potencia. En este mod ese estatus depende de la población, no del territorio. El estatus se pierde por debajo de #Y 5.700#! pops."
+ mlgp_great_power_modifier_desc:0 "Con #Y 6.000#! pops o más contamos como gran potencia. En este mod ese estatus depende de la población, no del territorio. El estatus se pierde por debajo de #Y 5.700#! pops. Los pops de nuestras ciudades de la liga y estados mercenarios también cuentan."
  mlgp_great_power_tt:0 "Somos una #Y gran potencia#!: recibimos sus ventajas y sus cargas."
  mlgp.1.t:0 "Una gran potencia"
  mlgp.1.desc:0 "Nuestro pueblo ya supera los 6.000 pops. Las cortes del mundo conocido nos llaman gran potencia, y los reinos menores buscan nuestra amistad o temen nuestra ira.\n\nSeguimos siendo gran potencia mientras tengamos al menos #Y 5.700#! pops."

@@ -1,0 +1,11 @@
+﻿l_russian:
+ mlrc_league_cap_tt:0 "У нас меньше городов союза, чем позволяет наш ранг (#Y [SCOPE.ScriptValue('mlrc_tt_league_count')|0]/[SCOPE.ScriptValue('mlrc_tt_cap')|0]#!)"
+ mlrc_merc_cap_tt:0 "У нас меньше государств-наёмников, чем позволяет наш ранг (#Y [SCOPE.ScriptValue('mlrc_tt_merc_count')|0]/[SCOPE.ScriptValue('mlrc_tt_cap')|0]#!)"
+ mlrc_league_law_tt:0 "У нас действует закон #Y $republican_mediterranean_3$#! (Рим: #Y $lex_caecilia$#!, Карфаген: #Y $republican_mediterranean_car_3$#!)"
+ mlrc_merc_law_tt:0 "У нас действует закон #Y $mercenary_reliance$#! (Карфаген: #Y $republic_military_recruitment_car_1$#!)"
+ mlrc_allows_league_cities_tt:0 "Разрешает #Y города союза#!: превращайте города в торговых подданных на их тактической вкладке."
+ mlrc_allows_merc_states_tt:0 "Разрешает #Y государства-наёмники#!: превращайте города в подданных-наёмников на их тактической вкладке."
+ mlrc_mercenary_contract_law:0 "$mercenary_reliance$"
+ mlrc_mercenary_contract_law_desc:0 "Зачем посылать на смерть своих граждан, если другие сделают это за серебро? Полководцев нанимают по договору, а лучшим платят собственным городом."
+ mlrc_mercenary_contract_law_rom:0 "$mercenary_reliance$"
+ mlrc_mercenary_contract_law_rom_desc:0 "Зачем посылать на смерть своих граждан, если другие сделают это за серебро? Полководцев нанимают по договору, а лучшим платят собственным городом."

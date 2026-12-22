@@ -1,0 +1,3 @@
+﻿l_spanish:
+ allow_league_cities_tt:0 "Las #Y ciudades de la liga#! ya no necesitan este invento. Las repúblicas las desbloquean con una #Y ley marítima#!.\n\n"
+ ENABLE_CREATE_MERC_CITY:0 "Los #Y estados mercenarios#! ya no necesitan este invento. Las monarquías y repúblicas los desbloquean con una #Y ley militar#!."

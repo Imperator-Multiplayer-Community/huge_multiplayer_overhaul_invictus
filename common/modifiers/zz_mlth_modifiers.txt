@@ -1,0 +1,29 @@
+﻿# The Throne Thrown Down (MLTH) - modifiers.
+
+# While the mission runs: the realm talks of liberty and the court grows uneasy.
+mlth_airs_of_democracy = {
+	character_loyalty = -5
+	global_monthly_state_loyalty = 0.05
+}
+
+# The capital, permanent (task 4).
+mlth_peoples_court = {
+	local_citizen_happyness = 0.05
+	local_freemen_happyness = 0.05
+}
+
+# The republic's side while it fights the royalists.
+mlth_people_in_arms = {
+	land_morale_modifier = 0.05
+	character_loyalty = 5
+}
+
+# Ten years after the republic is won.
+mlth_new_democracy = {
+	global_freemen_happyness = 0.05
+	global_manpower_modifier = 0.05
+}
+mlth_new_oligarchy = {
+	global_citizen_happyness = 0.05
+	monthly_political_influence_modifier = 0.05
+}

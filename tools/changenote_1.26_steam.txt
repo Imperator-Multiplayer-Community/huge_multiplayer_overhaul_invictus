@@ -1,0 +1,30 @@
+[h2]Version 1.26 - Imperial Republic, and Enforce Religion for republics[/h2]
+
+Monarchies could become empires, republics could not. Now they can. Rome won most of its empire as a republic, under consuls and a senate.
+
+[h3]New government: Imperial Republic[/h3]
+[list]
+[*][b]Bonuses:[/b] +12% citizen output, +8% citizen happiness, +10% manpower, +25% culture integration speed. As with every government, these need your idea slots filled with matching ideas.
+[*][b]One idea slot of each type[/b] and +25 civilization, like the monarchies' Empire.
+[*][b]Two co-rulers[/b] with 5-year terms. The senate, the elections and all your republican laws stay.
+[*][b]Drawback:[/b] -5 loyalty for generals and governors. Great republics fear great commanders.
+[/list]
+
+[h3]New decision: Imperium of the People[/h3]
+[list]
+[*][b]Who:[/b] any independent republic, Punic and Athenian included. The AI uses it too.
+[*][b]Needs:[/b] 600 territories (the same as the monarchies' Empire), 3 integrated cultures counting your own, 60% senate approval, 50 stability, no dictator in power and no civil war.
+[*][b]Effects:[/b] -10 stability and 3 free province investments, the same as for a monarchy.
+[/list]
+
+[h3]Enforce Religion: Theocratic Republics too[/h3]
+[list]
+[*]A [b]Theocratic Republic[/b] can now make its client states adopt its state religion, like a Theocratic Monarchy or an Imperial Cult. Everything else about the button is unchanged: no cost, client states and Forced Client States only.
+[/list]
+
+[h3]Good to know[/h3]
+[list]
+[*][b]Great Power and empire are different things.[/b] Great Power status comes from population (6,000 pops), an empire from land (600 territories).
+[*]An Imperial Republic can still appoint a dictator. If he wins the civil war and takes the crown, the Republic is lost, but as a monarchy he can form the Empire: from Caesar to Augustus.
+[*]Safe to add to an existing save.
+[/list]

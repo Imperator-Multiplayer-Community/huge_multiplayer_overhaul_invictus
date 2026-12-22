@@ -1,0 +1,11 @@
+﻿l_french:
+ mlrc_league_cap_tt:0 "Nous avons moins de cités liguées que notre rang ne le permet (#Y [SCOPE.ScriptValue('mlrc_tt_league_count')|0]/[SCOPE.ScriptValue('mlrc_tt_cap')|0]#!)"
+ mlrc_merc_cap_tt:0 "Nous avons moins d'États mercenaires que notre rang ne le permet (#Y [SCOPE.ScriptValue('mlrc_tt_merc_count')|0]/[SCOPE.ScriptValue('mlrc_tt_cap')|0]#!)"
+ mlrc_league_law_tt:0 "Nous avons la loi #Y $republican_mediterranean_3$#! (Rome : #Y $lex_caecilia$#!, Carthage : #Y $republican_mediterranean_car_3$#!)"
+ mlrc_merc_law_tt:0 "Nous avons la loi #Y $mercenary_reliance$#! (Carthage : #Y $republic_military_recruitment_car_1$#!)"
+ mlrc_allows_league_cities_tt:0 "Autorise les #Y cités liguées#! : transformez des cités en sujets commerçants depuis leur onglet tactique."
+ mlrc_allows_merc_states_tt:0 "Autorise les #Y États mercenaires#! : transformez des cités en sujets mercenaires depuis leur onglet tactique."
+ mlrc_mercenary_contract_law:0 "$mercenary_reliance$"
+ mlrc_mercenary_contract_law_desc:0 "Pourquoi envoyer mourir nos citoyens quand d'autres le feront pour de l'argent ? Les capitaines sont engagés par contrat, et les meilleurs reçoivent une cité en paiement."
+ mlrc_mercenary_contract_law_rom:0 "$mercenary_reliance$"
+ mlrc_mercenary_contract_law_rom_desc:0 "Pourquoi envoyer mourir nos citoyens quand d'autres le feront pour de l'argent ? Les capitaines sont engagés par contrat, et les meilleurs reçoivent une cité en paiement."

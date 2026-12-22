@@ -1,0 +1,11 @@
+﻿l_german:
+ mlrc_league_cap_tt:0 "Wir haben weniger Bundesstädte, als unser Rang erlaubt (#Y [SCOPE.ScriptValue('mlrc_tt_league_count')|0]/[SCOPE.ScriptValue('mlrc_tt_cap')|0]#!)"
+ mlrc_merc_cap_tt:0 "Wir haben weniger Söldnerstaaten, als unser Rang erlaubt (#Y [SCOPE.ScriptValue('mlrc_tt_merc_count')|0]/[SCOPE.ScriptValue('mlrc_tt_cap')|0]#!)"
+ mlrc_league_law_tt:0 "Wir haben das Gesetz #Y $republican_mediterranean_3$#! (Rom: #Y $lex_caecilia$#!, Karthago: #Y $republican_mediterranean_car_3$#!)"
+ mlrc_merc_law_tt:0 "Wir haben das Gesetz #Y $mercenary_reliance$#! (Karthago: #Y $republic_military_recruitment_car_1$#!)"
+ mlrc_allows_league_cities_tt:0 "Erlaubt #Y Bundesstädte#!: Macht Städte über ihre Registerkarte #Y Taktik#! zu handelnden Untertanen."
+ mlrc_allows_merc_states_tt:0 "Erlaubt #Y Söldnerstaaten#!: Macht Städte über ihre Registerkarte #Y Taktik#! zu Söldner-Untertanen."
+ mlrc_mercenary_contract_law:0 "$mercenary_reliance$"
+ mlrc_mercenary_contract_law_desc:0 "Warum sollten unsere Bürger sterben, wenn andere es für Silber tun? Hauptleute werden vertraglich verpflichtet, und die besten erhalten eine eigene Stadt als Lohn."
+ mlrc_mercenary_contract_law_rom:0 "$mercenary_reliance$"
+ mlrc_mercenary_contract_law_rom_desc:0 "Warum sollten unsere Bürger sterben, wenn andere es für Silber tun? Hauptleute werden vertraglich verpflichtet, und die besten erhalten eine eigene Stadt als Lohn."

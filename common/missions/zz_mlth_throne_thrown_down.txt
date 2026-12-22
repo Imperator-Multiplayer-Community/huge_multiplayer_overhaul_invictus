@@ -1,0 +1,162 @@
+﻿# The Throne Thrown Down (MLTH) - v1.25. A monarchy becomes a republic.
+# Reworked from the Molon Labe mission of the same name (common/missions/00_democratise.txt there).
+# Seven tasks build Republican Support (variable mlth_support, 0-100). Task 1 chooses who leads the
+# revolution (variable mlth_path): 1 = the people (Democratic Republic), 2 = the great families
+# (Oligarchic Republic). In the last task the king falls: with 90 support or more he can give up the
+# crown peacefully, otherwise he leads the royalists in a civil war that is bigger the lower the support.
+# Every choice, cost and reward is in an event (events/zz_mlth_events.txt), not inside the tasks,
+# because effects and list triggers inside mission tasks are unreliable in Imperator.
+# Players only: the AI never sees it.
+
+mlth_throne_thrown_down = {
+	header = "mission_image_general"
+	icon = "general_2"
+
+	# Repeatable after the 20-year cooldown (mlth_cooldown), in case a dictator takes the crown later.
+	repeatable = yes
+
+	chance = {
+		factor = 1
+	}
+
+	potential = {
+		is_ai = no
+		is_monarchy = yes
+		is_subject = no
+		has_civil_war = no
+		num_of_cities >= 5
+		NOT = { has_variable = mlth_cooldown }
+		NOT = { has_variable = mlth_revolution }
+	}
+
+	on_start = {
+		hidden_effect = {
+			mlth_start_effect = yes
+		}
+	}
+
+	on_abort = {
+		custom_tooltip = mlth_cooldown_tt
+		hidden_effect = {
+			mlth_cleanup_effect = yes
+			mlth_start_cooldown_effect = yes
+		}
+	}
+
+	on_completion = {
+		complete_mission_effect = yes
+		# From now on the last event (mlth.20) decides; the mission can't be picked again meanwhile.
+		hidden_effect = {
+			mlth_start_cooldown_effect = yes
+		}
+	}
+
+	# 1. Cries of 'Tyrant!' (1 year) - who leads the revolution
+	mlth_task_1 = {
+		icon = task_political
+		duration = 365
+
+		on_completion = {
+			show_as_tooltip = { custom_tooltip = mlth_choice_tt }
+			trigger_event = { id = mlth.11 }
+		}
+	}
+
+	# 2. The Champion (1 year) - who will rule the republic
+	mlth_task_2 = {
+		icon = task_political
+		requires = { mlth_task_1 }
+		duration = 365
+
+		on_completion = {
+			show_as_tooltip = { custom_tooltip = mlth_choice_tt }
+			trigger_event = { id = mlth.12 }
+		}
+	}
+
+	# 3. The People Speak (1 year)
+	mlth_task_3 = {
+		icon = "task_happiness"
+		requires = { mlth_task_1 }
+		duration = 365
+
+		on_completion = {
+			show_as_tooltip = { custom_tooltip = mlth_choice_tt }
+			trigger_event = { id = mlth.13 }
+		}
+	}
+
+	# 4. The People's Court (1 year) - a court and a forum in the capital
+	mlth_task_4 = {
+		icon = "task_economical"
+		requires = { mlth_task_1 }
+		duration = 365
+
+		allow = {
+			capital_scope = {
+				has_building = court_building
+				has_building = forum_building
+			}
+		}
+
+		on_completion = {
+			show_as_tooltip = {
+				custom_tooltip = mlth_support_15_tt
+				capital_scope = {
+					add_province_modifier = {
+						name = mlth_peoples_court
+						duration = -1
+					}
+				}
+			}
+			trigger_event = { id = mlth.14 }
+		}
+	}
+
+	# 5. External Support (1 year) - envoys leave at the start (mlth.15), the answers are counted at the end
+	mlth_task_5 = {
+		icon = task_diplomatic
+		requires = { mlth_task_2 }
+		duration = 365
+
+		on_start = {
+			custom_tooltip = mlth_envoys_tt
+			trigger_event = { id = mlth.15 }
+		}
+
+		on_completion = {
+			show_as_tooltip = { custom_tooltip = mlth_foreign_rule_tt }
+			trigger_event = { id = mlth.16 }
+		}
+	}
+
+	# 6. Arms for the Cause (1 year)
+	mlth_task_6 = {
+		icon = "task_battle"
+		requires = { mlth_task_3 }
+		duration = 365
+
+		on_completion = {
+			show_as_tooltip = { custom_tooltip = mlth_choice_tt }
+			trigger_event = { id = mlth.17 }
+		}
+	}
+
+	# 7. The Throne Thrown Down (final)
+	mlth_task_7 = {
+		icon = task_heracles
+		final = yes
+		requires = { mlth_task_4 mlth_task_5 mlth_task_6 }
+
+		allow = {
+			is_subject = no
+			has_civil_war = no
+			war = no
+		}
+
+		on_completion = {
+			show_as_tooltip = { custom_tooltip = mlth_final_tt }
+			trigger_event = { id = mlth.20 }
+		}
+	}
+}

@@ -1,0 +1,213 @@
+﻿# A Senate That Bargains (MLSN), v1.27 - ways out when the senate blocks you. Each has its price.
+country_decisions = {
+
+	# Gold and a more corrupt ruler for approval with every party.
+	mlsn_win_over_the_senate = {
+		potential = {
+			mlsn_senate_rules_trigger = yes
+			has_senate_approval < 0.5
+		}
+		allow = {
+			has_civil_war = no
+			treasury >= mlsn_win_over_cost_svalue
+			custom_tooltip = {
+				text = mlsn_cd_won_over_tt
+				NOT = { has_country_modifier = mlsn_senate_won_over }
+			}
+		}
+		effect = {
+			add_treasury = {
+				value = mlsn_win_over_cost_svalue
+				multiply = -1
+			}
+			current_ruler = { add_corruption = 10 }
+			custom_tooltip = mlsn_win_over_effect_tt
+			hidden_effect = {
+				every_party = {
+					ROOT = {
+						add_party_approval = {
+							party = PREV
+							value = mlsn_win_over_approval_svalue
+						}
+					}
+				}
+			}
+			add_country_modifier = {
+				name = mlsn_senate_won_over
+				duration = 1825
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				has_senate_approval >= 0.4
+			}
+			modifier = {
+				factor = 0
+				treasury < 300
+			}
+		}
+	}
+
+	# One action without the senate, only when it blocks you outright (below 30% approval).
+	mlsn_overrule_the_senate = {
+		potential = {
+			mlsn_senate_rules_trigger = yes
+			has_senate_approval < 0.3
+		}
+		allow = {
+			has_civil_war = no
+			custom_tooltip = {
+				text = mlsn_cd_overruled_tt
+				NOR = {
+					has_country_modifier = mlsn_senate_overruled
+					has_variable = one_senatorial_bypass
+				}
+			}
+		}
+		effect = {
+			add_tyranny = 20
+			add_stability = -10
+			custom_tooltip = mlsn_overrule_effect_tt
+			hidden_effect = {
+				set_ignore_senate_approval = yes
+				# The base game ends the bypass itself once an action has used it.
+				set_variable = one_senatorial_bypass
+			}
+			add_country_modifier = {
+				name = mlsn_senate_overruled
+				duration = 1825
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# The oligarchic party drops a law or term-of-office demand until the next ruler.
+	mlsn_come_to_terms_oligarchic = {
+		potential = {
+			mlsn_senate_rules_trigger = yes
+			mlsn_oligarchic_law_demand_trigger = yes
+		}
+		allow = {
+			has_civil_war = no
+			custom_tooltip = {
+				text = mlsn_cd_terms_tt
+				NOT = { has_country_modifier = mlsn_terms_oligarchic }
+			}
+		}
+		effect = {
+			mlsn_come_to_terms_oligarchic_effect = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# The democratic party drops a law or term-of-office demand until the next ruler.
+	mlsn_come_to_terms_democratic = {
+		potential = {
+			mlsn_senate_rules_trigger = yes
+			mlsn_democratic_law_demand_trigger = yes
+		}
+		allow = {
+			has_civil_war = no
+			custom_tooltip = {
+				text = mlsn_cd_terms_tt
+				NOT = { has_country_modifier = mlsn_terms_democratic }
+			}
+		}
+		effect = {
+			mlsn_come_to_terms_democratic_effect = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# The traditionalist party drops a law or term-of-office demand until the next ruler.
+	mlsn_come_to_terms_traditionalist = {
+		potential = {
+			mlsn_senate_rules_trigger = yes
+			mlsn_traditionalist_law_demand_trigger = yes
+		}
+		allow = {
+			has_civil_war = no
+			custom_tooltip = {
+				text = mlsn_cd_terms_tt
+				NOT = { has_country_modifier = mlsn_terms_traditionalist }
+			}
+		}
+		effect = {
+			mlsn_come_to_terms_traditionalist_effect = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# The optimates party drops a law or term-of-office demand until the next ruler.
+	mlsn_come_to_terms_optimates = {
+		potential = {
+			mlsn_senate_rules_trigger = yes
+			mlsn_optimates_law_demand_trigger = yes
+		}
+		allow = {
+			has_civil_war = no
+			custom_tooltip = {
+				text = mlsn_cd_terms_tt
+				NOT = { has_country_modifier = mlsn_terms_optimates }
+			}
+		}
+		effect = {
+			mlsn_come_to_terms_optimates_effect = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# The populares party drops a law or term-of-office demand until the next ruler.
+	mlsn_come_to_terms_populares = {
+		potential = {
+			mlsn_senate_rules_trigger = yes
+			mlsn_populares_law_demand_trigger = yes
+		}
+		allow = {
+			has_civil_war = no
+			custom_tooltip = {
+				text = mlsn_cd_terms_tt
+				NOT = { has_country_modifier = mlsn_terms_populares }
+			}
+		}
+		effect = {
+			mlsn_come_to_terms_populares_effect = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# The boni party drops a law or term-of-office demand until the next ruler.
+	mlsn_come_to_terms_boni = {
+		potential = {
+			mlsn_senate_rules_trigger = yes
+			mlsn_boni_law_demand_trigger = yes
+		}
+		allow = {
+			has_civil_war = no
+			custom_tooltip = {
+				text = mlsn_cd_terms_tt
+				NOT = { has_country_modifier = mlsn_terms_boni }
+			}
+		}
+		effect = {
+			mlsn_come_to_terms_boni_effect = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

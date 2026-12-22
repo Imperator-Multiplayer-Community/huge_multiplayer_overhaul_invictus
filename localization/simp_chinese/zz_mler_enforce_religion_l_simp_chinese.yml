@@ -1,0 +1,9 @@
+﻿l_simp_chinese:
+ # Enforce Religion on client states (MLER), v1.25, suggested by Pope
+ mler_enforce_religion:0 "强制推行宗教"
+ mler_theocracy_tt:0 "我们的政体是#Y $theocratic_monarchy$#!、#Y $theocratic_republic$#!或#Y $imperial_cult$#!"
+ mler_other_religion_tt:0 "对方的国教与我们不同"
+ mler_effect_tt:0 "[SCOPE.sC('target').GetName]将改信我们的国教#Y [SCOPE.GetRootScope.GetCountry.GetReligion.GetName]#!。其统治者及统治者家族中的忠诚成员也会改信。\n其人口在被转化之前仍保持原有信仰。"
+ mler.1.t:0 "宗主的信仰"
+ mler.1.desc:0 "[SCOPE.sC('mler_overlord').GetName]命令我们敬奉他们的神明。我们的国教现已改为#Y [SCOPE.GetRootScope.GetCountry.GetReligion.GetName]#!，我们的统治者已在新的祭坛前俯首。我们的人民仍像祖先那样祈祷。"
+ mler.1.a:0 "我们别无选择。"

@@ -1,0 +1,30 @@
+[h2]Version 1.24 - League Cities and Mercenary States by law[/h2]
+
+You can turn one of your cities into a special subject: a [b]League City[/b], which specialises in trade and trades only with you, or a [b]Mercenary State[/b], which fights in your wars and makes mercenaries cheaper to maintain. Both pay you 10% of their income.
+
+[h3]Before, in Invictus[/h3]
+[list]
+[*][b]League City:[/b] needed the civic invention [i]Coloniae[/i], four inventions deep, and 50 political influence for each city.
+[*][b]Mercenary State:[/b] needed the oratory invention [i]Satellite Status[/i] (only Syracuse could do it from the start) and 50 political influence for each city.
+[*]There was no limit on the number, except the diplomatic relation slot of a Mercenary State.
+[/list]
+
+[h3]Now[/h3]
+[list]
+[*][b]No invention and no cost per city.[/b] You already give up the city's pops, taxes and levies. A law allows it instead.
+[*][b]Mercenary States need a mercenary law, and no mercenary law lets you raise legions.[/b] Monarchies: [i]Mercenary Contract Law[/i]. Republics and Rome: a [b]new law[/b] with the same name (-25% mercenary recruit cost, -10% mercenary maintenance, +2.5% levy size). Carthage: [i]Bureaucratic Command[/i].
+[*][b]League Cities are for republics only and need an open-port law, which needs a port and creates a pirate haven.[/b] Republics: [i]Institute Wealth Levy[/i]. Rome: [i]Lex Caec. de Vectigalibus[/i]. Carthage: [i]Merchant Captains[/i].
+[*]A republic can have both laws at once. Tribes have neither.
+[*][b]Limit by rank,[/b] counted separately for each kind: City State and Local Power 1, Regional Power 2, Major Power 4, Great Power 8. A Mercenary State also uses a diplomatic relation slot; a League City does not.
+[*]If you change the law later, you keep the cities you released but cannot release more.
+[*][b]Great Power status[/b] (6,000 pops) now also counts the pops of your League Cities and Mercenary States.
+[/list]
+
+[h3]Where to find it[/h3]
+[olist]
+[*]Open the [b]Government[/b] window, [b]Laws[/b] tab. The mercenary laws are in [i]Military Reforms[/i], the open-port laws in [i]Maritime Laws[/i]. Enact the one you want.
+[*]Click one of your [b]cities[/b] on the map (not your capital, not a settlement) and open its [b]Tactical[/b] tab.
+[*]Press [b]Create League City[/b] or [b]Create Mercenary State[/b]. You must be at peace. Hover over the button to see what is missing and how many you have (for example 1/2).
+[/olist]
+
+League Cities need the Heirs of Alexander DLC, Mercenary States the Magna Graecia DLC. The AI does not use these buttons. The Parthian mission that rewards a League City still works without the law.

@@ -1,0 +1,4465 @@
+﻿# A Senate That Bargains (MLSN), v1.27. Overrides 19 of the 61 senate agendas (same keys), the
+# rest stay as in Invictus. Generated from Invictus 1.12 and base game 2.0.5 files.
+# - Culture demands never ask to integrate a culture or to strip an integrated one.
+# - Law demands match the law their event passes, leave Rome's Military Reforms alone and do not
+#   touch the maritime law while league cities depend on it.
+# - All of them use the MLSN pulses, whose events offer a compromise.
+
+senate_objective_change_law_oli_generic = { # Change Law Generic - Oligarchic
+
+	potential = {
+		party_country = { NOT = { tag = CAR } }
+		is_party_type = oligarchic_party
+		party_country = {
+			NOT = { has_variable = oligarchic_cooldown }
+			OR = {
+				trigger_if = { # Religious Laws
+					limit = { civic_tech >= 3 }
+					NAND = {
+						has_law = republican_religious_3 # Deny Priests in Senate
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 1
+						}
+					}
+				}
+				trigger_if = { # Integration Laws
+					limit = { civic_tech >= 6 }
+					NAND = {
+						has_law = republican_integration_3 # Rights of Nobility
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 2
+						}
+					}
+				}
+				trigger_if = { # Citizenship Laws
+					limit = { civic_tech >= 9 }
+					NAND = {
+						has_law = republican_citizen_2 # Slave Treatment Sanctions
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 3
+						}
+					}
+				}
+				#trigger_if = { # Land Reforms
+				#	limit = { civic_tech >= 12 }
+				#	NAND = {
+				#		has_law = republican_land_reform_4 # Seizure Amendments
+				#		trigger_if = {
+				#			limit = { has_variable = party_law_change_cooldown }
+				#			var:party_law_change_cooldown = 4
+				#		}
+				#	}
+				#}
+				trigger_if = { # Maritime Laws
+					limit = { num_of_ports >= 1 }
+					NAND = {
+						has_law = republican_mediterranean_2 # Lowered Import Tariff
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 5
+						}
+					}
+				}
+				NAND = { # Legislative Body
+					has_law = republic_corruption_4 # Abolish Assemblies
+					trigger_if = {
+						limit = { has_variable = party_law_change_cooldown }
+						var:party_law_change_cooldown = 6
+					}
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+		modifier = {
+			factor = 0.5
+			party_country = {
+				any_party = {
+					OR = {
+						has_variable = sen_obj_cha_law_dem_target
+						has_variable = sen_obj_cha_law_tra_target
+					}
+				}
+			}
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_cha_law_oli_party
+		party_country = {
+			hidden_effect = {
+				random_list = {
+					2 = { # Religious Laws
+						trigger = {
+							civic_tech >= 3
+							NAND = {
+								has_law = republican_religious_3 # Deny Priests in Senate
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 1
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_oli_target
+							value = 1
+						}
+					}
+					2 = { # Integration Laws
+						trigger = {
+							civic_tech >= 6
+							NAND = {
+								has_law = republican_integration_3 # Rights of Nobility
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 2
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_oli_target
+							value = 2
+						}
+					}
+					2 = { # Citizenship Laws
+						trigger = {
+							civic_tech >= 9
+							NAND = {
+								has_law = republican_citizen_2 # Slave Treatment Sanctions
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 3
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_oli_target
+							value = 3
+						}
+					}
+					#2 = { # Land Reforms
+					#	trigger = {
+					#		civic_tech >= 12
+					#		NAND = {
+					#			has_law = republican_land_reform_4
+					#			trigger_if = {
+					#				limit = { has_variable = party_law_change_cooldown }
+					#				var:party_law_change_cooldown = 4
+					#			}
+					#		}
+					#	}
+					#	set_variable = {
+					#		name = sen_obj_cha_law_oli_target
+					#		value = 4 # Seizure Amendments
+					#	}
+					#}
+					2 = { # Maritime Laws
+						trigger = {
+							NOT = { mlsn_relies_on_maritime_law_trigger = yes } # league cities depend on the current law
+							num_of_ports >= 1
+							NAND = {
+								has_law = republican_mediterranean_2
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 5
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_oli_target
+							value = 5 # Lowered Import Tariff
+						}
+					}
+					2 = { # Legislative Body
+						trigger = {
+							NAND = {
+								has_law = republic_corruption_4
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 6
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_oli_target
+							value = 6 # Abolish Assemblies
+						}
+					}
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_law_oli_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_cha_law_oli_target
+			trigger_if = { # Religious Laws
+				limit = { var:sen_obj_cha_law_oli_target = 1 }
+				custom_tooltip = {
+					text = senate_objective_change_law_oli_generic_tt_1
+					has_law = republican_religious_3 # Deny Priests in Senate
+				}
+			}
+			trigger_else_if = { # Integration Laws
+				limit = { var:sen_obj_cha_law_oli_target = 2 }
+				custom_tooltip = {
+					text = senate_objective_change_law_oli_generic_tt_2
+					has_law = republican_integration_3 # Rights of Nobility
+				}
+
+			}
+			trigger_else_if = { # Citizenship Laws
+				limit = { var:sen_obj_cha_law_oli_target = 3 }
+				custom_tooltip = {
+					text = senate_objective_change_law_tra_generic_tt_3
+					has_law = republican_citizen_2 # Slave Treatment Sanctions
+				}
+			}
+			#trigger_else_if = { # Land Reforms
+			#	limit = { var:sen_obj_cha_law_oli_target = 4 }
+			#	custom_tooltip = {
+			#		text = senate_objective_change_law_oli_generic_tt_4
+			#		has_law = republican_land_reform_4 # Seizure Amendments
+			#	}
+			#}
+			trigger_else_if = { # Maritime Laws
+				limit = { var:sen_obj_cha_law_oli_target = 5 }
+				custom_tooltip = {
+					text = senate_objective_change_law_oli_generic_tt_5
+					has_law = republican_mediterranean_2 # Lowered Import Tariff
+				}
+			}
+			trigger_else_if = { # Legislative Body
+				limit = { var:sen_obj_cha_law_oli_target = 6 }
+				custom_tooltip = {
+					text = senate_objective_change_law_oli_generic_tt_6
+					has_law = republic_corruption_4 # Abolish Assemblies
+				}
+			}
+			custom_tooltip = {
+				text = law_change_category_tt
+				trigger_if = {
+					limit = { has_variable = party_law_change_cooldown }
+					has_variable = sen_obj_cha_law_oli_target
+					NOT = { var:party_law_change_cooldown = var:sen_obj_cha_law_oli_target }
+				}
+			}
+		}
+	}
+
+	on_finish = { #Party scope
+		senate_objective_complete_effect = yes
+		party_country = {
+			set_variable = {
+				name = party_law_change_cooldown
+				days = 7300 # 20 years
+				value = var:sen_obj_cha_law_oli_target
+			}
+			remove_variable = sen_obj_cha_law_oli_target
+		}
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = oligarchic_cooldown }
+			NOT = {
+				party_country = { has_variable = sen_obj_cha_law_oli_target }
+			}
+			NOT = { exists = scope:sen_obj_cha_law_oli_party }
+			trigger_if = {
+				limit = {
+					party_country = {
+						has_variable = party_law_change_cooldown
+						has_variable = sen_obj_cha_law_oli_target
+					}
+				}
+				party_country = { var:party_law_change_cooldown = var:sen_obj_cha_law_oli_target }
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = {
+			if = {
+				limit = {
+					has_variable = sen_obj_cha_law_oli_target
+					has_variable = party_law_change_cooldown
+				}
+				if = {
+					limit = { var:party_law_change_cooldown = var:sen_obj_cha_law_oli_target }
+					add_party_approval = {
+						party_type = oligarchic_party
+						value = -5
+					}
+				}
+			}
+			remove_variable = sen_obj_cha_law_oli_target
+		}
+	}
+}
+
+senate_objective_change_law_dem_generic = { # Change Law Generic - Democratic
+
+	potential = {
+		party_country = { NOT = { tag = CAR } }
+		is_party_type = democratic_party
+		party_country = {
+			NOT = { has_variable = democratic_cooldown }
+			OR = {
+				trigger_if = { # Religious Laws
+					limit = { civic_tech >= 3 }
+					NAND = {
+						has_law = republican_religious_4 # Senatorial Veto
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 1
+						}
+					}
+				}
+				trigger_if = { # Integration Laws
+					limit = { civic_tech >= 6 }
+					NAND = {
+						has_law = republican_integration_2 # Relocation Policy
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 2
+						}
+					}
+				}
+				trigger_if = { # Citizenship Laws
+					limit = { civic_tech >= 9 }
+					NAND = {
+						has_law = republican_citizen_4 # Manumittance Policy
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 3
+						}
+					}
+				}
+				trigger_if = { # Land Reforms
+					limit = { civic_tech >= 12 }
+					NAND = {
+						has_law = republican_land_reform_3 # Land Seizure Protocols
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 4
+						}
+					}
+				}
+				trigger_if = { # Maritime Laws
+					limit = { num_of_ports >= 1 }
+					NAND = {
+						has_law = republican_mediterranean_4 # Anti-Piracy Statutes
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 5
+						}
+					}
+				}
+				NAND = { # Legislative Body
+					has_law = republic_corruption_2 # Assembly of Residents
+					trigger_if = {
+						limit = { has_variable = party_law_change_cooldown }
+						var:party_law_change_cooldown = 6
+					}
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+		modifier = {
+			factor = 0.5
+			party_country = {
+				any_party = {
+					OR = {
+						has_variable = sen_obj_cha_law_oli_target
+						has_variable = sen_obj_cha_law_tra_target
+					}
+				}
+			}
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_cha_law_dem_party
+		party_country = {
+			hidden_effect = {
+				random_list = {
+					2 = { # Religious Laws
+						trigger = {
+							civic_tech >= 3
+							NAND = {
+								has_law = republican_religious_4 # Senatorial Veto
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 1
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 1
+						}
+					}
+					2 = { # Integration Laws
+						trigger = {
+							civic_tech >= 6
+							NAND = {
+								has_law = republican_integration_2 # Relocation Policy
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 2
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 2
+						}
+					}
+					2 = { # Citizenship Laws
+						trigger = {
+							civic_tech >= 9
+							NAND = {
+								has_law = republican_citizen_4 # Manumittance Policy
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 3
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 3
+						}
+					}
+					2 = { # Land Reforms
+						trigger = {
+							civic_tech >= 12
+							NAND = {
+								has_law = republican_land_reform_3 # Land Seizure Protocol
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 4
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 4
+						}
+					}
+					2 = { # Maritime Laws
+						trigger = {
+							NOT = { mlsn_relies_on_maritime_law_trigger = yes } # league cities depend on the current law
+							num_of_ports >= 1
+							NAND = {
+								has_law = republican_mediterranean_4 # Anti-Piracy Statutes
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 5
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 5
+						}
+					}
+					2 = { # Legislative Body
+						trigger = {
+							NAND = {
+								has_law = republic_corruption_2 # Assembly of Residents
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 6
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 6
+						}
+					}
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_law_dem_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_cha_law_dem_target
+			trigger_if = {
+				limit = { has_variable = sen_obj_cha_law_dem_target }
+				trigger_if = { # Religious Laws
+					limit = { var:sen_obj_cha_law_dem_target = 1 }
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_generic_tt_1
+						has_law = republican_religious_4 # Senatorial Veto
+					}
+				}
+				trigger_else_if = { # Integration Laws
+					limit = { var:sen_obj_cha_law_dem_target = 2 }
+					custom_tooltip = {
+						text = senate_objective_change_law_tra_generic_tt_2
+						has_law = republican_integration_2 # Relocation Policy
+					}
+				}
+				trigger_else_if = { # Citizenship Laws
+					limit = { var:sen_obj_cha_law_dem_target = 3 }
+					custom_tooltip = {
+						text = senate_objective_change_law_oli_generic_tt_3
+						has_law = republican_citizen_4 # Manumittance Policy
+					}
+				}
+				trigger_else_if = { # Land Reforms
+					limit = { var:sen_obj_cha_law_dem_target = 4 }
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_generic_tt_4
+						has_law = republican_land_reform_3 # Land Seizure Protocols
+					}
+				}
+				trigger_else_if = { # Maritime Laws
+					limit = { var:sen_obj_cha_law_dem_target = 5 }
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_generic_tt_5
+						has_law = republican_mediterranean_4 # Anti-Piracy Statutes
+					}
+				}
+				trigger_else_if = { # Legislative Body
+					limit = { var:sen_obj_cha_law_dem_target = 6 }
+					custom_tooltip = {
+						text = senate_objective_change_law_tra_generic_tt_5
+						has_law = republic_corruption_2 # Assembly of Residents
+					}
+				}
+			}
+			custom_tooltip = {
+				text = law_change_category_tt
+				trigger_if = {
+					limit = { has_variable = party_law_change_cooldown }
+					has_variable = sen_obj_cha_law_dem_target
+					NOT = { var:party_law_change_cooldown = var:sen_obj_cha_law_dem_target }
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = {
+			set_variable = {
+				name = party_law_change_cooldown
+				days = 7300 # 20 years
+				value = var:sen_obj_cha_law_dem_target
+			}
+			remove_variable = sen_obj_cha_law_dem_target
+		}
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = democratic_cooldown }
+			NOT = {
+				party_country = { has_variable = sen_obj_cha_law_dem_target }
+			}
+			NOT = { exists = scope:sen_obj_cha_law_dem_party }
+			trigger_if = {
+				limit = {
+					party_country = {
+						has_variable = party_law_change_cooldown
+						has_variable = sen_obj_cha_law_dem_target
+					}
+				}
+				party_country = { var:party_law_change_cooldown = var:sen_obj_cha_law_dem_target }
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = {
+			if = {
+				limit = {
+					has_variable = sen_obj_cha_law_dem_target
+					has_variable = party_law_change_cooldown
+				}
+				if = {
+					limit = { var:party_law_change_cooldown = var:sen_obj_cha_law_dem_target }
+					add_party_approval = {
+						party_type = democratic_party
+						value = -5
+					}
+				}
+			}
+			remove_variable = sen_obj_cha_law_dem_target
+		}
+	}
+}
+
+senate_objective_change_law_tra_generic = { # Change Law Generic - Traditionalist
+
+	potential = {
+		party_country = { NOT = { tag = CAR } }
+		is_party_type = traditionalist_party
+		party_country = {
+			NOT = { has_variable = traditionalist_cooldown }
+			OR = {
+				trigger_if = { # Religious Laws
+					limit = { civic_tech >= 3 }
+					AND = {
+						NOR = {
+							has_law = republican_religious_1 # Traditional Observance
+							has_law = republican_religious_2 # Priestly Status
+						}
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							NOT = { var:party_law_change_cooldown = 1 }
+						}
+					}
+				}
+				trigger_if = { # Citizenship Laws
+					limit = { civic_tech >= 6 }
+					AND = {
+						NOR = {
+							has_law = republican_integration_4 # Devolved Administration
+							has_law = republican_integration_2 # Relocation Policy
+						}
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							NOT = { var:party_law_change_cooldown = 2 }
+						}
+					}
+				}
+				trigger_if = { # Land Reforms
+					limit = { civic_tech >= 9 }
+					AND = {
+						NOR = {
+							has_law = republican_citizen_1 # Status Quo
+							has_law = republican_citizen_3 # Cultural Primacy
+						}
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							NOT = { var:party_law_change_cooldown = 3 }
+						}
+					}
+				}
+				trigger_if = { # Maritime Laws
+					limit = { num_of_ports >= 1 }
+					AND = {
+						NOR = {
+							has_law = republican_mediterranean_1 # Grain Shipment Law
+							has_law = republican_mediterranean_3 # Institute Wealth Levy
+						}
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							NOT = { var:party_law_change_cooldown = 5 }
+						}
+					}
+				}
+				AND = { # Legislative Body
+					NOT = {
+						has_law = republic_corruption_1 # Assembly of Citizens
+					}
+					trigger_if = {
+						limit = { has_variable = party_law_change_cooldown }
+						var:party_law_change_cooldown = 6
+					}
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+		modifier = {
+			factor = 0.5
+			party_country = {
+				any_party = {
+					OR = {
+						has_variable = sen_obj_cha_law_oli_target
+						has_variable = sen_obj_cha_law_dem_target
+					}
+				}
+			}
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_cha_law_tra_party
+		party_country = {
+			hidden_effect = {
+				random_list = {
+					2 = {
+						trigger = {
+							civic_tech >= 3
+							NOR = {
+								has_law = republican_religious_1 # Traditional Observance
+								has_law = republican_religious_2 # Priestly Status
+							}
+							trigger_if = {
+								limit = { has_variable = party_law_change_cooldown }
+								NOT = { var:party_law_change_cooldown = 1 }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_tra_target
+							value = 1
+						}
+					}
+					2 = {
+						trigger = {
+							civic_tech >= 6
+							NOR = {
+								has_law = republican_integration_4 # Devolved Administration
+								has_law = republican_integration_2 # Relocation Policy
+							}
+							trigger_if = {
+								limit = { has_variable = party_law_change_cooldown }
+								NOT = { var:party_law_change_cooldown = 2 }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_tra_target
+							value = 2
+						}
+					}
+					2 = {
+						trigger = {
+							civic_tech >= 9
+							NOR = {
+								has_law = republican_citizen_1 # Status Quo
+								has_law = republican_citizen_3 # Cultural Primacy
+							}
+							trigger_if = {
+								limit = { has_variable = party_law_change_cooldown }
+								NOT = { var:party_law_change_cooldown = 3 }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_tra_target
+							value = 3
+						}
+					}
+					2 = {
+						trigger = {
+							num_of_ports >= 1
+							NOR = {
+								has_law = republican_mediterranean_1 # Grain Shipment Law
+								has_law = republican_mediterranean_3 # Institute Wealth Levy
+							}
+							trigger_if = {
+								limit = { has_variable = party_law_change_cooldown }
+								NOT = { var:party_law_change_cooldown = 5 }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_tra_target
+							value = 4
+						}
+					}
+					2 = {
+						trigger = {
+							NOT = {
+								has_law = republic_corruption_1 # Assembly of Citizens
+							}
+							trigger_if = {
+								limit = { has_variable = party_law_change_cooldown }
+								NOT = { var:party_law_change_cooldown = 6 }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_tra_target
+							value = 5
+						}
+					}
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_law_tra_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_cha_law_tra_target
+			trigger_if = {
+				limit = { has_variable = sen_obj_cha_law_tra_target }
+				trigger_if = {
+					limit = { var:sen_obj_cha_law_tra_target = 1 } # Priestly Status
+					custom_tooltip = {
+						text = senate_objective_change_law_tra_generic_tt_1
+						has_law = republican_religious_2
+					}
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_cha_law_tra_target = 2 } # Devolved Administration
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_generic_tt_2
+						has_law = republican_integration_4
+					}
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_cha_law_tra_target = 3 } # Cultural Primacy
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_generic_tt_3
+						has_law = republican_citizen_3
+					}
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_cha_law_tra_target = 4 } # Institute Wealth Levy
+					custom_tooltip = {
+						text = senate_objective_change_law_tra_generic_tt_4
+						has_law = republican_mediterranean_3
+					}
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_cha_law_tra_target = 5 } # Assembly of Citizens
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_generic_tt_6
+						has_law = republic_corruption_1
+					}
+				}
+			}
+			custom_tooltip = {
+				text = law_change_category_tt
+				trigger_if = {
+					limit = { has_variable = party_law_change_cooldown }
+					has_variable = sen_obj_cha_law_tra_target
+					NOT = { var:party_law_change_cooldown = var:sen_obj_cha_law_tra_target }
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = {
+			set_variable = {
+				name = party_law_change_cooldown
+				days = 7300 # 20 years
+				value = var:sen_obj_cha_law_tra_target
+			}
+			remove_variable = sen_obj_cha_law_tra_target
+		}
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = traditionalist_cooldown }
+			NOT = { exists = scope:sen_obj_cha_law_tra_party }
+			NOT = {
+				party_country = { has_variable = sen_obj_cha_law_tra_target }
+			}
+			trigger_if = {
+				limit = {
+					party_country = {
+						has_variable = party_law_change_cooldown
+						has_variable = sen_obj_cha_law_tra_target
+					}
+				}
+				party_country = { var:party_law_change_cooldown = var:sen_obj_cha_law_tra_target }
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = {
+			if = {
+				limit = {
+					has_variable = sen_obj_cha_law_tra_target
+					has_variable = party_law_change_cooldown
+				}
+				if = {
+					limit = { var:party_law_change_cooldown = var:sen_obj_cha_law_tra_target }
+					add_party_approval = {
+						party_type = traditionalist_party
+						value = -5
+					}
+				}
+			}
+			remove_variable = sen_obj_cha_law_tra_target
+		}
+	}
+}
+
+senate_objective_change_law_oli_car = { # Change Law Punic - Oligarchic
+
+	potential = {
+		party_country = { tag = CAR }
+		is_party_type = oligarchic_party
+		party_country = {
+			NOT = { has_variable = oligarchic_cooldown }
+			OR = {
+				trigger_if = { # Religious Laws
+					limit = { civic_tech >= 3 }
+					NAND = {
+						has_law = republican_religious_car_3 # punic religious law 3
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 1
+						}
+					}
+				}
+				trigger_if = { # Integration Laws
+					limit = { civic_tech >= 6 }
+					NAND = {
+						has_law = republican_integration_car_3 # punic integration law 3
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 2
+						}
+					}
+				}
+				trigger_if = { # Citizenship Laws
+					limit = { civic_tech >= 9 }
+					NAND = {
+						has_law = republican_citizen_car_2 # punic citizenship law 2
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 3
+						}
+					}
+				}
+				#trigger_if = { # Land Reforms
+				#	limit = { civic_tech >= 12 }
+				#	NAND = {
+				#		has_law = republican_land_reform_car_4 # Seizure Amendments
+				#		trigger_if = {
+				#			limit = { has_variable = party_law_change_cooldown }
+				#			var:party_law_change_cooldown = 4
+				#		}
+				#	}
+				#}
+				trigger_if = { # Maritime Laws
+					limit = { num_of_ports >= 1 }
+					NAND = {
+						has_law = republican_mediterranean_car_2 # punic maritime law 2
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 5
+						}
+					}
+				}
+				NAND = { # Legislative Body
+					has_law = republic_corruption_car_4 # punic corruption law 4
+					trigger_if = {
+						limit = { has_variable = party_law_change_cooldown }
+						var:party_law_change_cooldown = 6
+					}
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+		modifier = {
+			factor = 0.5
+			party_country = {
+				any_party = {
+					OR = {
+						has_variable = sen_obj_cha_law_dem_target
+						has_variable = sen_obj_cha_law_tra_target
+					}
+				}
+			}
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_cha_law_oli_party
+		party_country = {
+			hidden_effect = {
+				random_list = {
+					2 = { # Religious Laws
+						trigger = {
+							civic_tech >= 3
+							NAND = {
+								has_law = republican_religious_car_3 # punic religious law 3
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 1
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_oli_target
+							value = 1
+						}
+					}
+					2 = { # Integration Laws
+						trigger = {
+							civic_tech >= 6
+							NAND = {
+								has_law = republican_integration_car_3 # punic integration law 3
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 2
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_oli_target
+							value = 2
+						}
+					}
+					2 = { # Citizenship Laws
+						trigger = {
+							civic_tech >= 9
+							NAND = {
+								has_law = republican_citizen_car_2 # punic citizenship law 2
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 3
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_oli_target
+							value = 3
+						}
+					}
+					#2 = { # Land Reforms
+					#	trigger = {
+					#		civic_tech >= 12
+					#		NAND = {
+					#			has_law = republican_land_reform_car_4
+					#			trigger_if = {
+					#				limit = { has_variable = party_law_change_cooldown }
+					#				var:party_law_change_cooldown = 4
+					#			}
+					#		}
+					#	}
+					#	set_variable = {
+					#		name = sen_obj_cha_law_oli_target
+					#		value = 4 # Seizure Amendments
+					#	}
+					#}
+					2 = { # Maritime Laws
+						trigger = {
+							NOT = { mlsn_relies_on_maritime_law_trigger = yes } # league cities depend on the current law
+							num_of_ports >= 1
+							NAND = {
+								has_law = republican_mediterranean_car_2 # punic maritime law 2
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 5
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_oli_target
+							value = 5 # Lowered Import Tariff
+						}
+					}
+					2 = { # Legislative Body
+						trigger = {
+							NAND = {
+								has_law = republic_corruption_car_4 # punic corruption law 4
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 6
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_oli_target
+							value = 6 # Abolish Assemblies
+						}
+					}
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_law_oli_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_cha_law_oli_target
+			trigger_if = { # Religious Laws
+				limit = { var:sen_obj_cha_law_oli_target = 1 }
+				custom_tooltip = {
+					text = senate_objective_change_law_oli_car_tt_1
+					has_law = republican_religious_car_3 # punic religious law 3
+				}
+			}
+			trigger_else_if = { # Integration Laws
+				limit = { var:sen_obj_cha_law_oli_target = 2 }
+				custom_tooltip = {
+					text = senate_objective_change_law_oli_car_tt_2
+					has_law = republican_integration_car_3 # punic integration law 3
+				}
+
+			}
+			trigger_else_if = { # Citizenship Laws
+				limit = { var:sen_obj_cha_law_oli_target = 3 }
+				custom_tooltip = {
+					text = senate_objective_change_law_tra_car_tt_3
+					has_law = republican_citizen_car_2 # punic citizenship law 2
+				}
+			}
+			#trigger_else_if = { # Land Reforms
+			#	limit = { var:sen_obj_cha_law_oli_target = 4 }
+			#	custom_tooltip = {
+			#		text = senate_objective_change_law_oli_car_tt_4
+			#		has_law = republican_land_reform_car_4 # Seizure Amendments
+			#	}
+			#}
+			trigger_else_if = { # Maritime Laws
+				limit = { var:sen_obj_cha_law_oli_target = 5 }
+				custom_tooltip = {
+					text = senate_objective_change_law_oli_car_tt_5
+					has_law = republican_mediterranean_car_2 # punic maritime law 2
+				}
+			}
+			trigger_else_if = { # Legislative Body
+				limit = { var:sen_obj_cha_law_oli_target = 6 }
+				custom_tooltip = {
+					text = senate_objective_change_law_oli_car_tt_6
+					has_law = republic_corruption_car_4 # punic corruption law 4
+				}
+			}
+			custom_tooltip = {
+				text = law_change_category_tt
+				trigger_if = {
+					limit = { has_variable = party_law_change_cooldown }
+					has_variable = sen_obj_cha_law_oli_target
+					NOT = { var:party_law_change_cooldown = var:sen_obj_cha_law_oli_target }
+				}
+			}
+		}
+	}
+
+	on_finish = { #Party scope
+		senate_objective_complete_effect = yes
+		party_country = {
+			set_variable = {
+				name = party_law_change_cooldown
+				days = 7300 # 20 years
+				value = var:sen_obj_cha_law_oli_target
+			}
+			remove_variable = sen_obj_cha_law_oli_target
+		}
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = oligarchic_cooldown }
+			NOT = {
+				party_country = { has_variable = sen_obj_cha_law_oli_target }
+			}
+			NOT = { exists = scope:sen_obj_cha_law_oli_party }
+			trigger_if = {
+				limit = {
+					party_country = {
+						has_variable = party_law_change_cooldown
+						has_variable = sen_obj_cha_law_oli_target
+					}
+				}
+				party_country = { var:party_law_change_cooldown = var:sen_obj_cha_law_oli_target }
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = {
+			if = {
+				limit = {
+					has_variable = sen_obj_cha_law_oli_target
+					has_variable = party_law_change_cooldown
+				}
+				if = {
+					limit = { var:party_law_change_cooldown = var:sen_obj_cha_law_oli_target }
+					add_party_approval = {
+						party_type = oligarchic_party
+						value = -5
+					}
+				}
+			}
+			remove_variable = sen_obj_cha_law_oli_target
+		}
+	}
+}
+
+senate_objective_change_law_dem_car = { # Change Law punic - Democratic
+
+	potential = {
+		party_country = { tag = CAR }
+		is_party_type = democratic_party
+		party_country = {
+			NOT = { has_variable = democratic_cooldown }
+			OR = {
+				trigger_if = { # Religious Laws
+					limit = { civic_tech >= 3 }
+					NAND = {
+						has_law = republican_religious_car_4 # punic religious law 4
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 1
+						}
+					}
+				}
+				trigger_if = { # Integration Laws
+					limit = { civic_tech >= 6 }
+					NAND = {
+						has_law = republican_integration_car_2 # punic integration law 2
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 2
+						}
+					}
+				}
+				trigger_if = { # Citizenship Laws
+					limit = { civic_tech >= 9 }
+					NAND = {
+						has_law = republican_citizen_car_4 # punic citizenship law 4
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 3
+						}
+					}
+				}
+				trigger_if = { # Land Reforms
+					limit = { civic_tech >= 12 }
+					NAND = {
+						has_law = republican_land_reform_car_3 # punic land reform law 3
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 4
+						}
+					}
+				}
+				trigger_if = { # Maritime Laws
+					limit = { num_of_ports >= 1 }
+					NAND = {
+						has_law = republican_mediterranean_car_4 # punic maritime law 4
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 5
+						}
+					}
+				}
+				NAND = { # Legislative Body
+					has_law = republic_corruption_car_3 # punic corruption law 2
+					trigger_if = {
+						limit = { has_variable = party_law_change_cooldown }
+						var:party_law_change_cooldown = 6
+					}
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+		modifier = {
+			factor = 0.5
+			party_country = {
+				any_party = {
+					OR = {
+						has_variable = sen_obj_cha_law_oli_target
+						has_variable = sen_obj_cha_law_tra_target
+					}
+				}
+			}
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_cha_law_dem_party
+		party_country = {
+			hidden_effect = {
+				random_list = {
+					2 = { # Religious Laws
+						trigger = {
+							civic_tech >= 3
+							NAND = {
+								has_law = republican_religious_car_4 # punic religious law 4
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 1
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 1
+						}
+					}
+					2 = { # Integration Laws
+						trigger = {
+							civic_tech >= 6
+							NAND = {
+								has_law = republican_integration_car_2 # punic integration law 2
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 2
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 2
+						}
+					}
+					2 = { # Citizenship Laws
+						trigger = {
+							civic_tech >= 9
+							NAND = {
+								has_law = republican_citizen_car_4 # punic citizenship law 4
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 3
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 3
+						}
+					}
+					2 = { # Land Reforms
+						trigger = {
+							civic_tech >= 12
+							NAND = {
+								has_law = republican_land_reform_car_3 # punic land reform law 3
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 4
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 4
+						}
+					}
+					2 = { # Maritime Laws
+						trigger = {
+							NOT = { mlsn_relies_on_maritime_law_trigger = yes } # league cities depend on the current law
+							num_of_ports >= 1
+							NAND = {
+								has_law = republican_mediterranean_car_4 # punic maritime law 4
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 5
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 5
+						}
+					}
+					2 = { # Legislative Body
+						trigger = {
+							NAND = {
+								has_law = republic_corruption_car_3 # punic corruption law 2
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 6
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_dem_target
+							value = 6
+						}
+					}
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_law_dem_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_cha_law_dem_target
+			trigger_if = {
+				limit = { has_variable = sen_obj_cha_law_dem_target }
+				trigger_if = { # Religious Laws
+					limit = { var:sen_obj_cha_law_dem_target = 1 }
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_car_tt_1
+						has_law = republican_religious_car_4 # punic religious law 4
+					}
+				}
+				trigger_else_if = { # Integration Laws
+					limit = { var:sen_obj_cha_law_dem_target = 2 }
+					custom_tooltip = {
+						text = senate_objective_change_law_tra_car_tt_2
+						has_law = republican_integration_car_2 # punic integration law 2
+					}
+				}
+				trigger_else_if = { # Citizenship Laws
+					limit = { var:sen_obj_cha_law_dem_target = 3 }
+					custom_tooltip = {
+						text = senate_objective_change_law_oli_car_tt_3
+						has_law = republican_citizen_car_4 # punic citizenship law 4
+					}
+				}
+				trigger_else_if = { # Land Reforms
+					limit = { var:sen_obj_cha_law_dem_target = 4 }
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_car_tt_4
+						has_law = republican_land_reform_car_3 # punic land reform law 3
+					}
+				}
+				trigger_else_if = { # Maritime Laws
+					limit = { var:sen_obj_cha_law_dem_target = 5 }
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_car_tt_5
+						has_law = republican_mediterranean_car_4 # punic maritime law 4
+					}
+				}
+				trigger_else_if = { # Legislative Body
+					limit = { var:sen_obj_cha_law_dem_target = 6 }
+					custom_tooltip = {
+						text = senate_objective_change_law_tra_car_tt_5
+						has_law = republic_corruption_car_3 # punic corruption law 2
+					}
+				}
+			}
+			custom_tooltip = {
+				text = law_change_category_tt
+				trigger_if = {
+					limit = { has_variable = party_law_change_cooldown }
+					has_variable = sen_obj_cha_law_dem_target
+					NOT = { var:party_law_change_cooldown = var:sen_obj_cha_law_dem_target }
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = {
+			set_variable = {
+				name = party_law_change_cooldown
+				days = 7300 # 20 years
+				value = var:sen_obj_cha_law_dem_target
+			}
+			remove_variable = sen_obj_cha_law_dem_target
+		}
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = democratic_cooldown }
+			NOT = {
+				party_country = { has_variable = sen_obj_cha_law_dem_target }
+			}
+			NOT = { exists = scope:sen_obj_cha_law_dem_party }
+			trigger_if = {
+				limit = {
+					party_country = {
+						has_variable = party_law_change_cooldown
+						has_variable = sen_obj_cha_law_dem_target
+					}
+				}
+				party_country = { var:party_law_change_cooldown = var:sen_obj_cha_law_dem_target }
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = {
+			if = {
+				limit = {
+					has_variable = sen_obj_cha_law_dem_target
+					has_variable = party_law_change_cooldown
+				}
+				if = {
+					limit = { var:party_law_change_cooldown = var:sen_obj_cha_law_dem_target }
+					add_party_approval = {
+						party_type = democratic_party
+						value = -5
+					}
+				}
+			}
+			remove_variable = sen_obj_cha_law_dem_target
+		}
+	}
+}
+
+senate_objective_change_law_tra_car = { # Change Law punic - Traditionalist
+
+	potential = {
+		party_country = { tag = CAR }
+		is_party_type = traditionalist_party
+		party_country = {
+			NOT = { has_variable = traditionalist_cooldown }
+			OR = {
+				trigger_if = { # Religious Laws
+					limit = { civic_tech >= 3 }
+					AND = {
+						NOR = {
+							has_law = republican_religious_car_1 # punic religious law 1
+							has_law = republican_religious_car_2 # punic religious law 2
+						}
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							NOT = { var:party_law_change_cooldown = 1 }
+						}
+					}
+				}
+				trigger_if = { # Citizenship Laws
+					limit = { civic_tech >= 6 }
+					AND = {
+						NOR = {
+							has_law = republican_citizen_car_4 # punic citizenship law 4
+							has_law = republican_citizen_car_2 # punic citizenship law 2
+						}
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							NOT = { var:party_law_change_cooldown = 2 }
+						}
+					}
+				}
+				trigger_if = { # Land Reforms
+					limit = { civic_tech >= 9 }
+					AND = {
+						NOR = {
+							has_law = republican_citizen_car_1 # punic citizenship law 1
+							has_law = republican_citizen_car_3 # punic citizenship law 3
+						}
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							NOT = { var:party_law_change_cooldown = 3 }
+						}
+					}
+				}
+				trigger_if = { # Maritime Laws
+					limit = { num_of_ports >= 1 }
+					AND = {
+						NOR = {
+							has_law = republican_mediterranean_car_2 # punic maritime law 1
+							has_law = republican_mediterranean_car_3 # punic maritime law 3
+						}
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							NOT = { var:party_law_change_cooldown = 5 }
+						}
+					}
+				}
+				AND = { # Legislative Body
+					NOT = {
+						has_law = republic_corruption_car_2 # punic corruption law 1
+					}
+					trigger_if = {
+						limit = { has_variable = party_law_change_cooldown }
+						NOT = { var:party_law_change_cooldown = 6 }
+					}
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+		modifier = {
+			factor = 0.5
+			party_country = {
+				any_party = {
+					OR = {
+						has_variable = sen_obj_cha_law_oli_target
+						has_variable = sen_obj_cha_law_dem_target
+					}
+				}
+			}
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_cha_law_tra_party
+		party_country = {
+			hidden_effect = {
+				random_list = {
+					2 = {
+						trigger = {
+							civic_tech >= 3
+							NOR = {
+								has_law = republican_religious_car_1 # punic religious law 1
+								has_law = republican_religious_car_2 # punic religious law 2
+							}
+							trigger_if = {
+								limit = { has_variable = party_law_change_cooldown }
+								NOT = { var:party_law_change_cooldown = 1 }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_tra_target
+							value = 1
+						}
+					}
+					2 = {
+						trigger = {
+							civic_tech >= 6
+							NOR = {
+								has_law = republican_integration_car_4 # punic integration law 4
+								has_law = republican_integration_car_2 # punic integration law 2
+							}
+							trigger_if = {
+								limit = { has_variable = party_law_change_cooldown }
+								NOT = { var:party_law_change_cooldown = 2 }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_tra_target
+							value = 2
+						}
+					}
+					2 = {
+						trigger = {
+							civic_tech >= 9
+							NOR = {
+								has_law = republican_citizen_car_1 # punic citizenship law 1
+								has_law = republican_citizen_car_3 # punic citizenship law 3
+							}
+							trigger_if = {
+								limit = { has_variable = party_law_change_cooldown }
+								NOT = { var:party_law_change_cooldown = 3 }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_tra_target
+							value = 3
+						}
+					}
+					2 = {
+						trigger = {
+							num_of_ports >= 1
+							NOR = {
+								has_law = republican_mediterranean_car_2 # punic maritime law 1
+								has_law = republican_mediterranean_car_3 # punic maritime law 3
+							}
+							trigger_if = {
+								limit = { has_variable = party_law_change_cooldown }
+								NOT = { var:party_law_change_cooldown = 5 }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_tra_target
+							value = 4
+						}
+					}
+					2 = {
+						trigger = {
+							NOT = {
+								has_law = republic_corruption_car_2 # punic corruption law 1
+							}
+							trigger_if = {
+								limit = { has_variable = party_law_change_cooldown }
+								NOT = { var:party_law_change_cooldown = 6 }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_tra_target
+							value = 5
+						}
+					}
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_law_tra_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_cha_law_tra_target
+			trigger_if = {
+				limit = { has_variable = sen_obj_cha_law_tra_target }
+				trigger_if = {
+					limit = { var:sen_obj_cha_law_tra_target = 1 } # Priestly Status
+					custom_tooltip = {
+						text = senate_objective_change_law_tra_car_tt_1
+						has_law = republican_religious_car_2 # punic religious law 2
+					}
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_cha_law_tra_target = 2 } # Devolved Administration
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_car_tt_2
+						has_law = republican_integration_car_4 # punic integration law 4
+					}
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_cha_law_tra_target = 3 } # Cultural Primacy
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_car_tt_3
+						has_law = republican_citizen_car_3 # punic citizenship law 3
+					}
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_cha_law_tra_target = 4 } # Institute Wealth Levy
+					custom_tooltip = {
+						text = senate_objective_change_law_tra_car_tt_4
+						has_law = republican_mediterranean_car_3 # punic maritime law 3
+					}
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_cha_law_tra_target = 5 } # Assembly of Citizens
+					custom_tooltip = {
+						text = senate_objective_change_law_dem_car_tt_6
+						has_law = republic_corruption_car_2 # punic corruption law 1
+					}
+				}
+			}
+			custom_tooltip = {
+				text = law_change_category_tt
+				trigger_if = {
+					limit = { has_variable = party_law_change_cooldown }
+					has_variable = sen_obj_cha_law_tra_target
+					NOT = { var:party_law_change_cooldown = var:sen_obj_cha_law_tra_target }
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = {
+			set_variable = {
+				name = party_law_change_cooldown
+				days = 7300 # 20 years
+				value = var:sen_obj_cha_law_tra_target
+			}
+			remove_variable = sen_obj_cha_law_tra_target
+		}
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = traditionalist_cooldown }
+			NOT = { exists = scope:sen_obj_cha_law_tra_party }
+			NOT = {
+				party_country = { has_variable = sen_obj_cha_law_tra_target }
+			}
+			trigger_if = {
+				limit = {
+					party_country = {
+						has_variable = party_law_change_cooldown
+						has_variable = sen_obj_cha_law_tra_target
+					}
+				}
+				party_country = { var:party_law_change_cooldown = var:sen_obj_cha_law_tra_target }
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = {
+			if = {
+				limit = {
+					has_variable = sen_obj_cha_law_tra_target
+					has_variable = party_law_change_cooldown
+				}
+				if = {
+					limit = { var:party_law_change_cooldown = var:sen_obj_cha_law_tra_target }
+					add_party_approval = {
+						party_type = traditionalist_party
+						value = -5
+					}
+				}
+			}
+			remove_variable = sen_obj_cha_law_tra_target
+		}
+	}
+}
+
+senate_objective_change_law_optimates = {
+	potential = {
+		is_party_type = optimates_party
+		party_country = {
+			NOT = { has_variable = optimates_agenda_cooldown }
+			OR = {
+				tag = ROM
+				primary_culture = roman
+			}
+			OR = {
+				# Military Reforms are not the senate's business (Molon Labe)
+				NAND = {
+					has_law = senatus_consultum_ultimum
+					trigger_if = {
+						limit = { has_variable = party_law_change_cooldown }
+						var:party_law_change_cooldown = 2 # election
+					}
+				} # Election Reforms
+				NAND = {
+					has_law = lex_calpurnia
+					trigger_if = {
+						limit = { has_variable = party_law_change_cooldown }
+						var:party_law_change_cooldown = 3 # corruption
+					}
+				} # Assembly Endorsement
+				AND = {
+					NAND = {
+						has_law = lex_caecilia
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 4 # mediterranean
+						}
+					} # Maritime Laws
+					num_of_ports >= 1
+				}
+				AND = {
+					NAND = {
+						has_law = lex_domitia_de_sacerdotiis
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 5 # religious
+						}
+					} # Religious Laws
+					civic_tech >= 3
+				}
+				AND = {
+					NAND = {
+						has_law = lex_papia
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 6 # integration
+						}
+					} # Integration Laws
+					civic_tech >= 6
+				}
+				AND = {
+					NAND = {
+						has_law = lex_aelia_sentia
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 7 # citizenship
+						}
+					} # Citizenship Laws
+					civic_tech >= 9
+				}
+				AND = {
+					NAND = {
+						has_law = cassian_reform
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 8 # land
+						}
+					} # Land Reforms
+					civic_tech >= 12
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+	}
+
+	monthly_on_action = mlsn_law_optimates_pulse
+
+	on_start = {
+		save_scope_as = sen_obj_cha_law_optimates
+		party_country = {
+			hidden_effect = {
+				random_list = {
+					2 = {
+						trigger = {
+							NAND = {
+								has_law = senatus_consultum_ultimum
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 2
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_optimates
+							value = 2
+						}
+					}
+					2 = {
+						trigger = {
+							NAND = {
+								has_law = lex_calpurnia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 3
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_optimates
+							value = 3
+						}
+					}
+					2 = {
+						trigger = {
+							num_of_ports >= 1
+							NAND = {
+								has_law = lex_caecilia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 4 # mediterranean
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_optimates
+							value = 4
+						}
+					}
+					2 = {
+						trigger = {
+							civic_tech >= 3
+							NAND = {
+								has_law = lex_domitia_de_sacerdotiis
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 5
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_optimates
+							value = 5
+						}
+					}
+					2 = {
+						trigger = {
+							civic_tech >= 6
+							NAND = {
+								has_law = lex_papia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 6
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_optimates
+							value = 6
+						}
+					}
+					2 = {
+						trigger = {
+							civic_tech >= 9
+							NAND = {
+								has_law = lex_aelia_sentia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 7
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_optimates
+							value = 7
+						}
+					}
+					2 = {
+						trigger = {
+							civic_tech >= 12
+							NAND = {
+								has_law = cassian_reform
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 8
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_optimates
+							value = 8
+						}
+					}
+				}
+			}
+		}
+	}
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_cha_law_target_optimates
+			trigger_if = {
+				limit = { has_variable = sen_obj_cha_law_target_optimates }
+				trigger_if = {
+					limit = {
+						var:sen_obj_cha_law_target_optimates = 1
+					}
+					has_law = testamentum_militis
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_optimates = 2
+					}
+					has_law = senatus_consultum_ultimum
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_optimates = 3
+					}
+					has_law = lex_calpurnia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_optimates = 4
+					}
+					has_law = lex_caecilia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_optimates = 5
+					}
+					has_law = lex_domitia_de_sacerdotiis
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_optimates = 6
+					}
+					has_law = lex_papia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_optimates = 7
+					}
+					has_law = lex_aelia_sentia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_optimates = 8
+					}
+					has_law = cassian_reform
+				}
+			}
+			custom_tooltip = {
+				text = law_change_category_tt
+				trigger_if = {
+					limit = { has_variable = party_law_change_cooldown }
+					has_variable = sen_obj_cha_law_target_optimates
+					NOT = { var:party_law_change_cooldown = var:sen_obj_cha_law_target_optimates }
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = {
+			set_variable = {
+				name = party_law_change_cooldown
+				days = 7300 # 20 years
+				value = var:sen_obj_cha_law_target_optimates
+			}
+			remove_variable = sen_obj_cha_law_target_optimates
+		}
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = optimates_agenda_cooldown }
+			NOT = {
+				party_country = { has_variable = sen_obj_cha_law_target_optimates }
+			}
+			NOT = { exists = scope:sen_obj_cha_law_optimates }
+			trigger_if = {
+				limit = {
+					party_country = {
+						has_variable = party_law_change_cooldown
+						has_variable = sen_obj_cha_law_target_optimates
+					}
+				}
+				party_country = { var:party_law_change_cooldown = var:sen_obj_cha_law_target_optimates }
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = {
+			if = {
+				limit = {
+					has_variable = sen_obj_cha_law_target_optimates
+					has_variable = party_law_change_cooldown
+				}
+				if = {
+					limit = { var:party_law_change_cooldown = var:sen_obj_cha_law_target_optimates }
+					add_party_approval = {
+						party_type = oligarchic_party
+						value = -5
+					}
+				}
+			}
+			remove_variable = sen_obj_cha_law_target_optimates
+		}
+	}
+}
+
+senate_objective_change_law_populares = {
+	potential = {
+		is_party_type = populares_party
+		party_country = {
+			NOT = { has_variable = populares_agenda_cooldown }
+			OR = {
+				tag = ROM
+				primary_culture = roman
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+	}
+
+	monthly_on_action = mlsn_law_populares_pulse
+
+	on_start = {
+		save_scope_as = sen_obj_cha_law_populares
+		party_country = {
+			hidden_effect = {
+				random_list = {
+					# Military Reforms #
+					# Election Reforms #
+					1 = {
+						trigger = {
+							NAND = {
+								has_law = leges_genuciae
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 2 # election
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 5
+						}
+					}
+					1 = {
+						trigger = {
+							NAND = {
+								has_law = senatus_consultum_ultimum
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 2 # election
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 6
+						}
+					}
+					10 = {
+						trigger = {
+							NAND = {
+								has_law = lex_antonia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 2 # election
+								}
+							}
+							NOT = {
+								current_ruler = { party_type = populares_party }
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 7
+						}
+					}
+					1 = {
+						trigger = {
+							NAND = {
+								has_law = princeps_civitatis
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 2 # election
+								}
+							}
+							current_ruler = { party_type = populares_party }
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 8
+						}
+					}
+					# Assembly Endorsement #
+					10 = {
+						trigger = {
+							NAND = {
+								has_law = lex_acilia_repetundarum
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 3 # assembly
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 9
+						}
+					}
+					1 = {
+						trigger = {
+							NAND = {
+								has_law = lex_cassia_de_senatu
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 3 # assembly
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 10
+						}
+					}
+					1 = {
+						trigger = {
+							NAND = {
+								has_law = no_laws_on_corruption
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 3 # assembly
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 11
+						}
+					}
+					1 = {
+						trigger = {
+							NAND = {
+								has_law = lex_calpurnia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 3 # assembly
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 12
+						}
+					}
+					# Maritime Laws #
+					1 = {
+						trigger = {
+							NOT = { mlsn_relies_on_maritime_law_trigger = yes } # league cities depend on the current law
+							NAND = {
+								has_law = lex_terentia_cassia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 4 # mediterranean
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 13
+						}
+					}
+					1 = {
+						trigger = {
+							NOT = { mlsn_relies_on_maritime_law_trigger = yes } # league cities depend on the current law
+							num_of_ports >= 1
+							NAND = {
+								has_law = lex_gabinia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 4 # mediterranean
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 14
+						}
+					}
+					1 = {
+						trigger = {
+							NOT = { mlsn_relies_on_maritime_law_trigger = yes } # league cities depend on the current law
+							num_of_ports >= 1
+							NAND = {
+								has_law = lex_claudia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 4 # mediterranean
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 16
+						}
+					}
+					# Religious Laws #
+					1 = {
+						trigger = {
+							NAND = {
+								has_law = grant_religious_freedoms
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 5 # religious
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 17
+						}
+					}
+					10 = {
+						trigger = {
+							civic_tech >= 3
+							NAND = {
+								has_law = lex_ogulnia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 5 # religious
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 18
+						}
+					}
+					10 = {
+						trigger = {
+							civic_tech >= 3
+							NAND = {
+								has_law = lex_aelia_et_fufia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 5 # religious
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 19
+						}
+					}
+					1 = {
+						trigger = {
+							civic_tech >= 3
+							NAND = {
+								has_law = lex_domitia_de_sacerdotiis
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 5 # religious
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 20
+						}
+					}
+					# Integration Laws #
+					10 = {
+						trigger = {
+							NAND = {
+								has_law = lex_canuleia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 6 # integration
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 21
+						}
+					}
+					1 = {
+						trigger = {
+							civic_tech >= 6
+							NAND = {
+								has_law = lex_papia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 6 # integration
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 22
+						}
+					}
+					10 = {
+						trigger = {
+							civic_tech >= 6
+							NAND = {
+								has_law = lex_licinia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 6 # integration
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 23
+						}
+					}
+					10 = {
+						trigger = {
+							civic_tech >= 6
+							NAND = {
+								has_law = lex_hortensia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 6 # integration
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 24
+						}
+					}
+					# Citizenship Laws #
+					1 = {
+						trigger = {
+							NAND = {
+								has_law = lex_aternia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 7 # citizenship
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 25
+						}
+					}
+					10 = {
+						trigger = {
+							civic_tech >= 9
+							NAND = {
+								has_law = lex_fufia_caninia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 7 # citizenship
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 26
+						}
+					}
+					1 = {
+						trigger = {
+							civic_tech >= 9
+							NAND = {
+								has_law = lex_plautia_papiria
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 7 # citizenship
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 27
+						}
+					}
+					10 = {
+						trigger = {
+							civic_tech >= 9
+							NAND = {
+								has_law = lex_aelia_sentia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 7 # citizenship
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 28
+						}
+					}
+					# Land Reforms #
+					1 = {
+						trigger = {
+							NAND = {
+								has_law = cassian_reform
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 8 # land
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 29
+						}
+					}
+					10 = {
+						trigger = {
+							civic_tech >= 12
+							NAND = {
+								has_law = lex_servilia_glaucia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 8 # land
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 30
+						}
+					}
+					10 = {
+						trigger = {
+							civic_tech >= 12
+							NAND = {
+								has_law = lex_sempronia_agraria
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 8 # land
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 31
+						}
+					}
+					10 = {
+						trigger = {
+							civic_tech >= 12
+							NAND = {
+								has_law = gracchus_reforms
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 8 # land
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_populares
+							value = 32
+						}
+					}
+				}
+			}
+		}
+	}
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_cha_law_target_populares
+			# Military Reforms #
+			trigger_if = {
+				limit = { has_variable = sen_obj_cha_law_target_populares }
+				trigger_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 1
+					}
+					has_law = testamentum_militis
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 2
+					}
+					has_law = lex_porcia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 3
+					}
+					has_law = punic_reforms
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 4
+					}
+					has_law = marian_reforms
+				}
+				# Election Reforms #
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 5
+					}
+					has_law = leges_genuciae
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 6
+					}
+					has_law = senatus_consultum_ultimum
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 7
+					}
+					has_law = lex_antonia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 8
+					}
+					has_law = princeps_civitatis
+				}
+				# Assembly Endorsement #
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 9
+					}
+					has_law = lex_acilia_repetundarum
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 10
+					}
+					has_law = lex_cassia_de_senatu
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 11
+					}
+					has_law = no_laws_on_corruption
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 12
+					}
+					has_law = lex_calpurnia
+				}
+				# Maritime Laws #
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 13
+					}
+					has_law = lex_terentia_cassia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 14
+					}
+					has_law = lex_gabinia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 15
+					}
+					has_law = lex_caecilia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 16
+					}
+					has_law = lex_claudia
+				}
+				# Religious Laws #
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 17
+					}
+					has_law = grant_religious_freedoms
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 18
+					}
+					has_law = lex_ogulnia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 19
+					}
+					has_law = lex_aelia_et_fufia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 20
+					}
+					has_law = lex_domitia_de_sacerdotiis
+				}
+				# Integration Laws #
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 21
+					}
+					has_law = lex_canuleia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 22
+					}
+					has_law = lex_papia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 23
+					}
+					has_law = lex_licinia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 24
+					}
+					has_law = lex_hortensia
+				}
+				# Citizenship Laws #
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 25
+					}
+					has_law = lex_aternia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 26
+					}
+					has_law = lex_fufia_caninia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 27
+					}
+					has_law = lex_plautia_papiria
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 28
+					}
+					has_law = lex_aelia_sentia
+				}
+				# Land Reforms #
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 29
+					}
+					has_law = cassian_reform
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 30
+					}
+					has_law = lex_servilia_glaucia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 31
+					}
+					has_law = lex_sempronia_agraria
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_populares = 32
+					}
+					has_law = gracchus_reforms
+				}
+			}
+			custom_tooltip = {
+				text = law_change_category_tt
+				trigger_if = {
+					limit = { has_variable = party_law_change_cooldown }
+					has_variable = sen_obj_cha_law_target_populares
+					NOT = { var:party_law_change_cooldown = var:sen_obj_cha_law_target_populares }
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = {
+			set_variable = {
+				name = party_law_change_cooldown
+				days = 7300 # 20 years
+				value = 0
+			}
+			populares_law_cooldown_effect = yes
+			remove_variable = sen_obj_cha_law_target_populares
+		}
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = populares_agenda_cooldown }
+			NOT = {
+				party_country = { has_variable = sen_obj_cha_law_target_populares }
+			}
+			NOT = { exists = scope:sen_obj_cha_law_populares }
+			trigger_if = {
+				limit = {
+					party_country = {
+						has_variable = party_law_change_cooldown
+						has_variable = sen_obj_cha_law_target_populares
+					}
+				}
+				party_country = { var:party_law_change_cooldown = var:sen_obj_cha_law_target_populares }
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = {
+			if = {
+				limit = {
+					has_variable = sen_obj_cha_law_target_populares
+					has_variable = party_law_change_cooldown
+				}
+				if = {
+					limit = { var:party_law_change_cooldown = var:sen_obj_cha_law_target_populares }
+					add_party_approval = {
+						party_type = oligarchic_party
+						value = -5
+					}
+				}
+			}
+			remove_variable = sen_obj_cha_law_target_populares
+		}
+	}
+}
+
+senate_objective_change_law_boni = {
+	potential = {
+		is_party_type = boni_party
+		party_country = {
+			NOT = { has_variable = boni_agenda_cooldown }
+			OR = {
+				tag = ROM
+				primary_culture = roman
+			}
+			OR = {
+				# Military Reforms are not the senate's business (Molon Labe)
+				NAND = {
+					has_law = leges_genuciae
+					trigger_if = {
+						limit = { has_variable = party_law_change_cooldown }
+						var:party_law_change_cooldown = 2
+					}
+				} # Election Reforms
+				NAND = {
+					has_law = no_laws_on_corruption
+					trigger_if = {
+						limit = { has_variable = party_law_change_cooldown }
+						var:party_law_change_cooldown = 3
+					}
+				} # Assembly Endorsement
+				AND = {
+					NAND = {
+						has_law = lex_claudia
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 4
+						}
+					} # Maritime Laws
+					num_of_ports >= 1
+				}
+				AND = {
+					NAND = {
+						has_law = lex_ogulnia
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 5
+						}
+					} # Religious Laws
+					civic_tech >= 3
+				}
+				AND = {
+					NAND = {
+						has_law = lex_hortensia
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 6
+						}
+					} # Integration Laws
+					civic_tech >= 6
+				}
+				AND = {
+					NAND = {
+						has_law = lex_fufia_caninia
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 7
+						}
+					} # Citizenship Laws
+					civic_tech >= 9
+				}
+				AND = {
+					NAND = {
+						has_law = lex_servilia_glaucia
+						trigger_if = {
+							limit = { has_variable = party_law_change_cooldown }
+							var:party_law_change_cooldown = 8
+						}
+					} # Land Reforms
+					civic_tech >= 12
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+	}
+
+	monthly_on_action = mlsn_law_boni_pulse
+
+	on_start = {
+		save_scope_as = sen_obj_cha_law_boni
+		party_country = {
+			hidden_effect = {
+				random_list = {
+					# Military Reforms
+					# Election Reforms
+					2 = {
+						trigger = {
+							NAND = {
+								has_law = leges_genuciae
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 2
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_boni
+							value = 3
+						}
+					}
+					# Assembly Endorsements
+					2 = {
+						trigger = {
+							NAND = {
+								has_law = no_laws_on_corruption
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 3
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_boni
+							value = 4
+						}
+					}
+					# Maritime Laws
+					2 = {
+						trigger = {
+							NOT = { mlsn_relies_on_maritime_law_trigger = yes } # league cities depend on the current law
+							num_of_ports >= 1
+							NAND = {
+								has_law = lex_claudia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 4
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_boni
+							value = 5
+						}
+					}
+					# Religious Laws
+					2 = {
+						trigger = {
+							civic_tech >= 3
+							NAND = {
+								has_law = lex_ogulnia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 5
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_boni
+							value = 6
+						}
+					}
+					# Integration Laws
+					2 = {
+						trigger = {
+							civic_tech >= 6
+							NAND = {
+								has_law = lex_hortensia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 6
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_boni
+							value = 7
+						}
+					}
+					# Citizenship Laws
+					2 = {
+						trigger = {
+							civic_tech >= 9
+							NAND = {
+								has_law = lex_fufia_caninia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 7
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_boni
+							value = 8
+						}
+					}
+					# Land Reforms
+					2 = {
+						trigger = {
+							civic_tech >= 12
+							NAND = {
+								has_law = lex_servilia_glaucia
+								trigger_if = {
+									limit = { has_variable = party_law_change_cooldown }
+									var:party_law_change_cooldown = 8
+								}
+							}
+						}
+						set_variable = {
+							name = sen_obj_cha_law_target_boni
+							value = 9
+						}
+					}
+				}
+			}
+		}
+	}
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_cha_law_target_boni
+			trigger_if = {
+				limit = { has_variable = sen_obj_cha_law_target_boni }
+				trigger_if = {
+					limit = {
+						var:sen_obj_cha_law_target_boni = 1
+					}
+					has_law = lex_porcia
+				}
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_boni = 2
+					}
+					has_law = punic_reforms
+				}
+				# Election Reforms
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_boni = 3
+					}
+					has_law = leges_genuciae
+				}
+				# Assembly Endorsements
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_boni = 4
+					}
+					has_law = no_laws_on_corruption
+				}
+				# Maritime laws
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_boni = 5
+					}
+					has_law = lex_claudia
+				}
+				# Religious Laws
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_boni = 6
+					}
+					has_law = lex_ogulnia
+				}
+				# Integration Laws
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_boni = 7
+					}
+					has_law = lex_hortensia
+				}
+				# Citizenship Laws
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_boni = 8
+					}
+					has_law = lex_fufia_caninia
+				}
+				# Land Reforms
+				trigger_else_if = {
+					limit = {
+						var:sen_obj_cha_law_target_boni = 9
+					}
+					has_law = lex_servilia_glaucia
+				}
+			}
+			custom_tooltip = {
+				text = law_change_category_tt
+				trigger_if = {
+					limit = { has_variable = party_law_change_cooldown }
+					has_variable = sen_obj_cha_law_target_boni
+					NOR = {
+						AND = {
+							var:party_law_change_cooldown = 1
+							var:sen_obj_cha_law_target_boni <= 2
+						}
+						AND = {
+							var:party_law_change_cooldown = 2
+							var:sen_obj_cha_law_target_boni = 3
+						}
+						AND = {
+							var:party_law_change_cooldown = 3
+							var:sen_obj_cha_law_target_boni = 4
+						}
+						AND = {
+							var:party_law_change_cooldown = 4
+							var:sen_obj_cha_law_target_boni = 5
+						}
+						AND = {
+							var:party_law_change_cooldown = 5
+							var:sen_obj_cha_law_target_boni = 6
+						}
+						AND = {
+							var:party_law_change_cooldown = 6
+							var:sen_obj_cha_law_target_boni = 7
+						}
+						AND = {
+							var:party_law_change_cooldown = 7
+							var:sen_obj_cha_law_target_boni = 8
+						}
+						AND = {
+							var:party_law_change_cooldown = 8
+							var:sen_obj_cha_law_target_boni = 9
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = {
+			set_variable = {
+				name = party_law_change_cooldown
+				days = 7300 # 20 years
+				value = 0
+			}
+			boni_law_cooldown_effect = yes
+			remove_variable = sen_obj_cha_law_target_boni
+		}
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = boni_agenda_cooldown }
+			NOT = {
+				party_country = { has_variable = sen_obj_cha_law_target_boni }
+			}
+			NOT = { exists = scope:sen_obj_cha_law_boni }
+			trigger_if = {
+				limit = {
+					party_country = {
+						has_variable = party_law_change_cooldown
+						has_variable = sen_obj_cha_law_target_boni
+					}
+				}
+				party_country = { var:party_law_change_cooldown = var:sen_obj_cha_law_target_boni }
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = {
+			if = {
+				limit = {
+					has_variable = sen_obj_cha_law_target_boni
+					has_variable = party_law_change_cooldown
+				}
+				if = {
+					limit = { var:party_law_change_cooldown = var:sen_obj_cha_law_target_boni }
+					add_party_approval = {
+						party_type = oligarchic_party
+						value = -5
+					}
+				}
+			}
+			remove_variable = sen_obj_cha_law_target_boni
+		}
+	}
+}
+
+senate_objective_lengthen_terms_generic = { # Lengthen Terms Generic - Oligarchic
+
+	potential = {
+		party_country = { NOT = { tag = CAR } }
+		is_party_type = oligarchic_party
+		party_country = {
+			NOT = { has_variable = oligarchic_cooldown }
+			NOR = {
+				has_law = republican_election_4
+				has_law = republican_election_2
+			}
+		}
+	}
+
+	chance = {
+		factor = 2
+		modifier = {
+			party_country = { has_law = republican_election_3 } # 2 years
+			factor = 2
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_len_ter_gen_party
+		party_country = {
+			if = {
+				limit = { has_law = republican_election_3 } # 2 years
+				set_variable = {
+					name = sen_obj_len_ter_gen_ref
+					value = 1
+				}
+			}
+			else_if = {
+				limit = { has_law = republican_election_1 } # 5 years
+				set_variable = {
+					name = sen_obj_len_ter_gen_ref
+					value = 2
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_lengthen_terms_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_len_ter_gen_ref
+			trigger_if = {
+				limit = { var:sen_obj_len_ter_gen_ref = 1 }
+				custom_tooltip = {
+					text = senate_objective_lengthen_terms_generic_tt_1
+					OR = {
+						has_law = republican_election_1 # 5 years
+						has_law = republican_election_2 # 10 years
+						has_law = republican_election_4 # Lifetime
+					}
+				}
+			}
+			trigger_if = {
+				limit = { var:sen_obj_len_ter_gen_ref = 2 }
+				custom_tooltip = {
+					text = senate_objective_lengthen_terms_generic_tt_2
+					OR = {
+						has_law = republican_election_2 # 10 years
+						has_law = republican_election_4 # Lifetime
+					}
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = { remove_variable = sen_obj_len_ter_gen_ref }
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = oligarchic_cooldown }
+			NOT = { exists = scope:sen_obj_len_ter_gen_party }
+			party_country = {
+				has_variable = sen_obj_len_ter_gen_ref
+				trigger_if = {
+					limit = { var:sen_obj_len_ter_gen_ref = 1 }
+					has_law = republican_election_3
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_len_ter_gen_ref = 2 }
+					OR = {
+						has_law = republican_election_1
+						has_law = republican_election_3
+					}
+				}
+			}
+
+		}
+	}
+
+	on_abort = {
+		party_country = { remove_variable = sen_obj_len_ter_gen_ref }
+		if = {
+			limit = {
+				exists = scope:sen_obj_len_ter_gen_party
+				party_country = { NOT = { has_variable = oligarchic_cooldown } } # no penalty once the demand is settled
+			}
+			party_country = {
+				add_party_approval = {
+					party_type = oligarchic_party
+					value = -5
+				}
+			}
+		}
+	}
+}
+
+senate_objective_shorten_terms_generic = { # Shorten Terms Generic - Democratic
+
+	potential = {
+		party_country = { NOT = { tag = CAR } }
+		is_party_type = democratic_party
+		party_country = {
+			NOT = { has_variable = democratic_cooldown }
+			NOT = { has_law = republican_election_3 } # 2 years
+		}
+	}
+
+	chance = {
+		factor = 2
+		modifier = {
+			party_country = { has_law = republican_election_2 } # 10 years
+			factor = 2
+		}
+		modifier = {
+			party_country = { has_law = republican_election_4 } # Lifetime
+			factor = 4
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_sho_ter_gen_party
+		party_country = {
+			if = {
+				limit = { has_law = republican_election_1 } # 5 years
+				set_variable = {
+					name = sen_obj_sho_ter_gen_ref
+					value = 1
+				}
+			}
+			else_if = {
+				limit = { has_law = republican_election_2 } # 10 years
+				set_variable = {
+					name = sen_obj_sho_ter_gen_ref
+					value = 2
+				}
+			}
+			else_if = {
+				limit = { has_law = republican_election_4 } # Lifetime
+				set_variable = {
+					name = sen_obj_sho_ter_gen_ref
+					value = 3
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_shorten_terms_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_sho_ter_gen_ref
+			trigger_if = {
+				limit = { var:sen_obj_sho_ter_gen_ref = 1 }
+				custom_tooltip = {
+					text = senate_objective_shorten_terms_generic_tt_1
+					has_law = republican_election_3 # 2 years
+				}
+			}
+			trigger_else_if = {
+				limit = { var:sen_obj_sho_ter_gen_ref = 2 }
+				custom_tooltip = {
+					text = senate_objective_shorten_terms_generic_tt_2
+					OR = {
+						has_law = republican_election_3 # 2 years
+						has_law = republican_election_1 # 5 years
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { var:sen_obj_sho_ter_gen_ref = 3 }
+				custom_tooltip = {
+					text = senate_objective_shorten_terms_generic_tt_3
+					OR = {
+						has_law = republican_election_3 # 2 years
+						has_law = republican_election_1 # 5 years
+						has_law = republican_election_2 # 10 years
+					}
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = { remove_variable = sen_obj_sho_ter_gen_ref }
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = democratic_cooldown }
+			NOT = { exists = scope:sen_obj_sho_ter_gen_party }
+			party_country = {
+				has_variable = sen_obj_sho_ter_gen_ref
+				trigger_if = {
+					limit = { var:sen_obj_sho_ter_gen_ref = 1 }
+					has_law = republican_election_2 # 10 years
+					has_law = republican_election_4 # Lifetime
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_sho_ter_gen_ref = 2 }
+					has_law = republican_election_4 # Lifetime
+				}
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = { remove_variable = sen_obj_sho_ter_gen_ref }
+		if = {
+			limit = {
+				exists = scope:sen_obj_sho_ter_gen_party
+				party_country = { NOT = { has_variable = democratic_cooldown } } # no penalty once the demand is settled
+			}
+			party_country = {
+				add_party_approval = {
+					party_type = democratic_party
+					value = -5
+				}
+			}
+		}
+	}
+}
+
+senate_objective_lengthen_terms_car = { # Lengthen Terms punic - Oligarchic
+
+	potential = {
+		party_country = { tag = CAR }
+		is_party_type = oligarchic_party
+		party_country = {
+			NOT = { has_variable = oligarchic_cooldown }
+			NOR = {
+				has_law = republican_election_car_4 # punic election law 4
+				has_law = republican_election_car_2 # punic election law 2
+			}
+		}
+	}
+
+	chance = {
+		factor = 2
+		modifier = {
+			party_country = { has_law = republican_election_car_3 } # 2 years
+			factor = 2
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_len_ter_car_party
+		party_country = {
+			if = {
+				limit = { has_law = republican_election_car_3 } # 2 years
+				set_variable = {
+					name = sen_obj_len_ter_car_ref
+					value = 1
+				}
+			}
+			else_if = {
+				limit = { has_law = republican_election_car_1 } # 5 years
+				set_variable = {
+					name = sen_obj_len_ter_car_ref
+					value = 2
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_lengthen_terms_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_len_ter_car_ref
+			trigger_if = {
+				limit = { var:sen_obj_len_ter_car_ref = 1 }
+				custom_tooltip = {
+					text = senate_objective_lengthen_terms_car_tt_1
+					OR = {
+						has_law = republican_election_car_1 # 5 years
+						has_law = republican_election_car_2 # 10 years
+						has_law = republican_election_car_4 # Lifetime
+					}
+				}
+			}
+			trigger_if = {
+				limit = { var:sen_obj_len_ter_car_ref = 2 }
+				custom_tooltip = {
+					text = senate_objective_lengthen_terms_car_tt_2
+					OR = {
+						has_law = republican_election_car_2 # 10 years
+						has_law = republican_election_car_4 # Lifetime
+					}
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = { remove_variable = sen_obj_len_ter_car_ref }
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = oligarchic_cooldown }
+			NOT = { exists = scope:sen_obj_len_ter_car_party }
+			party_country = {
+				has_variable = sen_obj_len_ter_car_ref
+				trigger_if = {
+					limit = { var:sen_obj_len_ter_car_ref = 1 }
+					has_law = republican_election_car_3
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_len_ter_car_ref = 2 }
+					OR = {
+						has_law = republican_election_car_1
+						has_law = republican_election_car_3
+					}
+				}
+			}
+
+		}
+	}
+
+	on_abort = {
+		party_country = { remove_variable = sen_obj_len_ter_car_ref }
+		if = {
+			limit = {
+				exists = scope:sen_obj_len_ter_car_party
+				party_country = { NOT = { has_variable = oligarchic_cooldown } } # no penalty once the demand is settled
+			}
+			party_country = {
+				add_party_approval = {
+					party_type = oligarchic_party
+					value = -5
+				}
+			}
+		}
+	}
+}
+
+senate_objective_shorten_terms_car = { # Shorten Terms punic - Democratic
+
+	potential = {
+		party_country = { tag = CAR }
+		is_party_type = democratic_party
+		party_country = {
+			NOT = { has_variable = democratic_cooldown }
+			NOT = { has_law = republican_election_car_3 } # 2 years
+		}
+	}
+
+	chance = {
+		factor = 2
+		modifier = {
+			party_country = { has_law = republican_election_car_2 } # 10 years
+			factor = 2
+		}
+		modifier = {
+			party_country = { has_law = republican_election_car_4 } # Lifetime
+			factor = 4
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_sho_ter_car_party
+		party_country = {
+			if = {
+				limit = { has_law = republican_election_car_1 } # 5 years
+				set_variable = {
+					name = sen_obj_sho_ter_car_ref
+					value = 1
+				}
+			}
+			else_if = {
+				limit = { has_law = republican_election_car_2 } # 10 years
+				set_variable = {
+					name = sen_obj_sho_ter_car_ref
+					value = 2
+				}
+			}
+			else_if = {
+				limit = { has_law = republican_election_car_4 } # Lifetime
+				set_variable = {
+					name = sen_obj_sho_ter_car_ref
+					value = 3
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_shorten_terms_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		hidden:party_country = {
+			has_variable = sen_obj_sho_ter_car_ref
+			trigger_if = {
+				limit = { var:sen_obj_sho_ter_car_ref = 1 }
+				custom_tooltip = {
+					text = senate_objective_shorten_terms_car_tt_1
+					has_law = republican_election_car_3 # 2 years
+				}
+			}
+			trigger_else_if = {
+				limit = { var:sen_obj_sho_ter_car_ref = 2 }
+				custom_tooltip = {
+					text = senate_objective_shorten_terms_car_tt_2
+					OR = {
+						has_law = republican_election_car_3 # 2 years
+						has_law = republican_election_car_1 # 5 years
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { var:sen_obj_sho_ter_car_ref = 3 }
+				custom_tooltip = {
+					text = senate_objective_shorten_terms_car_tt_3
+					OR = {
+						has_law = republican_election_car_3 # 2 years
+						has_law = republican_election_car_1 # 5 years
+						has_law = republican_election_car_4 # 10 years
+					}
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+		party_country = { remove_variable = sen_obj_sho_ter_car_ref }
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = democratic_cooldown }
+			NOT = { exists = scope:sen_obj_sho_ter_car_party }
+			party_country = {
+				has_variable = sen_obj_sho_ter_car_ref
+				trigger_if = {
+					limit = { var:sen_obj_sho_ter_car_ref = 1 }
+					has_law = republican_election_car_2 # 10 years
+					has_law = republican_election_car_4 # Lifetime
+				}
+				trigger_else_if = {
+					limit = { var:sen_obj_sho_ter_car_ref = 2 }
+					has_law = republican_election_car_4 # Lifetime
+				}
+			}
+		}
+	}
+
+	on_abort = {
+		party_country = { remove_variable = sen_obj_sho_ter_car_ref }
+		if = {
+			limit = {
+				exists = scope:sen_obj_sho_ter_car_party
+				party_country = { NOT = { has_variable = democratic_cooldown } } # no penalty once the demand is settled
+			}
+			party_country = {
+				add_party_approval = {
+					party_type = democratic_party
+					value = -5
+				}
+			}
+		}
+	}
+}
+
+senate_objective_integrate_culture_generic = { # Integrate Culture - Democratic
+
+	potential = {
+		party_country = { NOT = { tag = CAR } }
+		is_party_type = democratic_party
+		party_country = {
+			NOT = { has_variable = democratic_cooldown }
+			any_country_culture = {
+				is_integrated = no
+				mlsn_lacks_a_right_trigger = yes
+				NOT = { this.culture = root.party_country.culture }
+				save_temporary_scope_as = culture_to_integrate
+				country_culture_pop_count > 80
+				root.party_country = {
+					any_owned_province = {
+						dominant_province_culture = scope:culture_to_integrate.culture
+					}
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+		modifier = {
+			factor = 2
+			party_country = {
+				any_country_culture = {
+					is_integrated = no
+					mlsn_lacks_a_right_trigger = yes
+					culture.culture_group = PREV.culture_group
+					NOT = { this.culture = root.party_country.culture }
+					country_culture_pop_count > 100
+					save_temporary_scope_as = culture_to_integrate
+					root.party_country = {
+						any_owned_province = {
+							dominant_province_culture = scope:culture_to_integrate.culture
+						}
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 2
+			party_country = {
+				any_country_culture = {
+					is_integrated = no
+					mlsn_lacks_a_right_trigger = yes
+					country_culture_pop_count > 300
+					NOT = { this.culture = root.party_country.culture }
+					save_temporary_scope_as = culture_to_integrate
+					root.party_country = {
+						any_owned_province = {
+							dominant_province_culture = scope:culture_to_integrate.culture
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_int_cul_gen_party
+		party_country = {
+			if = {
+				limit = {
+					any_country_culture = {
+						is_integrated = no
+						mlsn_lacks_a_right_trigger = yes
+						culture.culture_group = PREV.culture_group
+						NOT = { this.culture = root.party_country.culture }
+						country_culture_pop_count > 100
+						save_temporary_scope_as = culture_to_integrate
+						root.party_country = {
+							any_owned_province = {
+								dominant_province_culture = scope:culture_to_integrate.culture
+							}
+						}
+					}
+				}
+				ordered_country_culture = {
+					limit = {
+						is_integrated = no
+						mlsn_lacks_a_right_trigger = yes
+						culture.culture_group = PREV.culture_group
+						NOT = { this.culture = root.party_country.culture }
+						country_culture_pop_count > 100
+						save_temporary_scope_as = culture_to_integrate
+						root.party_country = {
+							any_owned_province = {
+								dominant_province_culture = scope:culture_to_integrate.culture
+							}
+						}
+					}
+					order_by = country_culture_pop_count
+					save_scope_as = agenda_culture
+				}
+			}
+			else = {
+				ordered_country_culture = {
+					limit = {
+						is_integrated = no
+						mlsn_lacks_a_right_trigger = yes
+						NOT = { this.culture = root.party_country.culture }
+						country_culture_pop_count > 80
+						save_temporary_scope_as = culture_to_integrate
+						root.party_country = {
+							any_owned_province = {
+								dominant_province_culture = scope:culture_to_integrate.culture
+							}
+						}
+					}
+					order_by = country_culture_pop_count
+					save_scope_as = agenda_culture
+				}
+			}
+			mlsn_remember_rights_effect = yes
+		}
+	}
+
+	monthly_on_action = mlsn_grant_rights_dem_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		custom_tooltip = {
+			text = mlsn_grant_rights_finish_tt
+			party_country = { mlsn_rights_granted_trigger = yes }
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = democratic_cooldown }
+			NOT = { exists = scope:sen_obj_int_cul_gen_party }
+			NOT = { exists = scope:agenda_culture }
+		}
+	}
+}
+
+senate_objective_integrate_culture_car = { # Integrate Culture - Democratic
+
+	potential = {
+		party_country = { tag = CAR }
+		is_party_type = democratic_party
+		party_country = {
+			NOT = { has_variable = democratic_cooldown }
+			any_country_culture = {
+				is_integrated = no
+				mlsn_lacks_a_right_trigger = yes
+				NOT = { this.culture = root.party_country.culture }
+				save_temporary_scope_as = culture_to_integrate
+				country_culture_pop_count > 80
+				root.party_country = {
+					any_owned_province = {
+						dominant_province_culture = scope:culture_to_integrate.culture
+					}
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+		modifier = {
+			factor = 2
+			party_country = {
+				any_country_culture = {
+					is_integrated = no
+					mlsn_lacks_a_right_trigger = yes
+					culture.culture_group = PREV.culture_group
+					NOT = { this.culture = root.party_country.culture }
+					country_culture_pop_count > 100
+					save_temporary_scope_as = culture_to_integrate
+					root.party_country = {
+						any_owned_province = {
+							dominant_province_culture = scope:culture_to_integrate.culture
+						}
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 2
+			party_country = {
+				any_country_culture = {
+					is_integrated = no
+					mlsn_lacks_a_right_trigger = yes
+					country_culture_pop_count > 300
+					NOT = { this.culture = root.party_country.culture }
+					save_temporary_scope_as = culture_to_integrate
+					root.party_country = {
+						any_owned_province = {
+							dominant_province_culture = scope:culture_to_integrate.culture
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_int_cul_car_party
+		party_country = {
+			if = {
+				limit = {
+					any_country_culture = {
+						is_integrated = no
+						mlsn_lacks_a_right_trigger = yes
+						culture.culture_group = PREV.culture_group
+						NOT = { this.culture = root.party_country.culture }
+						country_culture_pop_count > 100
+						save_temporary_scope_as = culture_to_integrate
+						root.party_country = {
+							any_owned_province = {
+								dominant_province_culture = scope:culture_to_integrate.culture
+							}
+						}
+					}
+				}
+				ordered_country_culture = {
+					limit = {
+						is_integrated = no
+						mlsn_lacks_a_right_trigger = yes
+						culture.culture_group = PREV.culture_group
+						NOT = { this.culture = root.party_country.culture }
+						country_culture_pop_count > 100
+						save_temporary_scope_as = culture_to_integrate
+						root.party_country = {
+							any_owned_province = {
+								dominant_province_culture = scope:culture_to_integrate.culture
+							}
+						}
+					}
+					order_by = country_culture_pop_count
+					save_scope_as = agenda_culture
+				}
+			}
+			else = {
+				ordered_country_culture = {
+					limit = {
+						is_integrated = no
+						mlsn_lacks_a_right_trigger = yes
+						NOT = { this.culture = root.party_country.culture }
+						country_culture_pop_count > 80
+						save_temporary_scope_as = culture_to_integrate
+						root.party_country = {
+							any_owned_province = {
+								dominant_province_culture = scope:culture_to_integrate.culture
+							}
+						}
+					}
+					order_by = country_culture_pop_count
+					save_scope_as = agenda_culture
+				}
+			}
+			mlsn_remember_rights_effect = yes
+		}
+	}
+
+	monthly_on_action = mlsn_grant_rights_dem_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		custom_tooltip = {
+			text = mlsn_grant_rights_finish_tt
+			party_country = { mlsn_rights_granted_trigger = yes }
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = democratic_cooldown }
+			NOT = { exists = scope:sen_obj_int_cul_car_party }
+			NOT = { exists = scope:agenda_culture }
+		}
+	}
+}
+
+senate_objective_increase_citizenship_boni = {
+	potential = {
+		is_party_type = boni_party
+		party_country = {
+			NOT = { has_variable = boni_agenda_cooldown }
+			any_country_culture = {
+				is_integrated = no
+				mlsn_lacks_a_right_trigger = yes
+				NOT = { this.culture = root.party_country.culture }
+				save_temporary_scope_as = culture_to_integrate
+				country_culture_pop_count > 80
+				root.party_country = {
+					any_owned_province = {
+						dominant_province_culture = scope:culture_to_integrate.culture
+					}
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 2
+		modifier = {
+			factor = 2
+			party_country = {
+				any_country_culture = {
+					is_integrated = no
+					mlsn_lacks_a_right_trigger = yes
+					culture.culture_group = PREV.culture_group
+					NOT = { this.culture = root.party_country.culture }
+					country_culture_pop_count > 100
+					save_temporary_scope_as = culture_to_integrate
+					root.party_country = {
+						any_owned_province = {
+							dominant_province_culture = scope:culture_to_integrate.culture
+						}
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 2
+			party_country = {
+				any_country_culture = {
+					is_integrated = no
+					mlsn_lacks_a_right_trigger = yes
+					country_culture_pop_count > 300
+					NOT = { this.culture = root.party_country.culture }
+					save_temporary_scope_as = culture_to_integrate
+					root.party_country = {
+						any_owned_province = {
+							dominant_province_culture = scope:culture_to_integrate.culture
+						}
+					}
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_grant_rights_boni_pulse
+
+	on_start = {
+		save_scope_as = increase_citizenship_party
+		party_country = {
+			random_country_culture = {
+				limit = {
+					is_integrated = no
+					mlsn_lacks_a_right_trigger = yes
+					NOT = { this.culture = root.party_country.culture }
+					country_culture_pop_count > 80
+					save_temporary_scope_as = culture_to_integrate
+					root.party_country = {
+						any_owned_province = {
+							dominant_province_culture = scope:culture_to_integrate.culture
+						}
+					}
+				}
+				weight = {
+					modifier = {
+						factor = 3
+						culture.culture_group = root.party_country.culture_group
+					}
+					modifier = {
+						factor = 4
+						country_culture_pop_count > 150
+					}
+					modifier = {
+						factor = 4
+						country_culture_pop_count > 200
+					}
+					modifier = {
+						factor = 4
+						country_culture_pop_count > 250
+					}
+					modifier = {
+						factor = 4
+						country_culture_pop_count > 400
+					}
+					modifier = {
+						factor = 4
+						country_culture_pop_count > 800
+					}
+				}
+				save_scope_as = citizenship_culture_target
+				save_scope_as = agenda_culture
+			}
+			mlsn_remember_rights_effect = yes
+		}
+	}
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		custom_tooltip = {
+			text = mlsn_grant_rights_finish_tt
+			party_country = { mlsn_rights_granted_trigger = yes }
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = boni_agenda_cooldown }
+			NOT = { exists = scope:increase_citizenship_party }
+			NOT = { exists = scope:citizenship_culture_target }
+		}
+	}
+
+	on_abort = {
+
+	}
+}
+
+senate_objective_revoke_rights_generic = { # Revoke Culture Rights - Traditionalists
+
+	potential = {
+		party_country = { NOT = { tag = CAR } }
+		is_party_type = traditionalist_party
+		party_country = {
+			NOT = { has_variable = traditionalist_cooldown }
+			any_integrated_culture = {
+				NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+				NOT = { this.culture = PREV.culture }
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+		modifier = {
+			factor = 3
+			party_country = {
+				any_integrated_culture = {
+					NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+					NOR = {
+						this.culture = PREV.culture
+						this.culture.culture_group = PREV.culture.culture_group
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 2
+			party_country = {
+				any_integrated_culture = {
+					NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+					NOT = { this.culture = PREV.culture }
+					country_culture_pop_count < 100
+				}
+			}
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_rev_rig_gen_party
+		party_country = {
+			if = {
+				limit = {
+					any_integrated_culture = {
+						NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+						NOR = {
+							this.culture = PREV.culture
+							this.culture.culture_group = PREV.culture.culture_group
+						}
+					}
+				}
+				ordered_integrated_culture = {
+					limit = {
+						NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+						NOR = {
+							this.culture = PREV.culture
+							this.culture.culture_group = PREV.culture.culture_group
+						}
+					}
+					order_by = {
+						value = 0
+						subtract = country_culture_pop_count
+					}
+					save_scope_as = sen_obj_rev_rig_gen_target
+					save_scope_as = mlsn_restrict_target
+				}
+			}
+			else = {
+				ordered_integrated_culture = {
+					limit = {
+						NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+						NOT = { this.culture = PREV.culture }
+					}
+					order_by = {
+						value = 0
+						subtract = country_culture_pop_count
+					}
+					save_scope_as = sen_obj_rev_rig_gen_target
+					save_scope_as = mlsn_restrict_target
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_restrict_tra_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		custom_tooltip = {
+			text = mlsn_restrict_finish_tt
+			scope:sen_obj_rev_rig_gen_target = {
+				OR = {
+					has_country_culture_modifier = mlsn_privileges_restricted
+					is_integrated = no
+				}
+			}
+		}
+	}
+
+	on_finish = { senate_objective_complete_effect = yes }
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = traditionalist_cooldown }
+			NOT = { exists = scope:sen_obj_rev_rig_gen_party }
+			NOT = { exists = scope:sen_obj_rev_rig_gen_target }
+		}
+	}
+}
+
+senate_objective_revoke_rights_car = { # Revoke Culture Rights - Traditionalists
+
+	potential = {
+		party_country = { tag = CAR }
+		is_party_type = traditionalist_party
+		party_country = {
+			NOT = { has_variable = traditionalist_cooldown }
+			any_integrated_culture = {
+				NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+				NOT = { this.culture = PREV.culture }
+			}
+		}
+	}
+
+	chance = {
+		factor = 3
+		modifier = {
+			factor = 3
+			party_country = {
+				any_integrated_culture = {
+					NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+					NOR = {
+						this.culture = PREV.culture
+						this.culture.culture_group = PREV.culture.culture_group
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 2
+			party_country = {
+				any_integrated_culture = {
+					NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+					NOT = { this.culture = PREV.culture }
+					country_culture_pop_count < 100
+				}
+			}
+		}
+	}
+
+	on_start = {
+		save_scope_as = sen_obj_rev_rig_car_party
+		party_country = {
+			if = {
+				limit = {
+					any_integrated_culture = {
+						NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+						NOR = {
+							this.culture = PREV.culture
+							this.culture.culture_group = PREV.culture.culture_group
+						}
+					}
+				}
+				ordered_integrated_culture = {
+					limit = {
+						NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+						NOR = {
+							this.culture = PREV.culture
+							this.culture.culture_group = PREV.culture.culture_group
+						}
+					}
+					order_by = {
+						value = 0
+						subtract = country_culture_pop_count
+					}
+					save_scope_as = sen_obj_rev_rig_car_target
+					save_scope_as = mlsn_restrict_target
+				}
+			}
+			else = {
+				ordered_integrated_culture = {
+					limit = {
+						NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+						NOT = { this.culture = PREV.culture }
+					}
+					order_by = {
+						value = 0
+						subtract = country_culture_pop_count
+					}
+					save_scope_as = sen_obj_rev_rig_car_target
+					save_scope_as = mlsn_restrict_target
+				}
+			}
+		}
+	}
+
+	monthly_on_action = mlsn_restrict_tra_pulse
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		custom_tooltip = {
+			text = mlsn_restrict_finish_tt
+			scope:sen_obj_rev_rig_car_target = {
+				OR = {
+					has_country_culture_modifier = mlsn_privileges_restricted
+					is_integrated = no
+				}
+			}
+		}
+	}
+
+	on_finish = { senate_objective_complete_effect = yes }
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = traditionalist_cooldown }
+			NOT = { exists = scope:sen_obj_rev_rig_car_party }
+			NOT = { exists = scope:sen_obj_rev_rig_car_target }
+		}
+	}
+}
+
+senate_objective_reduce_citizenship_optimates = {
+	potential = {
+		is_party_type = optimates_party
+		party_country = {
+			NOT = { has_variable = optimates_agenda_cooldown }
+			any_country_culture = {
+				is_integrated = yes
+				NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+				NOT = { this.culture = root.party_country.culture }
+				save_temporary_scope_as = culture_to_integrate
+				OR = {
+					country_culture_pop_count < 80
+					NOT = {
+						root.party_country = {
+							any_owned_province = {
+								dominant_province_culture = scope:culture_to_integrate.culture
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	chance = {
+		factor = 2
+	}
+
+	monthly_on_action = mlsn_restrict_opt_pulse
+
+	on_start = {
+		save_scope_as = reduce_citizenship_party
+		party_country = {
+			random_country_culture = {
+				limit = {
+					is_integrated = yes
+					NOT = { has_country_culture_modifier = mlsn_privileges_restricted }
+					NOT = { this.culture = root.party_country.culture }
+					save_temporary_scope_as = culture_to_integrate
+					OR = {
+						country_culture_pop_count < 100
+						NOT = {
+							root.party_country = {
+								any_owned_province = {
+									dominant_province_culture = scope:culture_to_integrate.culture
+								}
+							}
+						}
+					}
+				}
+				weight = {
+					modifier = {
+						factor = 0.2
+						culture.culture_group = root.party_country.culture_group
+					}
+					modifier = {
+						factor = 4
+						country_culture_pop_count < 10
+					}
+					modifier = {
+						factor = 4
+						country_culture_pop_count < 25
+					}
+					modifier = {
+						factor = 4
+						country_culture_pop_count < 50
+					}
+					modifier = {
+						factor = 4
+						country_culture_pop_count < 75
+					}
+					modifier = {
+						factor = 4
+						country_culture_pop_count < 85
+					}
+				}
+				save_scope_as = citizenship_culture_target
+				save_scope_as = mlsn_restrict_target
+			}
+		}
+	}
+
+	finished_when = {
+		agenda_force_block_trigger = yes
+		custom_tooltip = {
+			text = mlsn_restrict_finish_tt
+			scope:citizenship_culture_target = {
+				OR = {
+					has_country_culture_modifier = mlsn_privileges_restricted
+					is_integrated = no
+				}
+			}
+		}
+	}
+
+	on_finish = {
+		senate_objective_complete_effect = yes
+	}
+
+	abort_when = {
+		OR = {
+			party_country = { has_variable = optimates_agenda_cooldown }
+			NOT = { exists = scope:reduce_citizenship_party }
+			NOT = { exists = scope:citizenship_culture_target }
+		}
+	}
+
+	on_abort = {
+
+	}
+}

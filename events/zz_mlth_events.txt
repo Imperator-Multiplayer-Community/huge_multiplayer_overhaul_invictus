@@ -1,0 +1,456 @@
+﻿# The Throne Thrown Down (MLTH) - events.
+# mlth.11-17: one per task (mlth.15 when task 5 starts, mlth.16 when it ends).
+# mlth.20: the king falls.  mlth.21: peaceful.  mlth.22: the civil war is won.  mlth.23: it is lost.
+# mlth.50: a neighbour is asked for help.
+namespace = mlth
+
+# 1. Who leads the revolution
+mlth.11 = {
+	type = country_event
+	title = mlth.11.t
+	desc = mlth.11.desc
+	picture = revolt
+
+	trigger = { mlth_running_trigger = yes }
+
+	option = {
+		name = mlth.11.a
+		custom_tooltip = mlth_path_people_tt
+		hidden_effect = {
+			set_variable = {
+				name = mlth_path
+				value = 1
+			}
+		}
+		mlth_add_support_effect = { AMOUNT = 10 }
+	}
+	option = {
+		name = mlth.11.b
+		custom_tooltip = mlth_path_nobles_tt
+		hidden_effect = {
+			set_variable = {
+				name = mlth_path
+				value = 2
+			}
+		}
+		mlth_add_support_effect = { AMOUNT = 10 }
+	}
+}
+
+# 2. The champion
+mlth.12 = {
+	type = country_event
+	title = mlth.12.t
+	desc = mlth.12.desc
+	picture = greek_court
+
+	left_portrait = scope:mlth_popular_man
+	right_portrait = scope:mlth_great_man
+
+	trigger = { mlth_running_trigger = yes }
+
+	immediate = {
+		if = {
+			limit = {
+				any_character = { mlth_champion_candidate_trigger = yes }
+			}
+			ordered_character = {
+				limit = { mlth_champion_candidate_trigger = yes }
+				order_by = popularity
+				save_scope_as = mlth_popular_man
+			}
+		}
+		else = {
+			create_character = {
+				female = no
+				age = 40
+				save_scope_as = mlth_popular_man
+			}
+		}
+		if = {
+			limit = {
+				any_character = {
+					mlth_champion_candidate_trigger = yes
+					is_head_of_family = yes
+					NOT = { this = scope:mlth_popular_man }
+				}
+			}
+			ordered_character = {
+				limit = {
+					mlth_champion_candidate_trigger = yes
+					is_head_of_family = yes
+					NOT = { this = scope:mlth_popular_man }
+				}
+				order_by = power_base
+				save_scope_as = mlth_great_man
+			}
+		}
+	}
+
+	option = {
+		name = mlth.12.a
+		custom_tooltip = mlth_champion_tt
+		hidden_effect = {
+			set_variable = {
+				name = mlth_champion
+				value = scope:mlth_popular_man
+			}
+		}
+		mlth_add_support_effect = { AMOUNT = 15 }
+	}
+	option = {
+		name = mlth.12.b
+		trigger = {
+			exists = scope:mlth_great_man
+			political_influence >= 50
+		}
+		add_political_influence = -50
+		custom_tooltip = mlth_champion_tt
+		hidden_effect = {
+			set_variable = {
+				name = mlth_champion
+				value = scope:mlth_great_man
+			}
+		}
+		mlth_add_support_effect = { AMOUNT = 25 }
+	}
+}
+
+# 3. The People Speak
+mlth.13 = {
+	type = country_event
+	title = mlth.13.t
+	desc = mlth.13.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+
+	trigger = { mlth_running_trigger = yes }
+
+	option = {
+		name = mlth.13.a
+		trigger = { political_influence >= 75 }
+		add_political_influence = -75
+		mlth_add_support_effect = { AMOUNT = 20 }
+	}
+	option = {
+		name = mlth.13.b
+		mlth_add_support_effect = { AMOUNT = 10 }
+	}
+	option = {
+		name = mlth.13.c
+		add_tyranny = 15
+		add_stability = -10
+		current_ruler = { add_popularity = -20 }
+		mlth_add_support_effect = { AMOUNT = 25 }
+	}
+}
+
+# 4. The People's Court
+mlth.14 = {
+	type = country_event
+	title = mlth.14.t
+	desc = mlth.14.desc
+	picture = roman_trial
+
+	trigger = { mlth_running_trigger = yes }
+
+	option = {
+		name = mlth.14.a
+		mlth_add_support_effect = { AMOUNT = 15 }
+		capital_scope = {
+			add_province_modifier = {
+				name = mlth_peoples_court
+				duration = -1
+			}
+		}
+	}
+}
+
+# 5. External Support: the envoys leave
+mlth.15 = {
+	type = country_event
+	title = mlth.15.t
+	desc = mlth.15.desc
+	picture = council_country
+
+	trigger = { mlth_running_trigger = yes }
+
+	option = {
+		name = mlth.15.a
+		trigger = {
+			political_influence >= 25
+			any_neighbour_country = { mlth_can_be_asked_trigger = yes }
+		}
+		add_political_influence = -25
+		custom_tooltip = mlth_envoys_effect_tt
+		hidden_effect = {
+			mlth_send_envoys_effect = yes
+		}
+	}
+	option = {
+		name = mlth.15.b
+	}
+}
+
+# 5. External Support: the answers
+mlth.16 = {
+	type = country_event
+	title = mlth.16.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:mlth_foreign > 0 }
+				desc = mlth.16.desc_good
+			}
+			triggered_desc = {
+				trigger = { var:mlth_foreign < 0 }
+				desc = mlth.16.desc_bad
+			}
+			desc = mlth.16.desc_none
+		}
+	}
+	picture = council_country
+
+	trigger = { mlth_running_trigger = yes }
+
+	option = {
+		name = mlth.16.a
+		custom_tooltip = mlth_foreign_tt
+		hidden_effect = {
+			change_variable = {
+				name = mlth_foreign
+				multiply = 10
+			}
+			change_variable = {
+				name = mlth_support
+				add = var:mlth_foreign
+			}
+			mlth_clamp_support_effect = yes
+			set_variable = {
+				name = mlth_foreign
+				value = 0
+			}
+		}
+	}
+}
+
+# 6. Arms for the Cause
+mlth.17 = {
+	type = country_event
+	title = mlth.17.t
+	desc = mlth.17.desc
+	picture = hellenistic_army
+
+	trigger = { mlth_running_trigger = yes }
+
+	option = {
+		name = mlth.17.a
+		trigger = { treasury >= mlth_arms_cost_svalue }
+		add_treasury = {
+			value = mlth_arms_cost_svalue
+			multiply = -1
+		}
+		custom_tooltip = mlth_arms_tt
+		hidden_effect = {
+			set_variable = mlth_arms
+		}
+		mlth_add_support_effect = { AMOUNT = 15 }
+	}
+	option = {
+		name = mlth.17.b
+		add_stability = -5
+		mlth_add_support_effect = { AMOUNT = 10 }
+	}
+	option = {
+		name = mlth.17.c
+	}
+}
+
+# 7. The king falls
+mlth.20 = {
+	type = country_event
+	title = mlth.20.t
+	desc = mlth.20.desc
+	picture = throneroom
+
+	left_portrait = current_ruler
+
+	trigger = {
+		mlth_running_trigger = yes
+		is_monarchy = yes
+	}
+
+	immediate = {
+		set_variable = {
+			name = mlth_share
+			value = mlth_royalist_share_svalue
+		}
+	}
+
+	# He gives up the crown
+	option = {
+		name = mlth.20.a
+		trigger = {
+			var:mlth_support >= 90
+			stability >= 50
+		}
+		custom_tooltip = mlth_peaceful_tt
+		hidden_effect = {
+			mlth_proclaim_republic_effect = yes
+			trigger_event = {
+				id = mlth.21
+				days = 1
+			}
+		}
+	}
+	# Civil war
+	option = {
+		name = mlth.20.b
+		trigger = {
+			num_of_cities >= 2
+			has_civil_war = no
+		}
+		custom_tooltip = mlth_war_tt
+		hidden_effect = {
+			mlth_proclaim_republic_effect = yes
+			mlth_start_civil_war_effect = yes
+		}
+	}
+	# The king keeps his crown
+	option = {
+		name = mlth.20.c
+		custom_tooltip = mlth_stay_tt
+		add_stability = -10
+		add_tyranny = 10
+		custom_tooltip = mlth_cooldown_tt
+		hidden_effect = {
+			mlth_cleanup_effect = yes
+			mlth_start_cooldown_effect = yes
+		}
+	}
+}
+
+# A republic without bloodshed
+mlth.21 = {
+	type = country_event
+	title = mlth.21.t
+	desc = mlth.21.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+
+	option = {
+		name = mlth.21.a
+		mlth_found_republic_effect = yes
+	}
+}
+
+# The royalists are beaten
+mlth.22 = {
+	type = country_event
+	title = mlth.22.t
+	desc = mlth.22.desc
+	picture = senate_debate
+
+	left_portrait = current_ruler
+
+	trigger = { has_variable = mlth_revolution }
+
+	option = {
+		name = mlth.22.a
+		mlth_found_republic_effect = yes
+	}
+}
+
+# The royalists have won (root = the royalists)
+mlth.23 = {
+	type = country_event
+	title = mlth.23.t
+	desc = mlth.23.desc
+	picture = throneroom
+
+	left_portrait = current_ruler
+
+	trigger = {
+		exists = scope:losing_side
+		scope:losing_side = { has_variable = mlth_revolution }
+	}
+
+	option = {
+		name = mlth.23.a
+		add_tyranny = 10
+		custom_tooltip = mlth_cooldown_tt
+		hidden_effect = {
+			mlth_cleanup_effect = yes
+			mlth_start_cooldown_effect = yes
+		}
+	}
+}
+
+# A neighbour is asked for help (root = the neighbour, scope:mlth_asker = the nation in revolution)
+mlth.50 = {
+	type = country_event
+	title = mlth.50.t
+	desc = mlth.50.desc
+	picture = council_country
+
+	trigger = {
+		exists = scope:mlth_asker
+		scope:mlth_asker = { mlth_running_trigger = yes }
+	}
+
+	# Gold
+	option = {
+		name = mlth.50.a
+		trigger = { treasury >= mlth_aid_cost_svalue }
+		add_treasury = {
+			value = mlth_aid_cost_svalue
+			multiply = -1
+		}
+		custom_tooltip = mlth_aid_tt
+		hidden_effect = { mlth_answer_effect = { CHANGE = 1 OPINION = mlth_helped_revolution } }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				is_republic = yes
+			}
+		}
+	}
+	# Agents
+	option = {
+		name = mlth.50.b
+		trigger = { political_influence >= 25 }
+		add_political_influence = -25
+		custom_tooltip = mlth_aid_tt
+		hidden_effect = { mlth_answer_effect = { CHANGE = 1 OPINION = mlth_helped_revolution } }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				is_republic = yes
+			}
+		}
+	}
+	# Nothing
+	option = {
+		name = mlth.50.c
+		ai_chance = { factor = 3 }
+	}
+	# Warn the king
+	option = {
+		name = mlth.50.d
+		trigger = { political_influence >= 25 }
+		add_political_influence = -25
+		custom_tooltip = mlth_warn_tt
+		hidden_effect = { mlth_answer_effect = { CHANGE = -1 OPINION = mlth_betrayed_revolution } }
+		ai_chance = {
+			factor = 0
+			modifier = {
+				add = 1
+				is_monarchy = yes
+			}
+		}
+	}
+}

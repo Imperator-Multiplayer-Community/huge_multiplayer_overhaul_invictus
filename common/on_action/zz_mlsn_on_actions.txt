@@ -1,0 +1,284 @@
+﻿# A Senate That Bargains (MLSN), v1.27: monthly chance that the ruler's party forces its demand.
+# Same conditions and odds as Invictus, only the event is ours. Scope: party.
+
+mlsn_law_oli_pulse = {
+	trigger = {
+		party_country = { has_variable = sen_obj_cha_law_oli_target }
+	}
+	effect = {
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = oligarchic_party
+					COOLDOWN = oligarchic_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.1 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_law_dem_pulse = {
+	trigger = {
+		party_country = { has_variable = sen_obj_cha_law_dem_target }
+	}
+	effect = {
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = democratic_party
+					COOLDOWN = democratic_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.2 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_law_tra_pulse = {
+	trigger = {
+		party_country = { has_variable = sen_obj_cha_law_tra_target }
+	}
+	effect = {
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = traditionalist_party
+					COOLDOWN = traditionalist_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.3 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_lengthen_terms_pulse = {
+	effect = {
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = oligarchic_party
+					COOLDOWN = oligarchic_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.4 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_shorten_terms_pulse = {
+	effect = {
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = democratic_party
+					COOLDOWN = democratic_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.5 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_law_optimates_pulse = {
+	trigger = {
+		party_country = { has_variable = sen_obj_cha_law_target_optimates }
+	}
+	effect = {
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = optimates_party
+					COOLDOWN = optimates_agenda_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.6 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_law_populares_pulse = {
+	trigger = {
+		party_country = { has_variable = sen_obj_cha_law_target_populares }
+	}
+	effect = {
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = populares_party
+					COOLDOWN = populares_agenda_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.7 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_law_boni_pulse = {
+	trigger = {
+		party_country = { has_variable = sen_obj_cha_law_target_boni }
+	}
+	effect = {
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = boni_party
+					COOLDOWN = boni_agenda_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.8 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_grant_rights_dem_pulse = {
+	effect = {
+		party_country = { # demands already running when the mod was updated
+			if = {
+				limit = { NOT = { has_variable = mlsn_rights_at_start } }
+				mlsn_remember_rights_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = democratic_party
+					COOLDOWN = democratic_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.9 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_restrict_tra_pulse = {
+	effect = {
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = traditionalist_party
+					COOLDOWN = traditionalist_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.10 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_grant_rights_boni_pulse = {
+	effect = {
+		party_country = { # demands already running when the mod was updated
+			if = {
+				limit = { NOT = { has_variable = mlsn_rights_at_start } }
+				mlsn_remember_rights_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = boni_party
+					COOLDOWN = boni_agenda_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.11 }
+					}
+				}
+			}
+		}
+	}
+}
+
+mlsn_restrict_opt_pulse = {
+	effect = {
+		if = {
+			limit = {
+				generic_party_pulse_triggers = {
+					PARTY = optimates_party
+					COOLDOWN = optimates_agenda_cooldown
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = base_objective_push_chance_svalue
+					party_country = {
+						trigger_event = { id = mlsn.12 }
+					}
+				}
+			}
+		}
+	}
+}

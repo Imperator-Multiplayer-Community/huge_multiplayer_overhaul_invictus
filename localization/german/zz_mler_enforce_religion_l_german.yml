@@ -1,0 +1,9 @@
+﻿l_german:
+ # Enforce Religion on client states (MLER), v1.25, suggested by Pope
+ mler_enforce_religion:0 "Religion erzwingen"
+ mler_theocracy_tt:0 "Unsere Regierungsform ist #Y $theocratic_monarchy$#!, #Y $theocratic_republic$#! oder #Y $imperial_cult$#!"
+ mler_other_religion_tt:0 "Ihre Staatsreligion unterscheidet sich von unserer"
+ mler_effect_tt:0 "[SCOPE.sC('target').GetName] nimmt unsere Staatsreligion an: #Y [SCOPE.GetRootScope.GetCountry.GetReligion.GetName]#!. Auch der Herrscher und loyale Mitglieder seiner Familie konvertieren.\nDie Pops behalten ihre eigene Religion, bis sie bekehrt werden."
+ mler.1.t:0 "Der Glaube unseres Oberherrn"
+ mler.1.desc:0 "[SCOPE.sC('mler_overlord').GetName] hat uns befohlen, fremde Götter zu ehren. Unsere Staatsreligion ist nun #Y [SCOPE.GetRootScope.GetCountry.GetReligion.GetName]#!, und unser Herrscher hat sich vor den neuen Altären verneigt. Unser Volk betet noch immer wie seine Vorfahren."
+ mler.1.a:0 "Uns bleibt kaum eine Wahl."

@@ -1,0 +1,36 @@
+[h2]Version 1.27 - A Senate That Bargains[/h2]
+
+The senate should push you around. It should not decide which cultures you integrate. Thanks to Shadout for the feedback.
+
+[h3]Culture demands[/h3]
+[list]
+[*][b]Grant Rights[/b] now asks for one new right for a culture (contracts, inheritance, protection against torture and so on), not for full integration.
+[*][b]Revocation[/b] now asks you to restrict a culture's privileges, not to end its integration. New culture decision [b]Restrict Privileges[/b]: -5 stability, and that culture gets -6% happiness and -5% citizen output for 5 years. It stays integrated.
+[*]Integrating or de-integrating still counts if that is what you want.
+[/list]
+
+[h3]Law and term-of-office demands[/h3]
+[list]
+[*]New decision [b]Come to Terms[/b], also offered when your party forces the demand: the party drops it until the next ruler and gives +10 approval, for a 5-year concession: -10% tax (Oligarchs, Optimates), -10% commerce (Democrats, Populares) or -10% political influence (Traditionalists, Boni).
+[*]A plain veto still costs 50 approval.
+[*]Rome's parties no longer ask for Military Reforms, and nobody asks you to drop your maritime law while you have league cities.
+[/list]
+
+[h3]When the senate blocks you[/h3]
+[list]
+[*][b]Win Over the Senate[/b] (below 50% approval): six months of income and +10 corruption for your ruler, +10 approval with every party.
+[*][b]Overrule the Senate[/b] (below 30%): +20 tyranny and -10 stability, and your next action that needs the senate, such as declaring war, goes through.
+[*]Each once every 5 years, and not under a dictator.
+[/list]
+
+[h3]Fixed[/h3]
+[list]
+[*]Outside Rome, 9 of the 16 law demands passed a different law from the one the party had asked for when you accepted. Now you get the law on the table.
+[*]Two Roman law demands checked the wrong law.
+[*]Adopt into the Kin (tribes): the +4% happiness for adopted cultures never worked. Now it does.
+[/list]
+
+[h3]Good to know[/h3]
+[list]
+[*]Safe to add to an existing save. A demand that is already running may keep its old rules until the next ruler.
+[/list]

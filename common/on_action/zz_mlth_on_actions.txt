@@ -1,0 +1,30 @@
+﻿# The Throne Thrown Down (MLTH) - the end of the civil war against the royalists.
+
+# The republic won (root = the republic).
+on_civil_war_won = {
+	on_actions = {
+		mlth_civil_war_won
+	}
+}
+
+mlth_civil_war_won = {
+	trigger = {
+		has_variable = mlth_revolution
+	}
+	events = {
+		mlth.22
+	}
+}
+
+# The royalists won (root = the royalists, scope:losing_side = the republic).
+on_civil_war_lost = {
+	on_actions = {
+		mlth_civil_war_lost
+	}
+}
+
+mlth_civil_war_lost = {
+	events = {
+		mlth.23
+	}
+}

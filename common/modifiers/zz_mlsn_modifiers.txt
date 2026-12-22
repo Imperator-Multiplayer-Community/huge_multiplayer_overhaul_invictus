@@ -1,0 +1,33 @@
+﻿# A Senate That Bargains (MLSN), v1.27 - modifiers.
+
+# Country culture modifier: Restrict Privileges (5 years).
+mlsn_privileges_restricted = {
+	culture_happiness_modifier = -0.06
+	culture_citizen_output = -0.05
+}
+
+# Concessions to a party (5 years each).
+mlsn_terms_oligarchic = {
+	global_tax_modifier = -0.1
+}
+mlsn_terms_optimates = {
+	global_tax_modifier = -0.1
+}
+mlsn_terms_democratic = {
+	global_commerce_modifier = -0.1
+}
+mlsn_terms_populares = {
+	global_commerce_modifier = -0.1
+}
+mlsn_terms_traditionalist = {
+	monthly_political_influence_modifier = -0.1
+}
+mlsn_terms_boni = {
+	monthly_political_influence_modifier = -0.1
+}
+
+# Timers without an effect of their own (5 years each).
+mlsn_senate_won_over = {
+}
+mlsn_senate_overruled = {
+}

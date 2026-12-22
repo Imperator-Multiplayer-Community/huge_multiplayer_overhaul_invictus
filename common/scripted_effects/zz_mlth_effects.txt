@@ -1,0 +1,365 @@
+﻿# The Throne Thrown Down (MLTH) - effects (country scope).
+
+mlth_start_effect = {
+	mlth_cleanup_effect = yes
+	set_variable = {
+		name = mlth_support
+		value = 0
+	}
+	set_variable = {
+		name = mlth_foreign
+		value = 0
+	}
+	add_country_modifier = {
+		name = mlth_airs_of_democracy
+		duration = -1
+	}
+}
+
+# Removes every trace of the mission except the cooldown and the rewards.
+mlth_cleanup_effect = {
+	if = {
+		limit = { has_variable = mlth_support }
+		remove_variable = mlth_support
+	}
+	if = {
+		limit = { has_variable = mlth_foreign }
+		remove_variable = mlth_foreign
+	}
+	if = {
+		limit = { has_variable = mlth_path }
+		remove_variable = mlth_path
+	}
+	if = {
+		limit = { has_variable = mlth_champion }
+		remove_variable = mlth_champion
+	}
+	if = {
+		limit = { has_variable = mlth_arms }
+		remove_variable = mlth_arms
+	}
+	if = {
+		limit = { has_variable = mlth_share }
+		remove_variable = mlth_share
+	}
+	if = {
+		limit = { has_variable = mlth_revolution }
+		remove_variable = mlth_revolution
+	}
+	if = {
+		limit = { has_country_modifier = mlth_airs_of_democracy }
+		remove_country_modifier = mlth_airs_of_democracy
+	}
+	if = {
+		limit = { has_country_modifier = mlth_people_in_arms }
+		remove_country_modifier = mlth_people_in_arms
+	}
+}
+
+mlth_start_cooldown_effect = {
+	set_variable = {
+		name = mlth_cooldown
+		days = 7300
+	}
+}
+
+# $AMOUNT$ = 10, 15, 20 or 25 (each has its own tooltip, mlth_support_$AMOUNT$_tt).
+mlth_add_support_effect = {
+	custom_tooltip = mlth_support_$AMOUNT$_tt
+	hidden_effect = {
+		change_variable = {
+			name = mlth_support
+			add = $AMOUNT$
+		}
+		mlth_clamp_support_effect = yes
+	}
+}
+
+mlth_clamp_support_effect = {
+	clamp_variable = {
+		name = mlth_support
+		min = 0
+		max = 100
+	}
+}
+
+# Sends envoys to up to three neighbours, other players first.
+mlth_send_envoys_effect = {
+	save_scope_as = mlth_asker
+	while = {
+		count = 3
+		random_neighbour_country = {
+			limit = { mlth_can_be_asked_trigger = yes }
+			weight = {
+				modifier = {
+					factor = 1000
+					is_ai = no
+				}
+			}
+			set_variable = {
+				name = mlth_asked
+				days = 400
+			}
+			trigger_event = { id = mlth.50 }
+		}
+	}
+}
+
+# The king falls and the champion takes power. Changes the government to a republic.
+mlth_proclaim_republic_effect = {
+	current_ruler = { save_scope_as = mlth_king }
+	# The champion, or the most popular candidate if the champion is dead, gone or in prison.
+	if = {
+		limit = {
+			has_variable = mlth_champion
+			var:mlth_champion = {
+				mlth_champion_candidate_trigger = yes
+				employer = root
+			}
+		}
+		var:mlth_champion = { save_scope_as = mlth_leader }
+	}
+	else_if = {
+		limit = {
+			any_character = { mlth_champion_candidate_trigger = yes }
+		}
+		ordered_character = {
+			limit = { mlth_champion_candidate_trigger = yes }
+			order_by = popularity
+			save_scope_as = mlth_leader
+		}
+	}
+	else = {
+		create_character = {
+			female = no
+			age = 40
+			save_scope_as = mlth_leader
+		}
+	}
+	monarchy_to_republic_law_variable_effect = yes # Invictus: remembers a legion law
+	scope:mlth_leader = { remove_all_positions = yes }
+	set_as_ruler = scope:mlth_leader
+	if = {
+		limit = { var:mlth_path = 2 }
+		change_government = oligarchic_republic
+	}
+	else = {
+		change_government = democratic_republic
+	}
+	switch_government_type_event_clearup_effect = yes
+	mlth_carry_legion_law_effect = yes
+	if = {
+		limit = { has_country_modifier = mlth_airs_of_democracy }
+		remove_country_modifier = mlth_airs_of_democracy
+	}
+	add_tyranny = -20
+	# Crisis of the Republic: no dictator for 10 years, so the new republic cannot
+	# turn straight back into a monarchy.
+	mldc_start_cooldown_effect = yes
+}
+
+# A nation that could raise legions as a monarchy still can as a republic. The Invictus effect only
+# knows the general republican laws; Rome and Carthage have their own.
+mlth_carry_legion_law_effect = {
+	if = {
+		limit = { has_variable = gov_change_legion_law }
+		if = {
+			limit = { tag = ROM }
+			if = {
+				limit = { var:gov_change_legion_law = 1 }
+				change_law = punic_reforms
+			}
+			else = {
+				change_law = marian_reforms
+			}
+			remove_variable = gov_change_legion_law
+		}
+		else_if = {
+			limit = { tag = CAR }
+			if = {
+				limit = { var:gov_change_legion_law = 1 }
+				change_law = republic_military_recruitment_car_2
+			}
+			else = {
+				change_law = republic_military_recruitment_car_4
+			}
+			remove_variable = gov_change_legion_law
+		}
+		else = {
+			monarchy_to_republic_law_change_effect = yes
+		}
+	}
+}
+
+# The royalists rise under the fallen king (scope:mlth_king, after mlth_proclaim_republic_effect).
+# They get a share of the states outside the capital's (mlth_royalist_states_svalue), next to the
+# land they already hold first, and part of the treasury. Same method as Crisis of the Republic.
+mlth_start_civil_war_effect = {
+	set_variable = {
+		name = mlth_cw_counter
+		value = mlth_royalist_states_svalue
+	}
+	set_variable = {
+		name = mlth_cw_cities
+		value = mlth_royalist_cities_svalue
+	}
+	set_variable = {
+		name = mlth_cw_gold
+		value = mlth_royalist_gold_svalue
+	}
+	add_manpower = mlth_volunteers_svalue
+	add_stability = -10
+	scope:mlth_king = { remove_all_positions = yes }
+	start_civil_war = scope:mlth_king
+	scope:mlth_king.employer = { save_scope_as = mlth_royalists }
+	if = {
+		limit = {
+			NOT = { scope:mlth_royalists = root }
+		}
+		while = {
+			limit = {
+				root.var:mlth_cw_counter > 0
+				any_country_state = { is_capital_state = no }
+			}
+			random_country_state = {
+				limit = { is_capital_state = no }
+				weight = {
+					modifier = {
+						factor = 10000
+						any_state_province = {
+							any_neighbor_province = {
+								has_owner = yes
+								owner = scope:mlth_royalists
+							}
+						}
+					}
+				}
+				every_state_province = {
+					set_owned_by = scope:mlth_royalists
+				}
+			}
+			root = {
+				change_variable = {
+					name = mlth_cw_counter
+					subtract = 1
+				}
+			}
+		}
+		# A nation with only its capital state hands over territories instead.
+		if = {
+			limit = {
+				scope:mlth_royalists = { num_of_cities < 1 }
+				num_of_cities >= 2
+			}
+			while = {
+				limit = {
+					root.var:mlth_cw_cities > 0
+					any_owned_province = {
+						NOT = { this = root.capital_scope }
+					}
+				}
+				random_owned_province = {
+					limit = {
+						NOT = { this = root.capital_scope }
+					}
+					weight = {
+						modifier = {
+							factor = 10000
+							any_neighbor_province = {
+								has_owner = yes
+								owner = scope:mlth_royalists
+							}
+						}
+					}
+					set_owned_by = scope:mlth_royalists
+				}
+				root = {
+					change_variable = {
+						name = mlth_cw_cities
+						subtract = 1
+					}
+				}
+			}
+		}
+		# The royalists stay a monarchy, with none of our mission's variables or modifiers.
+		scope:mlth_royalists = {
+			mlth_cleanup_effect = yes
+			change_government = despotic_monarchy
+			switch_government_type_event_clearup_effect = yes
+			add_stability = 25
+			add_political_influence = 100
+			add_military_experience = 100
+			add_treasury = root.var:mlth_cw_gold
+			add_country_modifier = {
+				name = civil_war_buff_ai
+				duration = 3650
+			}
+		}
+		add_treasury = {
+			value = var:mlth_cw_gold
+			multiply = -1
+		}
+		add_country_modifier = {
+			name = mlth_people_in_arms
+			duration = -1
+		}
+		# Set after the war starts: the game can lose variables set just before it.
+		set_variable = mlth_revolution
+	}
+	remove_variable = mlth_cw_counter
+	remove_variable = mlth_cw_cities
+	remove_variable = mlth_cw_gold
+	# No royalists to fight: the republic is won at once.
+	if = {
+		limit = { has_civil_war = no }
+		set_variable = mlth_revolution
+		trigger_event = {
+			id = mlth.22
+			days = 1
+		}
+	}
+}
+
+# The republic stands: the rewards.
+mlth_found_republic_effect = {
+	add_stability = 10
+	current_ruler = { add_popularity = 20 }
+	if = {
+		limit = {
+			has_variable = mlth_path
+			var:mlth_path = 2
+		}
+		add_country_modifier = {
+			name = mlth_new_oligarchy
+			duration = 3650
+		}
+	}
+	else = {
+		add_country_modifier = {
+			name = mlth_new_democracy
+			duration = 3650
+		}
+	}
+	hidden_effect = {
+		mlth_cleanup_effect = yes
+		mlth_start_cooldown_effect = yes
+	}
+}
+
+# A neighbour's answer to our envoys (root = the neighbour, scope:mlth_asker = the nation in revolution).
+# $CHANGE$ = 1 (help) or -1 (warned the king). Counted when task 5 ends (mlth.16).
+mlth_answer_effect = {
+	scope:mlth_asker = {
+		if = {
+			limit = { has_variable = mlth_foreign }
+			change_variable = {
+				name = mlth_foreign
+				add = $CHANGE$
+			}
+		}
+		add_opinion = {
+			modifier = $OPINION$
+			target = root
+		}
+	}
+}

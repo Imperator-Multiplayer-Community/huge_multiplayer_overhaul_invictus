@@ -1,0 +1,105 @@
+﻿# Free mercenary states (MLRC), v1.24. Replaces the base game's file of the same name.
+# Changes: a military law (mlrc_has_merc_law_trigger) instead of being Syracuse or having the
+# invention, no political influence cost, and a cap by nation rank
+# (zz_mlrc_release_city_values.txt). Tribes have no such law. A mercenary state still
+# needs a free diplomatic relation slot. Everything else is the base game's.
+mercenary_city_button = {
+    scope = province
+	saved_scopes = {
+		player
+	}
+	confirm_title = "SYR_merc_state_title"
+	confirm_text = "SYR_merc_state_desc"
+    is_shown = { # Can be omitted as always true
+		scope:player = {
+			has_dlc = "Magna Graecia"
+			is_tribal = no
+		}
+		has_owner = yes
+		controller = scope:player
+		owner = scope:player
+    }
+	ai_is_valid = {
+		always = no
+	}
+    is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = {
+					has_city_status = yes
+				}
+			}
+			has_city_status = yes
+		}
+		trigger_if = {
+			limit = {
+				is_capital = yes
+			}
+			is_capital = no
+		}
+		trigger_if = {
+			limit = {
+				scope:player = {
+					num_active_relations >= max_diplomatic_relations
+				}
+			}
+			scope:player = {
+				num_active_relations < max_diplomatic_relations
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:player = {
+					war = yes
+				}
+			}
+			scope:player = {
+				war = no 
+			}
+		}
+		custom_tooltip = {
+			text = mlrc_merc_law_tt
+			scope:player = { mlrc_has_merc_law_trigger = yes }
+		}
+		custom_tooltip = {
+			text = mlrc_merc_cap_tt
+			scope:player = { mlrc_merc_count < mlrc_release_cap }
+		}
+    }
+	
+    effect = {
+		custom_tooltip = "MERC_CITY_STATE_EFFECT_TT"
+		if = {
+			limit = {
+				scope:player = {
+					is_monarchy = yes
+				}
+			}
+			custom_tooltip = "MERC_CITY_MONARCHY_EFFECT"
+		}
+		hidden_effect = {
+			owner = {
+				save_scope_as = pParent
+			}
+			create_country = {
+				create_character = {
+					culture = root.dominant_province_culture
+					religion = root.dominant_province_religion
+					age = 30
+					save_scope_as = saved_merc_leader
+				}
+				set_as_ruler = scope:saved_merc_leader
+				save_scope_as = pChild
+				scope:saved_merc_leader = {
+					add_martial = 2
+				}
+			}
+			scope:pParent = {
+				make_subject = {
+					target = scope:pChild
+					type = subject_mercenary_city_state
+				}
+			}
+		}
+	}
+}

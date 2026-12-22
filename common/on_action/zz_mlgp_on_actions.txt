@@ -12,7 +12,13 @@ mlgp_monthly_pulse = {
 			has_variable = mlgp_great_power
 			has_variable = mlgp_alliance_warned
 			country_population >= 5700
-			any_subject = { is_subject_type = mlfc_forced_client }
+			any_subject = {
+				OR = {
+					is_subject_type = mlfc_forced_client
+					is_subject_type = subject_league_city_state
+					is_subject_type = subject_mercenary_city_state
+				}
+			}
 		}
 	}
 	effect = {

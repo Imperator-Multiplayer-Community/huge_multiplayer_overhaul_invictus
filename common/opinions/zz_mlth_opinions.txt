@@ -1,0 +1,9 @@
+﻿# The Throne Thrown Down (MLTH) - opinions of the neighbours that answered our envoys.
+mlth_helped_revolution = {
+	value = 50
+	yearly_decay = 1
+}
+mlth_betrayed_revolution = {
+	value = -50
+	yearly_decay = 1
+}

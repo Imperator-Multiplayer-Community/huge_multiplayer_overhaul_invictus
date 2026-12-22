@@ -6,17 +6,19 @@
 # 6,000 pops or more becomes a Great Power by script (variable mlgp_great_power and the
 # mlgp_great_power_modifier country modifier). Great Powers may ally anyone (Great Powers included).
 
+# v1.24: the pops of our league cities and mercenary states count too (mlrc_realm_population).
+
 # Becomes a Great Power: independent and at least 6,000 pops.
 mlgp_reaches_great_power_trigger = {
 	is_subject = no
-	country_population >= 6000
+	mlrc_realm_population >= 6000
 }
 
 # Stays a Great Power while it is independent and has at least 5,700 pops
 # (a small margin, so the status and the alliance ban do not flip every month).
 mlgp_keeps_great_power_trigger = {
 	is_subject = no
-	country_population >= 5700
+	mlrc_realm_population >= 5700
 }
 
 # May not hold alliances: the overlord of a forced client state (MLFC). Great Powers may ally anyone.

@@ -1,0 +1,62 @@
+﻿# Free league cities and mercenary states (MLRC), v1.24. Country scope unless noted.
+
+# How many league cities a nation may hold, and (counted separately) how many mercenary states:
+#   city state, local power 1 | regional power 2 | major power 4 | Great Power (by population, MLGP) 8
+# A nation that drops in rank keeps the ones it has; it just cannot release more.
+mlrc_release_cap = {
+	value = 1
+	if = {
+		limit = { has_variable = mlgp_great_power }
+		add = 7
+	}
+	else_if = {
+		limit = { rank >= major_power }
+		add = 3
+	}
+	else_if = {
+		limit = { rank >= regional_power }
+		add = 1
+	}
+}
+
+mlrc_league_count = {
+	value = 0
+	every_subject = {
+		limit = { is_subject_type = subject_league_city_state }
+		add = 1
+	}
+}
+
+mlrc_merc_count = {
+	value = 0
+	every_subject = {
+		limit = { is_subject_type = subject_mercenary_city_state }
+		add = 1
+	}
+}
+
+# Our own pops plus those of our league cities and mercenary states. Decides Great Power status
+# (zz_mlgp), so releasing cities is no way around the 6,000 pops.
+mlrc_realm_population = {
+	value = country_population
+	every_subject = {
+		limit = {
+			OR = {
+				is_subject_type = subject_league_city_state
+				is_subject_type = subject_mercenary_city_state
+			}
+		}
+		add = country_population
+	}
+}
+
+# For the button tooltips, whose root is the province: the same numbers read from scope:player.
+mlrc_tt_cap = {
+	value = scope:player.mlrc_release_cap
+}
+mlrc_tt_league_count = {
+	value = scope:player.mlrc_league_count
+}
+mlrc_tt_merc_count = {
+	value = scope:player.mlrc_merc_count
+}

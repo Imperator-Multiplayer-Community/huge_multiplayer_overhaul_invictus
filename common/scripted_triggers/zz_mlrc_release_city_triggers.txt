@@ -1,0 +1,20 @@
+﻿# League cities and mercenary states by law (MLRC), v1.24. Country scope.
+
+# Mercenary states: a law that relies on mercenaries. All four also forbid raising legions.
+mlrc_has_merc_law_trigger = {
+	OR = {
+		has_law = mercenary_reliance					# monarchies
+		has_law = mlrc_mercenary_contract_law			# republics (new)
+		has_law = mlrc_mercenary_contract_law_rom		# Rome (new)
+		has_law = republic_military_recruitment_car_1	# Carthage
+	}
+}
+
+# League cities: the republican maritime laws that open the ports to everybody, pirates included.
+mlrc_has_league_law_trigger = {
+	OR = {
+		has_law = republican_mediterranean_3			# republics
+		has_law = lex_caecilia							# Rome
+		has_law = republican_mediterranean_car_3		# Carthage
+	}
+}

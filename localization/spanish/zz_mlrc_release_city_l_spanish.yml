@@ -1,0 +1,11 @@
+﻿l_spanish:
+ mlrc_league_cap_tt:0 "Tenemos menos ciudades de la liga de las que permite nuestro rango (#Y [SCOPE.ScriptValue('mlrc_tt_league_count')|0]/[SCOPE.ScriptValue('mlrc_tt_cap')|0]#!)"
+ mlrc_merc_cap_tt:0 "Tenemos menos estados mercenarios de los que permite nuestro rango (#Y [SCOPE.ScriptValue('mlrc_tt_merc_count')|0]/[SCOPE.ScriptValue('mlrc_tt_cap')|0]#!)"
+ mlrc_league_law_tt:0 "Tenemos la ley #Y $republican_mediterranean_3$#! (Roma: #Y $lex_caecilia$#!, Cartago: #Y $republican_mediterranean_car_3$#!)"
+ mlrc_merc_law_tt:0 "Tenemos la ley #Y $mercenary_reliance$#! (Cartago: #Y $republic_military_recruitment_car_1$#!)"
+ mlrc_allows_league_cities_tt:0 "Permite #Y ciudades de la liga#!: convierte ciudades en súbditos comerciales desde su pestaña #Y Tácticas#!."
+ mlrc_allows_merc_states_tt:0 "Permite #Y estados mercenarios#!: convierte ciudades en súbditos mercenarios desde su pestaña #Y Tácticas#!."
+ mlrc_mercenary_contract_law:0 "$mercenary_reliance$"
+ mlrc_mercenary_contract_law_desc:0 "¿Por qué enviar a morir a nuestros ciudadanos si otros lo harán por plata? Los capitanes se contratan, y a los mejores se les paga con una ciudad propia."
+ mlrc_mercenary_contract_law_rom:0 "$mercenary_reliance$"
+ mlrc_mercenary_contract_law_rom_desc:0 "¿Por qué enviar a morir a nuestros ciudadanos si otros lo harán por plata? Los capitanes se contratan, y a los mejores se les paga con una ciudad propia."

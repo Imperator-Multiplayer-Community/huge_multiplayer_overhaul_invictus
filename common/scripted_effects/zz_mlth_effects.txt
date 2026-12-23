@@ -216,6 +216,40 @@ mlth_start_civil_war_effect = {
 		limit = {
 			NOT = { scope:mlth_royalists = root }
 		}
+		# The game has already given the royalists some states (disloyal governors and generals):
+		# they count towards the share, and what goes beyond it comes back.
+		scope:mlth_royalists = {
+			every_country_state = {
+				root = {
+					change_variable = {
+						name = mlth_cw_counter
+						subtract = 1
+					}
+				}
+			}
+		}
+		while = {
+			limit = {
+				root.var:mlth_cw_counter <= -1
+				scope:mlth_royalists = {
+					any_country_state = { is_capital_state = no }
+				}
+			}
+			scope:mlth_royalists = {
+				random_country_state = {
+					limit = { is_capital_state = no }
+					every_state_province = {
+						set_owned_by = root
+					}
+				}
+			}
+			root = {
+				change_variable = {
+					name = mlth_cw_counter
+					add = 1
+				}
+			}
+		}
 		while = {
 			limit = {
 				root.var:mlth_cw_counter > 0

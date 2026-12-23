@@ -25,6 +25,7 @@ A new event chain for monarchies: raise someone of another bloodline to the thro
 [h3]Fixes[/h3]
 [list]
 [*]The buttons this mod adds to the diplomacy window no longer fill the error log while no country is open.
+[*]The Throne Thrown Down: the royalists now get the share of the states the event says. Before, the states the game gives to any rebels came on top of it.
 [/list]
 
 Safe to add to an existing save.

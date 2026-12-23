@@ -1,9 +1,10 @@
-﻿# One House (MLBL) and Too Few Brides (MLBR), v1.28 - triggers.
+﻿# One House (MLBL) and Too Few Brides (MLBR), v1.29 - triggers.
 
 # Every bloodline that can be inherited (the 70 in Invictus's bloodline_on_born_effect).
 # Invictus's own has_bloodline_trigger leaves six of them out.
-# If Invictus adds a bloodline, add it here, in zz_mlbl_bloodline_effects.txt and in
-# common/customizable_localization/zz_mlbl_house_names.txt.
+# If Invictus adds a bloodline, add it here, in zz_mlbl_bloodline_effects.txt, in
+# common/customizable_localization/zz_mlbl_house_names.txt and in common/traits (both halves:
+# a tenth in the bloodline itself, nine tenths in mlbl_first_<bloodline>, plus its name and icon).
 mlbl_has_house_trigger = {
 	OR = {
 		has_trait = achaemenid
@@ -90,6 +91,13 @@ mlbl_claimant_trigger = {
 	is_mercenary = no
 	prisoner = no
 	mlbl_has_house_trigger = no
+}
+
+# A man old enough to have a grown bastard somewhere.
+mlbl_bastard_father_trigger = {
+	is_alive = yes
+	is_male = yes
+	age >= 38
 }
 
 # Unmarried men who could marry.

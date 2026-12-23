@@ -1,285 +1,636 @@
-﻿# One House (MLBL): the name of the bloodline a claimant says he carries.
+﻿# One House (MLBL): the name of the bloodline a claimant says he carries, or of a character's
+# first bloodline.
 mlbl_house_name = {
 	type = character
 
 	text = {
 		localization_key = achaemenid
-		trigger = { has_variable = mlbl_claim_achaemenid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_achaemenid
+				has_trait = mlbl_first_achaemenid
+			}
+		}
 	}
 	text = {
 		localization_key = aeacidae
-		trigger = { has_variable = mlbl_claim_aeacidae }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_aeacidae
+				has_trait = mlbl_first_aeacidae
+			}
+		}
 	}
 	text = {
 		localization_key = agathocles
-		trigger = { has_variable = mlbl_claim_agathocles }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_agathocles
+				has_trait = mlbl_first_agathocles
+			}
+		}
 	}
 	text = {
 		localization_key = agiad
-		trigger = { has_variable = mlbl_claim_agiad }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_agiad
+				has_trait = mlbl_first_agiad
+			}
+		}
 	}
 	text = {
 		localization_key = alcimachid
-		trigger = { has_variable = mlbl_claim_alcimachid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_alcimachid
+				has_trait = mlbl_first_alcimachid
+			}
+		}
 	}
 	text = {
 		localization_key = antigonids
-		trigger = { has_variable = mlbl_claim_antigonids }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_antigonids
+				has_trait = mlbl_first_antigonids
+			}
+		}
 	}
 	text = {
 		localization_key = antipatrid
-		trigger = { has_variable = mlbl_claim_antipatrid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_antipatrid
+				has_trait = mlbl_first_antipatrid
+			}
+		}
 	}
 	text = {
 		localization_key = argeads
-		trigger = { has_variable = mlbl_claim_argeads }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_argeads
+				has_trait = mlbl_first_argeads
+			}
+		}
 	}
 	text = {
 		localization_key = arsaces
-		trigger = { has_variable = mlbl_claim_arsaces }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_arsaces
+				has_trait = mlbl_first_arsaces
+			}
+		}
 	}
 	text = {
 		localization_key = atropates
-		trigger = { has_variable = mlbl_claim_atropates }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_atropates
+				has_trait = mlbl_first_atropates
+			}
+		}
 	}
 	text = {
 		localization_key = barca
-		trigger = { has_variable = mlbl_claim_barca }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_barca
+				has_trait = mlbl_first_barca
+			}
+		}
 	}
 	text = {
 		localization_key = brennus
-		trigger = { has_variable = mlbl_claim_brennus }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_brennus
+				has_trait = mlbl_first_brennus
+			}
+		}
 	}
 	text = {
 		localization_key = claudii
-		trigger = { has_variable = mlbl_claim_claudii }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_claudii
+				has_trait = mlbl_first_claudii
+			}
+		}
 	}
 	text = {
 		localization_key = cornelii
-		trigger = { has_variable = mlbl_claim_cornelii }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_cornelii
+				has_trait = mlbl_first_cornelii
+			}
+		}
 	}
 	text = {
 		localization_key = demosthenid
-		trigger = { has_variable = mlbl_claim_demosthenid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_demosthenid
+				has_trait = mlbl_first_demosthenid
+			}
+		}
 	}
 	text = {
 		localization_key = diodotus
-		trigger = { has_variable = mlbl_claim_diodotus }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_diodotus
+				has_trait = mlbl_first_diodotus
+			}
+		}
 	}
 	text = {
 		localization_key = fabii
-		trigger = { has_variable = mlbl_claim_fabii }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_fabii
+				has_trait = mlbl_first_fabii
+			}
+		}
 	}
 	text = {
 		localization_key = illyrius
-		trigger = { has_variable = mlbl_claim_illyrius }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_illyrius
+				has_trait = mlbl_first_illyrius
+			}
+		}
 	}
 	text = {
 		localization_key = lagids
-		trigger = { has_variable = mlbl_claim_lagids }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_lagids
+				has_trait = mlbl_first_lagids
+			}
+		}
 	}
 	text = {
 		localization_key = maurya
-		trigger = { has_variable = mlbl_claim_maurya }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_maurya
+				has_trait = mlbl_first_maurya
+			}
+		}
 	}
 	text = {
 		localization_key = mithridates
-		trigger = { has_variable = mlbl_claim_mithridates }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_mithridates
+				has_trait = mlbl_first_mithridates
+			}
+		}
 	}
 	text = {
 		localization_key = orontid
-		trigger = { has_variable = mlbl_claim_orontid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_orontid
+				has_trait = mlbl_first_orontid
+			}
+		}
 	}
 	text = {
 		localization_key = seleucids
-		trigger = { has_variable = mlbl_claim_seleucids }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_seleucids
+				has_trait = mlbl_first_seleucids
+			}
+		}
 	}
 	text = {
 		localization_key = sophytid
-		trigger = { has_variable = mlbl_claim_sophytid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_sophytid
+				has_trait = mlbl_first_sophytid
+			}
+		}
 	}
 	text = {
 		localization_key = spartocid
-		trigger = { has_variable = mlbl_claim_spartocid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_spartocid
+				has_trait = mlbl_first_spartocid
+			}
+		}
 	}
 	text = {
 		localization_key = superbus
-		trigger = { has_variable = mlbl_claim_superbus }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_superbus
+				has_trait = mlbl_first_superbus
+			}
+		}
 	}
 	text = {
 		localization_key = vercingetorix
-		trigger = { has_variable = mlbl_claim_vercingetorix }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_vercingetorix
+				has_trait = mlbl_first_vercingetorix
+			}
+		}
 	}
 	text = {
 		localization_key = zadok
-		trigger = { has_variable = mlbl_claim_zadok }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_zadok
+				has_trait = mlbl_first_zadok
+			}
+		}
 	}
 	text = {
 		localization_key = aeetes
-		trigger = { has_variable = mlbl_claim_aeetes }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_aeetes
+				has_trait = mlbl_first_aeetes
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_aratus
-		trigger = { has_variable = mlbl_claim_blood_of_aratus }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_aratus
+				has_trait = mlbl_first_blood_of_aratus
+			}
+		}
 	}
 	text = {
 		localization_key = attalid
-		trigger = { has_variable = mlbl_claim_attalid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_attalid
+				has_trait = mlbl_first_attalid
+			}
+		}
 	}
 	text = {
 		localization_key = battiad
-		trigger = { has_variable = mlbl_claim_battiad }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_battiad
+				has_trait = mlbl_first_battiad
+			}
+		}
 	}
 	text = {
 		localization_key = chera
-		trigger = { has_variable = mlbl_claim_chera }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_chera
+				has_trait = mlbl_first_chera
+			}
+		}
 	}
 	text = {
 		localization_key = chola
-		trigger = { has_variable = mlbl_claim_chola }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_chola
+				has_trait = mlbl_first_chola
+			}
+		}
 	}
 	text = {
 		localization_key = dido
-		trigger = { has_variable = mlbl_claim_dido }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_dido
+				has_trait = mlbl_first_dido
+			}
+		}
 	}
 	text = {
 		localization_key = eumenid
-		trigger = { has_variable = mlbl_claim_eumenid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_eumenid
+				has_trait = mlbl_first_eumenid
+			}
+		}
 	}
 	text = {
 		localization_key = kalinga
-		trigger = { has_variable = mlbl_claim_kalinga }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_kalinga
+				has_trait = mlbl_first_kalinga
+			}
+		}
 	}
 	text = {
 		localization_key = magas
-		trigger = { has_variable = mlbl_claim_magas }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_magas
+				has_trait = mlbl_first_magas
+			}
+		}
 	}
 	text = {
 		localization_key = ariovistid
-		trigger = { has_variable = mlbl_claim_ariovistid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_ariovistid
+				has_trait = mlbl_first_ariovistid
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_menander
-		trigger = { has_variable = mlbl_claim_blood_of_menander }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_menander
+				has_trait = mlbl_first_blood_of_menander
+			}
+		}
 	}
 	text = {
 		localization_key = magonid
-		trigger = { has_variable = mlbl_claim_magonid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_magonid
+				has_trait = mlbl_first_magonid
+			}
+		}
 	}
 	text = {
 		localization_key = pandya
-		trigger = { has_variable = mlbl_claim_pandya }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_pandya
+				has_trait = mlbl_first_pandya
+			}
+		}
 	}
 	text = {
 		localization_key = pharnabazid
-		trigger = { has_variable = mlbl_claim_pharnabazid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_pharnabazid
+				has_trait = mlbl_first_pharnabazid
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_porus
-		trigger = { has_variable = mlbl_claim_blood_of_porus }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_porus
+				has_trait = mlbl_first_blood_of_porus
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_vijaya
-		trigger = { has_variable = mlbl_claim_blood_of_vijaya }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_vijaya
+				has_trait = mlbl_first_blood_of_vijaya
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_zipoetes
-		trigger = { has_variable = mlbl_claim_blood_of_zipoetes }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_zipoetes
+				has_trait = mlbl_first_blood_of_zipoetes
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_aretid
-		trigger = { has_variable = mlbl_claim_blood_of_aretid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_aretid
+				has_trait = mlbl_first_blood_of_aretid
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_bharata
-		trigger = { has_variable = mlbl_claim_blood_of_bharata }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_bharata
+				has_trait = mlbl_first_blood_of_bharata
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_david
-		trigger = { has_variable = mlbl_claim_blood_of_david }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_david
+				has_trait = mlbl_first_blood_of_david
+			}
+		}
 	}
 	text = {
 		localization_key = hannonid
-		trigger = { has_variable = mlbl_claim_hannonid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_hannonid
+				has_trait = mlbl_first_hannonid
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_obodid
-		trigger = { has_variable = mlbl_claim_blood_of_obodid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_obodid
+				has_trait = mlbl_first_blood_of_obodid
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_pharnavazid
-		trigger = { has_variable = mlbl_claim_blood_of_pharnavazid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_pharnavazid
+				has_trait = mlbl_first_blood_of_pharnavazid
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_shaushtatar
-		trigger = { has_variable = mlbl_claim_blood_of_shaushtatar }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_shaushtatar
+				has_trait = mlbl_first_blood_of_shaushtatar
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_forcos
-		trigger = { has_variable = mlbl_claim_blood_of_forcos }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_forcos
+				has_trait = mlbl_first_blood_of_forcos
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_pandava
-		trigger = { has_variable = mlbl_claim_blood_of_pandava }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_pandava
+				has_trait = mlbl_first_blood_of_pandava
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_arhan
-		trigger = { has_variable = mlbl_claim_blood_of_arhan }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_arhan
+				has_trait = mlbl_first_blood_of_arhan
+			}
+		}
 	}
 	text = {
 		localization_key = arganthonios
-		trigger = { has_variable = mlbl_claim_arganthonios }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_arganthonios
+				has_trait = mlbl_first_arganthonios
+			}
+		}
 	}
 	text = {
 		localization_key = antenorid
-		trigger = { has_variable = mlbl_claim_antenorid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_antenorid
+				has_trait = mlbl_first_antenorid
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_midas
-		trigger = { has_variable = mlbl_claim_blood_of_midas }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_midas
+				has_trait = mlbl_first_blood_of_midas
+			}
+		}
 	}
 	text = {
 		localization_key = saba
-		trigger = { has_variable = mlbl_claim_saba }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_saba
+				has_trait = mlbl_first_saba
+			}
+		}
 	}
 	text = {
 		localization_key = ateas
-		trigger = { has_variable = mlbl_claim_ateas }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_ateas
+				has_trait = mlbl_first_ateas
+			}
+		}
 	}
 	text = {
 		localization_key = eurypontid
-		trigger = { has_variable = mlbl_claim_eurypontid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_eurypontid
+				has_trait = mlbl_first_eurypontid
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_teres
-		trigger = { has_variable = mlbl_claim_blood_of_teres }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_teres
+				has_trait = mlbl_first_blood_of_teres
+			}
+		}
 	}
 	text = {
 		localization_key = teucer
-		trigger = { has_variable = mlbl_claim_teucer }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_teucer
+				has_trait = mlbl_first_teucer
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_pylaemenes
-		trigger = { has_variable = mlbl_claim_blood_of_pylaemenes }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_pylaemenes
+				has_trait = mlbl_first_blood_of_pylaemenes
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_albion_kings
-		trigger = { has_variable = mlbl_claim_blood_of_albion_kings }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_albion_kings
+				has_trait = mlbl_first_blood_of_albion_kings
+			}
+		}
 	}
 	text = {
 		localization_key = blood_of_germanic_kings
-		trigger = { has_variable = mlbl_claim_blood_of_germanic_kings }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_blood_of_germanic_kings
+				has_trait = mlbl_first_blood_of_germanic_kings
+			}
+		}
 	}
 	text = {
 		localization_key = balbid
-		trigger = { has_variable = mlbl_claim_balbid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_balbid
+				has_trait = mlbl_first_balbid
+			}
+		}
 	}
 	text = {
 		localization_key = hecatomnid
-		trigger = { has_variable = mlbl_claim_hecatomnid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_hecatomnid
+				has_trait = mlbl_first_hecatomnid
+			}
+		}
 	}
 	text = {
 		localization_key = oxyartid
-		trigger = { has_variable = mlbl_claim_oxyartid }
+		trigger = {
+			OR = {
+				has_variable = mlbl_claim_oxyartid
+				has_trait = mlbl_first_oxyartid
+			}
+		}
 	}
 }

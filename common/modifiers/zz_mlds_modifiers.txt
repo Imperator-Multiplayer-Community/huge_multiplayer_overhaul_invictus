@@ -1,0 +1,13 @@
+﻿# Another Blood (MLDS), v1.30 - modifiers.
+
+# While a claim is pressed.
+mlds_claimant_at_court = {
+	monthly_legitimacy = -0.05
+	character_loyalty = -3
+}
+
+# Ten years after a new bloodline takes the throne.
+mlds_new_blood = {
+	ruler_popularity_gain = 0.1
+	monthly_legitimacy = 0.05
+}

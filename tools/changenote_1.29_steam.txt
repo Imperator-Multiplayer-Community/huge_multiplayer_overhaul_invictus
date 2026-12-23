@@ -1,0 +1,24 @@
+[h2]Version 1.29 - First Bloodline[/h2]
+
+This replaces the one-bloodline-per-child rule from 1.28.
+
+[h3]Bloodlines[/h3]
+[list]
+[*][b]All bloodlines are inherited again[/b], from both parents.
+[*][b]Only the first one works in full.[/b] Every other bloodline of the same character gives a tenth of its effect. Bonuses that only come in whole numbers, such as +1 diplomatic reputation, need the first bloodline.
+[*]A child's first bloodline is the father's first, or the mother's if he has none. It only changes if he takes the throne through Another Blood (1.30). Characters show it as a new trait, [b]First Bloodline[/b].
+[*]The smaller bonuses from 1.28 stay.
+[*]The special rules for Macedon, Cappadocia, Kalinga and the Tamil kingdoms are gone. They are no longer needed, because any bloodline counts for missions and decisions, first or not.
+[/list]
+
+[h3]Bastards of great blood[/h3]
+[list]
+[*]About every 8 years, a grown bastard son of a living member of a bloodline comes to each player's court, always with a bloodline that nation does not have yet.
+[*]Let him stay and he joins as a minor character with that bloodline in full, or send him away.
+[*]Bloodlines that have died out everywhere can still return through an obscure claimant, as in 1.28.
+[/list]
+
+[h3]Good to know[/h3]
+[list]
+[*]Safe to add to an existing save. Within about a month of loading, everyone has a first bloodline and children born under 1.28 have the bloodlines they missed.
+[/list]

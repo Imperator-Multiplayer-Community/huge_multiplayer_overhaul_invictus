@@ -1,0 +1,55 @@
+﻿# Another Blood (MLDS), v1.30 - script values (country scope).
+
+# Three months of income, at least 25 gold.
+mlds_cost_small_svalue = {
+	value = has_monthly_income
+	multiply = 3
+	min = 25
+}
+
+# Six months of income, at least 50 gold.
+mlds_cost_big_svalue = {
+	value = has_monthly_income
+	multiply = 6
+	min = 50
+}
+
+# Share of the states outside the capital's that rise in the civil war (%): what the support lacks.
+mlds_rebel_share_svalue = {
+	value = 100
+	subtract = var:mlds_support
+	min = 20
+	max = 60
+}
+
+mlds_rebel_states_svalue = {
+	value = 0
+	every_country_state = {
+		limit = { is_capital_state = no }
+		add = 1
+	}
+	multiply = mlds_rebel_share_svalue
+	divide = 100
+	min = 1
+}
+
+# For a nation with only its capital state: territories instead of states.
+mlds_rebel_cities_svalue = {
+	value = num_of_cities
+	subtract = 1
+	multiply = mlds_rebel_share_svalue
+	divide = 100
+	min = 1
+}
+
+# The same share of the treasury, up to half of it.
+mlds_rebel_gold_svalue = {
+	value = treasury
+	multiply = mlds_rebel_share_svalue
+	divide = 100
+	max = {
+		value = treasury
+		divide = 2
+	}
+	min = 0
+}

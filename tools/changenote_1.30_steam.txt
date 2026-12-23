@@ -1,0 +1,30 @@
+[h2]Version 1.30 - Another Blood[/h2]
+
+A new event chain for monarchies: raise someone of another bloodline to the throne. Players only.
+
+[h3]The contenders[/h3]
+[list]
+[*]It starts by chance in peacetime (more often below 50 legitimacy) or with the new decision [b]Seek Another Blood[/b] (25 political influence).
+[*]You choose among up to four people at your court who carry a bloodline that is not your ruler's first one. A prince, the head of a great family, a general, a son of a foreign court, a popular man and a nobody each start with different support, costs and options.
+[*][b]Second and third bloodlines count too.[/b] If he has several, you choose which one he claims. One that is not his first costs 10 support, but if he takes the throne it becomes his first bloodline, in full, for him and for his children who carry it.
+[/list]
+
+[h3]The throne[/h3]
+[list]
+[*]Three events, about a year apart, build his support: prove his blood, find him a following, survive the king's answer.
+[*]With 75 support the king gives up the crown. With 40 you can take it in a civil war, or make him heir whatever your succession law says. You can also pardon or execute him.
+[*]The house that loses the throne does not forget. It may come back for it once, 5 to 20 years later.
+[*]10 years must pass between claims.
+[/list]
+
+[h3]Bloodlines[/h3]
+[list]
+[*]Bloodlines no longer cost health.
+[/list]
+
+[h3]Fixes[/h3]
+[list]
+[*]The buttons this mod adds to the diplomacy window no longer fill the error log while no country is open.
+[/list]
+
+Safe to add to an existing save.

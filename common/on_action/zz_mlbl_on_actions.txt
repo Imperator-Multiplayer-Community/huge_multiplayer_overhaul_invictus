@@ -1,12 +1,76 @@
-﻿# One House (MLBL): lost bloodlines. Too Few Brides (MLBR). v1.28. Both yearly.
+﻿# Bloodlines (MLBL) and Too Few Brides (MLBR), v1.29.
 yearly_country_pulse = {
 	on_actions = {
+		mlbl_first_houses_pulse
+		mlbl_bastard_pulse
 		mlbl_lost_houses_pulse
 		mlbr_brides_pulse
 	}
 }
 
-# The first nation whose year comes round checks for the whole world; the others skip.
+monthly_country_pulse = {
+	on_actions = {
+		mlbl_first_setup_pulse
+		mlbl_ruler_first_house_pulse
+	}
+}
+
+# Once per nation: gives everybody a first bloodline. Covers games saved before v1.29.
+mlbl_first_setup_pulse = {
+	trigger = {
+		NOT = { has_variable = mlbl_first_done }
+	}
+	effect = {
+		set_variable = mlbl_first_done
+		bloodline_setup_effect = yes
+	}
+}
+
+# A player's ruler who has just won his first bloodline from a mission gets all of it at once.
+mlbl_ruler_first_house_pulse = {
+	trigger = {
+		is_ai = no
+		exists = current_ruler
+		current_ruler = {
+			NOT = { has_variable = mlbl_first }
+			mlbl_has_house_trigger = yes
+		}
+	}
+	effect = {
+		current_ruler = { mlbl_set_first_house_effect = yes }
+	}
+}
+
+# Everybody else (missions, events, characters made by script).
+mlbl_first_houses_pulse = {
+	effect = {
+		every_character = {
+			limit = {
+				NOT = { has_variable = mlbl_first }
+				mlbl_has_house_trigger = yes
+			}
+			mlbl_set_first_house_effect = yes
+		}
+	}
+}
+
+# Players only. After 5 quiet years, a 30% chance each year: about one bastard every 8 years.
+mlbl_bastard_pulse = {
+	trigger = {
+		is_ai = no
+		has_land = yes
+		NOT = { has_variable = mlbl_bastard_cd }
+		current_date >= 455.1.1
+	}
+	effect = {
+		random = {
+			chance = 30
+			mlbl_bastard_arrives_effect = yes
+		}
+	}
+}
+
+# Lost bloodlines. The first nation whose year comes round checks for the whole world; the others skip.
 mlbl_lost_houses_pulse = {
 	trigger = {
 		NOT = { has_global_variable = mlbl_world_cd }

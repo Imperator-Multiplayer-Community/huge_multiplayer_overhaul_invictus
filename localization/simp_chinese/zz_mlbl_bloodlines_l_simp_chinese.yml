@@ -1,11 +1,17 @@
 ﻿l_simp_chinese:
- # One House (MLBL) and Too Few Brides (MLBR), v1.28
+ # Bloodlines (MLBL) and Too Few Brides (MLBR), v1.29
  mlbl.1.t:0 "被遗忘的血脉"
  mlbl.1.desc:0 "直到上周，[SCOPE.sChar('mlbl_claimant').GetName]还只是个无名之辈。后来一位老仆拿出了一枚印戒、一捆书信和一份族谱，如今全城都在议论此事。据说他身上流着人人都以为早已断绝的血脉：#Y [SCOPE.sChar('mlbl_claimant').Custom('mlbl_house_name')]#!。"
  mlbl.1.a:0 "血脉属实，昭告天下。"
  mlbl.1.b:0 "又一个拿着戒指的骗子，打发他走。"
- mlbl_accept_tt:0 "他的子女可以继承这一血脉。"
+ mlbl_accept_tt:0 "这将成为他的第一血脉，他的子女可以继承。"
  mlbl_refuse_tt:0 "这一血脉依旧失传。#Y 15#!年后，或许会有他人自称其后裔。"
+ mlbl.2.t:0 "名门私生子"
+ mlbl.2.desc:0 "一位名叫[SCOPE.sChar('mlbl_bastard').GetName]的年轻人带着母亲的信来到我们的宫廷。信中说，他的父亲是[SCOPE.sCountry('mlbl_father_country').GetName]的[SCOPE.sChar('mlbl_father').GetName]，此人出钱供他读书，却从未在人前提起他的名字。认识其父的宾客都说，两人的相貌十分相像。若此事属实，他身上便流着这一血脉：#Y [SCOPE.sChar('mlbl_bastard').Custom('mlbl_house_name')]#!。"
+ mlbl.2.a:0 "有父亲的血脉就够了，让他留下。"
+ mlbl.2.b:0 "别人的过错与我们无关。"
+ mlbl_bastard_stay_tt:0 "[SCOPE.sChar('mlbl_bastard').GetName]作为#Y 次要人物#!留下。这是他的第一血脉，效果完整，并会传给子女。"
+ mlbl_bastard_leave_tt:0 "他离开了，从此杳无音信。#Y 5#!年后可能会有另一位私生子到来。"
  mlbr.1.t:0 "待嫁女子太少"
  mlbr.1.desc:0 "媒人已经无人可荐。我国至少有五名成年男子尚未娶妻，而26岁以下的未婚女子几乎一个不剩。若放任不管，一些家族将随着今日这些男子而断绝。"
  mlbr.1.a:0 "欢迎来自异邦的家庭。"

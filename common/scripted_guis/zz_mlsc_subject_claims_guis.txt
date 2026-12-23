@@ -15,6 +15,7 @@ mlsc_fabricate_claim_via_subject = {
 	}
 
 	is_shown = {
+		exists = scope:target # no country open in the diplomacy window: stop here, or it logs errors every frame
 		any_subject = { always = yes }
 		NOT = { scope:target = root }
 		NOT = { scope:target = { is_subject_of = root } }

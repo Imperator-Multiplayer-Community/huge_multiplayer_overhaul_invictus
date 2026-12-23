@@ -43,6 +43,7 @@ mlat_reset_subject_trade = {
 	}
 
 	is_shown = {
+		exists = scope:target # no country open in the diplomacy window: stop here, or it logs errors every frame
 		scope:target = { is_subject_of = root }
 	}
 

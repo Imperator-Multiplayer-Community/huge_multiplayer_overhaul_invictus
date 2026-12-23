@@ -1,0 +1,38 @@
+﻿# Another Blood (MLDS), v1.30 - decision (players only).
+country_decisions = {
+
+	mlds_seek_another_blood = {
+		potential = {
+			is_ai = no
+			is_monarchy = yes
+			NOT = { has_variable = mlds_contender }
+			NOT = { has_variable = mlds_revolution }
+		}
+		allow = {
+			has_civil_war = no
+			political_influence >= 25
+			custom_tooltip = {
+				text = mlds_no_cooldown_tt
+				NOT = { has_variable = mlds_cooldown }
+			}
+			custom_tooltip = {
+				text = mlds_no_mission_tt
+				NOT = { mlth_running_trigger = yes }
+			}
+			custom_tooltip = {
+				text = mlds_has_contender_tt
+				any_character = { mlds_contender_trigger = yes }
+			}
+		}
+		effect = {
+			add_political_influence = -25
+			custom_tooltip = mlds_decision_tt
+			hidden_effect = {
+				trigger_event = { id = mlds.1 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

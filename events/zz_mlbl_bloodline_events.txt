@@ -1,5 +1,7 @@
-﻿# One House (MLBL), v1.28 - event.
+﻿# Bloodlines (MLBL), v1.29 - events.
 # mlbl.1: an obscure man in our country claims a bloodline that had died out (players only).
+# mlbl.2: a bastard of a living member of a bloodline arrives at our court (players only).
+# mlbl.3: for testing. Type "event mlbl.3" in the console to bring a bastard at once.
 namespace = mlbl
 
 mlbl.1 = {
@@ -30,5 +32,47 @@ mlbl.1 = {
 		hidden_effect = {
 			scope:mlbl_claimant = { mlbl_clear_claim_effect = yes }
 		}
+	}
+}
+
+mlbl.2 = {
+	type = country_event
+	title = mlbl.2.t
+	desc = mlbl.2.desc
+	picture = greek_court
+
+	left_portrait = scope:mlbl_bastard
+	right_portrait = scope:mlbl_father
+
+	trigger = {
+		exists = scope:mlbl_bastard
+		scope:mlbl_bastard = { is_alive = yes }
+	}
+
+	option = {
+		name = mlbl.2.a
+		custom_tooltip = mlbl_bastard_stay_tt
+	}
+
+	option = {
+		name = mlbl.2.b
+		custom_tooltip = mlbl_bastard_leave_tt
+		hidden_effect = {
+			scope:mlbl_bastard = {
+				death = {
+					death_reason = death_obscurity
+					silent = yes
+				}
+			}
+		}
+	}
+}
+
+mlbl.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		mlbl_bastard_arrives_effect = yes
 	}
 }

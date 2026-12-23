@@ -1,0 +1,2294 @@
+﻿# Another Blood (MLDS), v1.30 - events (players only).
+# mlds.1: the contenders.  mlds.2: which bloodline he claims.  mlds.7: hidden, a new ruler.
+# mlds.3-6: hidden, the work behind the options: a man is chosen, abdication, civil war, old house's war.
+# mlds.10-12: three yearly steps.  mlds.20: the throne.  mlds.21: his reign begins.
+# mlds.22/23: the civil war is won/lost.  mlds.30: the fallen house comes back.  mlds.31: beaten again.
+# mlds.90: the contender is gone.  For testing: "event mlds.1" in the console starts the chain.
+# Once a man is chosen, "event mlds.91" and "event mlds.92" go to the throne with 80 and 60 support.
+namespace = mlds
+
+mlds.1 = {
+	type = country_event
+	title = mlds.1.t
+	desc = mlds.1.desc
+	picture = senator_conversing
+
+	left_portrait = scope:mlds_c1
+	left_portrait = scope:mlds_c2
+	right_portrait = scope:mlds_c3
+	right_portrait = scope:mlds_c4
+
+	trigger = {
+		mlds_can_start_trigger = yes
+	}
+
+	immediate = {
+		hidden_effect = {
+			# Normally done in the first month after loading (mlbl_first_setup_pulse).
+			if = {
+				limit = { NOT = { has_variable = mlbl_first_done } }
+				set_variable = mlbl_first_done
+				bloodline_setup_effect = yes
+			}
+			mlds_find_contenders_effect = yes
+		}
+	}
+
+	option = {
+		name = mlds.1.c1
+		trigger = {
+			exists = scope:mlds_c1
+		}
+		custom_tooltip = mlds_pick_1_tt
+		hidden_effect = {
+			mlds_choose_effect = { SLOT = mlds_c1 }
+		}
+	}
+
+	option = {
+		name = mlds.1.c2
+		trigger = {
+			exists = scope:mlds_c2
+		}
+		custom_tooltip = mlds_pick_2_tt
+		hidden_effect = {
+			mlds_choose_effect = { SLOT = mlds_c2 }
+		}
+	}
+
+	option = {
+		name = mlds.1.c3
+		trigger = {
+			exists = scope:mlds_c3
+		}
+		custom_tooltip = mlds_pick_3_tt
+		hidden_effect = {
+			mlds_choose_effect = { SLOT = mlds_c3 }
+		}
+	}
+
+	option = {
+		name = mlds.1.c4
+		trigger = {
+			exists = scope:mlds_c4
+		}
+		custom_tooltip = mlds_pick_4_tt
+		hidden_effect = {
+			mlds_choose_effect = { SLOT = mlds_c4 }
+		}
+	}
+
+	option = {
+		name = mlds.1.z
+		trigger = {
+			exists = scope:mlds_c1
+		}
+		custom_tooltip = mlds_refuse_tt
+		hidden_effect = {
+			set_variable = {
+				name = mlds_cooldown
+				days = 1825
+			}
+		}
+	}
+
+	option = {
+		name = mlds.1.y
+		trigger = {
+			NOT = { exists = scope:mlds_c1 }
+		}
+		custom_tooltip = mlds_nobody_tt
+	}
+}
+
+mlds.2 = {
+	type = country_event
+	title = mlds.2.t
+	desc = mlds.2.desc
+	picture = scribe_tools
+
+	left_portrait = scope:mlds_man
+	right_portrait = scope:mlds_king
+
+	trigger = {
+		mlds_running_trigger = yes
+		mlds_claim_alive_trigger = yes
+	}
+
+	immediate = {
+		mlds_save_scopes_effect = yes
+	}
+
+	option = {
+		name = achaemenid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_achaemenid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_achaemenid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_achaemenid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = achaemenid }
+		}
+	}
+
+	option = {
+		name = aeacidae
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_aeacidae }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_aeacidae }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_aeacidae }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = aeacidae }
+		}
+	}
+
+	option = {
+		name = agathocles
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_agathocles }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_agathocles }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_agathocles }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = agathocles }
+		}
+	}
+
+	option = {
+		name = agiad
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_agiad }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_agiad }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_agiad }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = agiad }
+		}
+	}
+
+	option = {
+		name = alcimachid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_alcimachid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_alcimachid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_alcimachid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = alcimachid }
+		}
+	}
+
+	option = {
+		name = antigonids
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_antigonids }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_antigonids }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_antigonids }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = antigonids }
+		}
+	}
+
+	option = {
+		name = antipatrid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_antipatrid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_antipatrid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_antipatrid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = antipatrid }
+		}
+	}
+
+	option = {
+		name = argeads
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_argeads }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_argeads }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_argeads }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = argeads }
+		}
+	}
+
+	option = {
+		name = arsaces
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_arsaces }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_arsaces }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_arsaces }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = arsaces }
+		}
+	}
+
+	option = {
+		name = atropates
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_atropates }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_atropates }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_atropates }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = atropates }
+		}
+	}
+
+	option = {
+		name = barca
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_barca }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_barca }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_barca }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = barca }
+		}
+	}
+
+	option = {
+		name = brennus
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_brennus }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_brennus }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_brennus }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = brennus }
+		}
+	}
+
+	option = {
+		name = claudii
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_claudii }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_claudii }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_claudii }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = claudii }
+		}
+	}
+
+	option = {
+		name = cornelii
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_cornelii }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_cornelii }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_cornelii }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = cornelii }
+		}
+	}
+
+	option = {
+		name = demosthenid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_demosthenid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_demosthenid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_demosthenid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = demosthenid }
+		}
+	}
+
+	option = {
+		name = diodotus
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_diodotus }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_diodotus }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_diodotus }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = diodotus }
+		}
+	}
+
+	option = {
+		name = fabii
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_fabii }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_fabii }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_fabii }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = fabii }
+		}
+	}
+
+	option = {
+		name = illyrius
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_illyrius }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_illyrius }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_illyrius }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = illyrius }
+		}
+	}
+
+	option = {
+		name = lagids
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_lagids }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_lagids }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_lagids }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = lagids }
+		}
+	}
+
+	option = {
+		name = maurya
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_maurya }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_maurya }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_maurya }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = maurya }
+		}
+	}
+
+	option = {
+		name = mithridates
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_mithridates }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_mithridates }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_mithridates }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = mithridates }
+		}
+	}
+
+	option = {
+		name = orontid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_orontid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_orontid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_orontid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = orontid }
+		}
+	}
+
+	option = {
+		name = seleucids
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_seleucids }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_seleucids }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_seleucids }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = seleucids }
+		}
+	}
+
+	option = {
+		name = sophytid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_sophytid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_sophytid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_sophytid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = sophytid }
+		}
+	}
+
+	option = {
+		name = spartocid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_spartocid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_spartocid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_spartocid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = spartocid }
+		}
+	}
+
+	option = {
+		name = superbus
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_superbus }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_superbus }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_superbus }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = superbus }
+		}
+	}
+
+	option = {
+		name = vercingetorix
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_vercingetorix }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_vercingetorix }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_vercingetorix }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = vercingetorix }
+		}
+	}
+
+	option = {
+		name = zadok
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_zadok }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_zadok }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_zadok }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = zadok }
+		}
+	}
+
+	option = {
+		name = aeetes
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_aeetes }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_aeetes }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_aeetes }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = aeetes }
+		}
+	}
+
+	option = {
+		name = blood_of_aratus
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_aratus }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_aratus }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_aratus }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_aratus }
+		}
+	}
+
+	option = {
+		name = attalid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_attalid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_attalid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_attalid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = attalid }
+		}
+	}
+
+	option = {
+		name = battiad
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_battiad }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_battiad }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_battiad }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = battiad }
+		}
+	}
+
+	option = {
+		name = chera
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_chera }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_chera }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_chera }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = chera }
+		}
+	}
+
+	option = {
+		name = chola
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_chola }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_chola }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_chola }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = chola }
+		}
+	}
+
+	option = {
+		name = dido
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_dido }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_dido }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_dido }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = dido }
+		}
+	}
+
+	option = {
+		name = eumenid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_eumenid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_eumenid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_eumenid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = eumenid }
+		}
+	}
+
+	option = {
+		name = kalinga
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_kalinga }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_kalinga }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_kalinga }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = kalinga }
+		}
+	}
+
+	option = {
+		name = magas
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_magas }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_magas }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_magas }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = magas }
+		}
+	}
+
+	option = {
+		name = ariovistid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_ariovistid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_ariovistid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_ariovistid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = ariovistid }
+		}
+	}
+
+	option = {
+		name = blood_of_menander
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_menander }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_menander }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_menander }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_menander }
+		}
+	}
+
+	option = {
+		name = magonid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_magonid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_magonid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_magonid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = magonid }
+		}
+	}
+
+	option = {
+		name = pandya
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_pandya }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_pandya }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_pandya }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = pandya }
+		}
+	}
+
+	option = {
+		name = pharnabazid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_pharnabazid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_pharnabazid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_pharnabazid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = pharnabazid }
+		}
+	}
+
+	option = {
+		name = blood_of_porus
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_porus }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_porus }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_porus }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_porus }
+		}
+	}
+
+	option = {
+		name = blood_of_vijaya
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_vijaya }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_vijaya }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_vijaya }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_vijaya }
+		}
+	}
+
+	option = {
+		name = blood_of_zipoetes
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_zipoetes }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_zipoetes }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_zipoetes }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_zipoetes }
+		}
+	}
+
+	option = {
+		name = blood_of_aretid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_aretid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_aretid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_aretid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_aretid }
+		}
+	}
+
+	option = {
+		name = blood_of_bharata
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_bharata }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_bharata }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_bharata }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_bharata }
+		}
+	}
+
+	option = {
+		name = blood_of_david
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_david }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_david }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_david }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_david }
+		}
+	}
+
+	option = {
+		name = hannonid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_hannonid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_hannonid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_hannonid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = hannonid }
+		}
+	}
+
+	option = {
+		name = blood_of_obodid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_obodid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_obodid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_obodid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_obodid }
+		}
+	}
+
+	option = {
+		name = blood_of_pharnavazid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_pharnavazid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_pharnavazid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_pharnavazid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_pharnavazid }
+		}
+	}
+
+	option = {
+		name = blood_of_shaushtatar
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_shaushtatar }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_shaushtatar }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_shaushtatar }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_shaushtatar }
+		}
+	}
+
+	option = {
+		name = blood_of_forcos
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_forcos }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_forcos }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_forcos }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_forcos }
+		}
+	}
+
+	option = {
+		name = blood_of_pandava
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_pandava }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_pandava }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_pandava }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_pandava }
+		}
+	}
+
+	option = {
+		name = blood_of_arhan
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_arhan }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_arhan }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_arhan }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_arhan }
+		}
+	}
+
+	option = {
+		name = arganthonios
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_arganthonios }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_arganthonios }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_arganthonios }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = arganthonios }
+		}
+	}
+
+	option = {
+		name = antenorid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_antenorid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_antenorid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_antenorid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = antenorid }
+		}
+	}
+
+	option = {
+		name = blood_of_midas
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_midas }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_midas }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_midas }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_midas }
+		}
+	}
+
+	option = {
+		name = saba
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_saba }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_saba }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_saba }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = saba }
+		}
+	}
+
+	option = {
+		name = ateas
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_ateas }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_ateas }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_ateas }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = ateas }
+		}
+	}
+
+	option = {
+		name = eurypontid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_eurypontid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_eurypontid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_eurypontid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = eurypontid }
+		}
+	}
+
+	option = {
+		name = blood_of_teres
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_teres }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_teres }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_teres }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_teres }
+		}
+	}
+
+	option = {
+		name = teucer
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_teucer }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_teucer }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_teucer }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = teucer }
+		}
+	}
+
+	option = {
+		name = blood_of_pylaemenes
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_pylaemenes }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_pylaemenes }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_pylaemenes }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_pylaemenes }
+		}
+	}
+
+	option = {
+		name = blood_of_albion_kings
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_albion_kings }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_albion_kings }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_albion_kings }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_albion_kings }
+		}
+	}
+
+	option = {
+		name = blood_of_germanic_kings
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_blood_of_germanic_kings }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_blood_of_germanic_kings }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_blood_of_germanic_kings }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = blood_of_germanic_kings }
+		}
+	}
+
+	option = {
+		name = balbid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_balbid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_balbid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_balbid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = balbid }
+		}
+	}
+
+	option = {
+		name = hecatomnid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_hecatomnid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_hecatomnid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_hecatomnid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = hecatomnid }
+		}
+	}
+
+	option = {
+		name = oxyartid
+		trigger = {
+			scope:mlds_man = { has_variable = mlds_offer_oxyartid }
+		}
+		if = {
+			limit = {
+				scope:mlds_man = { has_trait = mlbl_first_oxyartid }
+			}
+			custom_tooltip = mlds_own_first_tt
+		}
+		else = {
+			custom_tooltip = mlds_not_first_tt
+			show_as_tooltip = {
+				scope:mlds_man = { force_add_trait = mlbl_first_oxyartid }
+			}
+		}
+		hidden_effect = {
+			mlds_claim_effect = { HOUSE = oxyartid }
+		}
+	}
+}
+
+mlds.3 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		mlds_running_trigger = yes
+	}
+
+	immediate = {
+		mlds_begin_claim_effect = yes
+	}
+}
+
+mlds.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		mlds_running_trigger = yes
+	}
+
+	immediate = {
+		mlds_save_scopes_effect = yes
+		mlds_crown_effect = yes
+		trigger_event = {
+			id = mlds.21
+			days = 1
+		}
+	}
+}
+
+mlds.5 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		mlds_running_trigger = yes
+	}
+
+	immediate = {
+		mlds_save_scopes_effect = yes
+		scope:mlds_king = { save_scope_as = mlds_rebel }
+		mlds_crown_effect = yes
+		mlds_start_civil_war_effect = { WON = mlds.22 }
+	}
+}
+
+mlds.6 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		exists = scope:mlds_rebel
+	}
+
+	immediate = {
+		set_variable = {
+			name = mlds_support
+			value = 70
+		}
+		mlds_start_civil_war_effect = { WON = mlds.31 }
+		set_variable = mlds_old_war
+	}
+}
+
+mlds.91 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		mlds_running_trigger = yes
+	}
+
+	immediate = {
+		set_variable = {
+			name = mlds_support
+			value = 80
+		}
+		trigger_event = { id = mlds.20 }
+	}
+}
+
+mlds.92 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		mlds_running_trigger = yes
+	}
+
+	immediate = {
+		set_variable = {
+			name = mlds_support
+			value = 60
+		}
+		trigger_event = { id = mlds.20 }
+	}
+}
+
+mlds.7 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		mlds_running_trigger = yes
+		mlds_claim_alive_trigger = yes
+	}
+
+	immediate = {
+		mlds_save_scopes_effect = yes
+		if = {
+			# He is the king: by our choice of heir or by blood.
+			limit = { scope:mlds_man = { is_ruler = yes } }
+			scope:mlds_man = { mlds_take_blood_effect = yes }
+			remove_variable = mlds_contender
+			trigger_event = { id = mlds.21 }
+		}
+		else_if = {
+			# Our heir was passed over: he takes the crown we promised him.
+			limit = { has_variable = mlds_heir }
+			mlds_crown_effect = yes
+			trigger_event = {
+				id = mlds.21
+				days = 1
+			}
+		}
+		else = {
+			# The king is dead: the throne is decided now.
+			change_variable = {
+				name = mlds_support
+				add = 10
+			}
+			mlds_clamp_support_effect = yes
+			mlds_next_step_effect = { STEP = 3 }
+			trigger_event = {
+				id = mlds.20
+				days = 5
+			}
+		}
+	}
+}
+
+mlds.10 = {
+	type = country_event
+	title = mlds.10.t
+	desc = mlds.10.desc
+	picture = religious_rite
+
+	left_portrait = scope:mlds_man
+	right_portrait = scope:mlds_king
+
+	trigger = {
+		mlds_running_trigger = yes
+		mlds_claim_alive_trigger = yes
+	}
+
+	immediate = {
+		mlds_save_scopes_effect = yes
+	}
+
+	option = {
+		name = mlds.10.a
+		trigger = {
+			treasury >= mlds_cost_big_svalue
+		}
+		add_treasury = {
+			value = mlds_cost_big_svalue
+			multiply = -1
+		}
+		mlds_up_effect = { AMOUNT = 20 }
+		mlds_next_step_effect = { STEP = 1 }
+	}
+
+	option = {
+		name = mlds.10.b
+		trigger = {
+			political_influence >= 40
+		}
+		add_political_influence = -40
+		mlds_up_effect = { AMOUNT = 15 }
+		mlds_next_step_effect = { STEP = 1 }
+	}
+
+	option = {
+		name = mlds.10.c
+		custom_tooltip = mlds_rumour_tt
+		hidden_effect = {
+			random_list = {
+				60 = { mlds_up_effect = { AMOUNT = 20 } }
+				40 = { mlds_down_effect = { AMOUNT = 15 } }
+			}
+		}
+		mlds_next_step_effect = { STEP = 1 }
+	}
+}
+
+mlds.11 = {
+	type = country_event
+	title = mlds.11.t
+	desc = mlds.11.desc
+	picture = greek_political_discussion
+
+	left_portrait = scope:mlds_man
+	right_portrait = scope:mlds_king
+
+	trigger = {
+		mlds_running_trigger = yes
+		mlds_claim_alive_trigger = yes
+	}
+
+	immediate = {
+		mlds_save_scopes_effect = yes
+	}
+
+	option = {
+		name = mlds.11.a
+		trigger = {
+			treasury >= mlds_cost_small_svalue
+		}
+		add_treasury = {
+			value = mlds_cost_small_svalue
+			multiply = -1
+		}
+		scope:mlds_man = { add_popularity = 15 }
+		mlds_up_effect = { AMOUNT = 15 }
+		mlds_next_step_effect = { STEP = 2 }
+	}
+
+	option = {
+		name = mlds.11.b
+		add_stability = -5
+		mlds_up_effect = { AMOUNT = 10 }
+		mlds_next_step_effect = { STEP = 2 }
+	}
+
+	option = {
+		name = mlds.11.prince
+		trigger = {
+			var:mlds_kind = 1
+		}
+		add_legitimacy = -10
+		mlds_up_effect = { AMOUNT = 20 }
+		mlds_next_step_effect = { STEP = 2 }
+	}
+
+	option = {
+		name = mlds.11.noble
+		trigger = {
+			var:mlds_kind = 2
+		}
+		custom_tooltip = mlds_heads_tt
+		hidden_effect = { mlds_other_heads_effect = yes }
+		mlds_up_effect = { AMOUNT = 25 }
+		mlds_next_step_effect = { STEP = 2 }
+	}
+
+	option = {
+		name = mlds.11.soldier
+		trigger = {
+			var:mlds_kind = 3
+		}
+		add_stability = -10
+		mlds_up_effect = { AMOUNT = 25 }
+		mlds_next_step_effect = { STEP = 2 }
+	}
+
+	option = {
+		name = mlds.11.foreign_son
+		trigger = {
+			var:mlds_kind = 4
+		}
+		custom_tooltip = mlds_father_gold_tt
+		add_treasury = mlds_cost_small_svalue
+		add_legitimacy = -5
+		mlds_up_effect = { AMOUNT = 20 }
+		mlds_next_step_effect = { STEP = 2 }
+	}
+
+	option = {
+		name = mlds.11.popular
+		trigger = {
+			var:mlds_kind = 5
+		}
+		add_tyranny = 5
+		mlds_up_effect = { AMOUNT = 25 }
+		mlds_next_step_effect = { STEP = 2 }
+	}
+
+	option = {
+		name = mlds.11.nobody
+		trigger = {
+			var:mlds_kind = 6
+			political_influence >= 20
+		}
+		add_political_influence = -20
+		mlds_up_effect = { AMOUNT = 20 }
+		mlds_next_step_effect = { STEP = 2 }
+	}
+}
+
+mlds.12 = {
+	type = country_event
+	title = mlds.12.t
+	desc = mlds.12.desc
+	picture = throneroom
+
+	left_portrait = scope:mlds_man
+	right_portrait = scope:mlds_king
+
+	trigger = {
+		mlds_running_trigger = yes
+		mlds_claim_alive_trigger = yes
+	}
+
+	immediate = {
+		mlds_save_scopes_effect = yes
+		hidden_effect = {
+			random_character = {
+				limit = { mlds_bride_trigger = yes }
+				save_scope_as = mlds_bride
+			}
+		}
+	}
+
+	option = {
+		name = mlds.12.a
+		trigger = {
+			exists = scope:mlds_bride
+			scope:mlds_man = {
+				is_married = no
+				is_male = yes
+			}
+		}
+		scope:mlds_man = { marry_character = scope:mlds_bride }
+		mlds_up_effect = { AMOUNT = 20 }
+		mlds_next_step_effect = { STEP = 3 }
+	}
+
+	option = {
+		name = mlds.12.b
+		trigger = {
+			political_influence >= 30
+		}
+		add_political_influence = -30
+		mlds_up_effect = { AMOUNT = 10 }
+		mlds_next_step_effect = { STEP = 3 }
+	}
+
+	option = {
+		name = mlds.12.c
+		add_stability = -10
+		custom_tooltip = mlds_defy_tt
+		hidden_effect = {
+			random_list = {
+				70 = { mlds_up_effect = { AMOUNT = 20 } }
+				30 = { mlds_down_effect = { AMOUNT = 15 } }
+			}
+		}
+		mlds_next_step_effect = { STEP = 3 }
+	}
+
+	option = {
+		name = mlds.12.d
+		add_treasury = mlds_cost_big_svalue
+		mlds_drop_effect = yes
+	}
+}
+
+mlds.20 = {
+	type = country_event
+	title = mlds.20.t
+	desc = mlds.20.desc
+	picture = successors
+
+	left_portrait = scope:mlds_man
+	right_portrait = scope:mlds_king
+
+	trigger = {
+		mlds_running_trigger = yes
+		mlds_claim_alive_trigger = yes
+	}
+
+	immediate = {
+		mlds_save_scopes_effect = yes
+	}
+
+	option = {
+		name = mlds.20.a
+		trigger = {
+			var:mlds_support >= 75
+		}
+		custom_tooltip = mlds_abdicate_tt
+		hidden_effect = {
+			trigger_event = { id = mlds.4 }
+		}
+	}
+
+	option = {
+		name = mlds.20.b
+		trigger = {
+			var:mlds_support >= 40
+			var:mlds_support < 75
+			num_of_cities >= 2
+			has_civil_war = no
+		}
+		custom_tooltip = mlds_war_tt
+		hidden_effect = {
+			trigger_event = { id = mlds.5 }
+		}
+	}
+
+	option = {
+		name = mlds.20.c
+		trigger = {
+			var:mlds_support >= 40
+		}
+		add_legitimacy = -10
+		custom_tooltip = mlds_heir_tt
+		hidden_effect = {
+			mlds_name_heir_effect = yes
+		}
+	}
+
+	option = {
+		name = mlds.20.d
+		add_stability = 5
+		mlds_drop_effect = yes
+	}
+
+	option = {
+		name = mlds.20.e
+		add_tyranny = 10
+		add_legitimacy = 5
+		custom_tooltip = mlds_chain_ends_tt
+		scope:mlds_man = {
+			death = {
+				death_reason = death_execution
+				killer = scope:mlds_king
+			}
+		}
+		hidden_effect = {
+			mlds_cleanup_effect = yes
+			mlds_start_cooldown_effect = yes
+		}
+	}
+}
+
+mlds.21 = {
+	type = country_event
+	title = mlds.21.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = mlds_kind
+					var:mlds_kind = 1
+				}
+				desc = mlds.21.desc_prince
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = mlds.21.desc
+			}
+		}
+	}
+	picture = diadochi_coronation
+
+	left_portrait = current_ruler
+
+	trigger = {
+		exists = current_ruler
+	}
+
+	option = {
+		name = mlds.21.a
+		if = {
+			limit = { NOT = { has_variable = mlds_heir } }
+			add_legitimacy = -15
+			add_stability = -5
+		}
+		mlds_new_reign_effect = yes
+	}
+}
+
+mlds.22 = {
+	type = country_event
+	title = mlds.22.t
+	desc = mlds.22.desc
+	picture = diadochi_coronation
+
+	left_portrait = current_ruler
+
+	trigger = {
+		has_variable = mlds_revolution
+		NOT = { has_variable = mlds_old_war }
+	}
+
+	option = {
+		name = mlds.22.a
+		add_legitimacy = -10
+		add_tyranny = 5
+		add_stability = 10
+		mlds_new_reign_effect = yes
+	}
+}
+
+mlds.23 = {
+	type = country_event
+	title = mlds.23.t
+	desc = mlds.23.desc
+	picture = throneroom
+
+	left_portrait = current_ruler
+
+	trigger = {
+		exists = scope:losing_side
+		scope:losing_side = { has_variable = mlds_revolution }
+	}
+
+	option = {
+		name = mlds.23.a
+		add_tyranny = 10
+		hidden_effect = {
+			mlds_cleanup_effect = yes
+			mlds_start_cooldown_effect = yes
+		}
+	}
+}
+
+mlds.30 = {
+	type = country_event
+	title = mlds.30.t
+	desc = mlds.30.desc
+	picture = revolt
+
+	left_portrait = current_ruler
+	right_portrait = scope:mlds_rebel
+
+	trigger = {
+		has_variable = mlds_comeback
+		any_character = { mlds_old_claimant_trigger = yes }
+	}
+
+	immediate = {
+		hidden_effect = {
+			ordered_character = {
+				limit = { mlds_old_claimant_trigger = yes }
+				order_by = power_base
+				check_range_bounds = no
+				save_scope_as = mlds_rebel
+			}
+			remove_variable = mlds_comeback
+		}
+	}
+
+	option = {
+		name = mlds.30.a
+		trigger = {
+			treasury >= mlds_cost_big_svalue
+		}
+		add_treasury = {
+			value = mlds_cost_big_svalue
+			multiply = -1
+		}
+		add_legitimacy = -5
+		scope:mlds_rebel = { add_loyalty = loyalty_grateful_family }
+	}
+
+	option = {
+		name = mlds.30.b
+		add_tyranny = 10
+		add_stability = -5
+		imprison = { target = scope:mlds_rebel }
+	}
+
+	option = {
+		name = mlds.30.c
+		trigger = {
+			num_of_cities >= 2
+			has_civil_war = no
+		}
+		custom_tooltip = mlds_old_war_tt
+		hidden_effect = {
+			trigger_event = { id = mlds.6 }
+		}
+	}
+}
+
+mlds.31 = {
+	type = country_event
+	title = mlds.31.t
+	desc = mlds.31.desc
+	picture = greeks_marching
+
+	left_portrait = current_ruler
+
+	trigger = {
+		has_variable = mlds_revolution
+		has_variable = mlds_old_war
+	}
+
+	option = {
+		name = mlds.31.a
+		add_legitimacy = 20
+		add_stability = 10
+		hidden_effect = {
+			mlds_cleanup_effect = yes
+		}
+	}
+}
+
+mlds.90 = {
+	type = country_event
+	title = mlds.90.t
+	desc = mlds.90.desc
+	picture = successors
+
+	left_portrait = current_ruler
+
+	trigger = {
+		mlds_running_trigger = yes
+	}
+
+	option = {
+		name = mlds.90.a
+		custom_tooltip = mlds_chain_ends_tt
+		hidden_effect = {
+			mlds_cleanup_effect = yes
+			mlds_start_cooldown_effect = yes
+		}
+	}
+}

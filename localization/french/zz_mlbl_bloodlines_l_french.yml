@@ -1,11 +1,17 @@
 ﻿l_french:
- # One House (MLBL) and Too Few Brides (MLBR), v1.28
+ # Bloodlines (MLBL) and Too Few Brides (MLBR), v1.29
  mlbl.1.t:0 "Une lignée oubliée"
  mlbl.1.desc:0 "La semaine dernière encore, [SCOPE.sChar('mlbl_claimant').GetName] n'était personne. Puis un vieux serviteur a produit un sceau, une liasse de lettres et un arbre généalogique, et toute la ville en parle. On dit qu'il porte la lignée suivante, que tout le monde croyait éteinte : #Y [SCOPE.sChar('mlbl_claimant').Custom('mlbl_house_name')]#!."
  mlbl.1.a:0 "Ce sang est authentique. Qu'on le fasse savoir."
  mlbl.1.b:0 "Encore un faussaire avec une bague. Renvoyez-le."
- mlbl_accept_tt:0 "Ses enfants pourront hériter de la lignée."
+ mlbl_accept_tt:0 "Elle devient sa première lignée, et ses enfants peuvent en hériter."
  mlbl_refuse_tt:0 "La lignée reste perdue. Quelqu'un d'autre pourra la revendiquer après #Y 15#! ans."
+ mlbl.2.t:0 "Un bâtard de haut lignage"
+ mlbl.2.desc:0 "Un jeune homme nommé [SCOPE.sChar('mlbl_bastard').GetName] s'est présenté à notre cour avec une lettre de sa mère. Elle écrit que son père est [SCOPE.sChar('mlbl_father').GetName] ([SCOPE.sCountry('mlbl_father_country').GetName]), qui a payé ses études sans jamais prononcer son nom en public. Ceux de nos invités qui connaissent le père disent que la ressemblance saute aux yeux. Si c'est vrai, il porte cette lignée : #Y [SCOPE.sChar('mlbl_bastard').Custom('mlbl_house_name')]#!."
+ mlbl.2.a:0 "Le sang d'un père suffit. Qu'il reste."
+ mlbl.2.b:0 "Nous n'avons que faire des erreurs d'un autre."
+ mlbl_bastard_stay_tt:0 "[SCOPE.sChar('mlbl_bastard').GetName] reste comme #Y personnage mineur#!. C'est sa première lignée : elle agit pleinement, et ses enfants en héritent."
+ mlbl_bastard_leave_tt:0 "Il s'en va et l'on n'entend plus parler de lui. Un autre bâtard pourra venir après #Y 5#! ans."
  mlbr.1.t:0 "Trop peu d'épouses"
  mlbr.1.desc:0 "Les marieuses sont à court de noms. Au moins cinq hommes adultes de notre pays sont célibataires, et il ne reste presque aucune femme célibataire de moins de 26 ans. Si rien n'est fait, certaines de nos maisons s'éteindront avec les hommes qui en portent aujourd'hui le nom."
  mlbr.1.a:0 "Accueillons des familles de l'étranger."

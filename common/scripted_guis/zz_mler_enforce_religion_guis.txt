@@ -16,6 +16,7 @@ mler_enforce_religion = {
 	}
 
 	is_shown = {
+		exists = scope:target # no country open in the diplomacy window: stop here, or it logs errors every frame
 		scope:target = {
 			is_subject_of = root
 			OR = {

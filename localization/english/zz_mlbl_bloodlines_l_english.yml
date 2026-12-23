@@ -1,11 +1,17 @@
 ﻿l_english:
- # One House (MLBL) and Too Few Brides (MLBR), v1.28
+ # Bloodlines (MLBL) and Too Few Brides (MLBR), v1.29
  mlbl.1.t:0 "A Forgotten Bloodline"
  mlbl.1.desc:0 "Until last week [SCOPE.sChar('mlbl_claimant').GetName] was nobody in particular. Then an old servant produced a seal ring, a bundle of letters and a family tree, and now the whole city is talking about it. They say he carries the #Y [SCOPE.sChar('mlbl_claimant').Custom('mlbl_house_name')]#!, a line everyone believed had died out."
  mlbl.1.a:0 "The blood is true. Let it be known."
  mlbl.1.b:0 "Another forger with a ring. Send him away."
- mlbl_accept_tt:0 "His children can inherit the bloodline."
+ mlbl_accept_tt:0 "It becomes his first bloodline, and his children can inherit it."
  mlbl_refuse_tt:0 "The bloodline stays lost. Somebody else may claim it after #Y 15#! years."
+ mlbl.2.t:0 "A Bastard of Great Blood"
+ mlbl.2.desc:0 "A young man named [SCOPE.sChar('mlbl_bastard').GetName] has come to our court with a letter from his mother. She writes that his father is [SCOPE.sChar('mlbl_father').GetName] of [SCOPE.sCountry('mlbl_father_country').GetName], who paid for his schooling and never once said his name in public. Our guests who know the father say the likeness is hard to miss. If it is true, he carries the #Y [SCOPE.sChar('mlbl_bastard').Custom('mlbl_house_name')]#!."
+ mlbl.2.a:0 "A father's blood is blood enough. He may stay."
+ mlbl.2.b:0 "We have no use for another man's mistakes."
+ mlbl_bastard_stay_tt:0 "[SCOPE.sChar('mlbl_bastard').GetName] stays as a #Y minor character#!. This is his first bloodline, so it works in full, and his children inherit it."
+ mlbl_bastard_leave_tt:0 "He leaves and is not heard of again. Another bastard may come after #Y 5#! years."
  mlbr.1.t:0 "Too Few Brides"
  mlbr.1.desc:0 "The matchmakers have run out of names. At least five grown men in our country are unmarried, and there is hardly a single woman under 26 left for them. If nothing is done, some of our houses will end with the men who carry their names today."
  mlbr.1.a:0 "Welcome families from abroad."

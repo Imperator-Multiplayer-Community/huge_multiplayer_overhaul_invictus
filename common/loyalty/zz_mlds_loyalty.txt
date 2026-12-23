@@ -1,0 +1,13 @@
+﻿# Another Blood (MLDS), v1.30 - loyalty.
+mlds_loyalty_fallen_house = {
+	value = -30
+	yearly_decay = 2
+}
+mlds_loyalty_passed_over = {
+	value = -15
+	yearly_decay = 3
+}
+mlds_loyalty_abandoned = {
+	value = -25
+	yearly_decay = 3
+}

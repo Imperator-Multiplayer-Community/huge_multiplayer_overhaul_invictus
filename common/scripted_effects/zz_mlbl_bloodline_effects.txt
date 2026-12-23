@@ -1,744 +1,1628 @@
-﻿# One House (MLBL), v1.28 - effects.
-# Invictus gives a child every bloodline of both parents, so rulers piled up as many as 16.
-# Here a child gets one house: the father's or, if the father has none, the mother's.
-# A parent with several bloodlines passes on one of them at random.
+﻿# Bloodlines (MLBL), v1.29 - effects.
+# A child gets every bloodline of both parents, as in Invictus, but only his first one works in
+# full: each bloodline trait holds a tenth of the bonuses and mlbl_first_<bloodline> the rest.
+# The first bloodline is the father's first or, if the father has none, the mother's. It never
+# changes, so a bloodline won later (missions, decisions) always counts as an extra one.
 
 # These two override Invictus (common/scripted_effects/00_bloodlines_inheritance_inv.txt).
-# The first runs the day after every birth, the second at game start and once a decade.
+# The first runs the day after every birth, the second (country scope) at game start and once
+# a decade.
 bloodline_on_born_effect = {
-	mlbl_inherit_one_house_effect = yes
-	mlbl_mission_houses_effect = yes
+	mlbl_inherit_houses_effect = yes
 	if = {
 		limit = { mlbl_has_house_trigger = yes }
+		mlbl_set_first_house_effect = yes
 		mlbl_note_houses_effect = yes
 	}
 }
 
 bloodline_setup_effect = {
 	every_character = {
-		mlbl_inherit_one_house_effect = yes
-		mlbl_mission_houses_effect = yes
-		if = {
-			limit = { mlbl_has_house_trigger = yes }
-			mlbl_note_houses_effect = yes
+		mlbl_inherit_houses_effect = yes
+	}
+	every_character = {
+		limit = { mlbl_has_house_trigger = yes }
+		mlbl_set_first_house_effect = yes
+		mlbl_note_houses_effect = yes
+	}
+}
+
+# Character scope. Every bloodline of both parents.
+mlbl_inherit_houses_effect = {
+	if = {
+		limit = {
+			exists = father
+			father = { mlbl_has_house_trigger = yes }
+		}
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = achaemenid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = aeacidae }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = agathocles }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = agiad }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = alcimachid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = antigonids }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = antipatrid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = argeads }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = arsaces }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = atropates }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = barca }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = brennus }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = claudii }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = cornelii }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = demosthenid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = diodotus }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = fabii }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = illyrius }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = lagids }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = maurya }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = mithridates }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = orontid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = seleucids }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = sophytid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = spartocid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = superbus }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = vercingetorix }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = zadok }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = aeetes }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_aratus }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = attalid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = battiad }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = chera }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = chola }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = dido }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = eumenid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = kalinga }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = magas }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = ariovistid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_menander }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = magonid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = pandya }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = pharnabazid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_porus }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_vijaya }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_zipoetes }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_aretid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_bharata }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_david }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = hannonid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_obodid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_pharnavazid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_shaushtatar }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_forcos }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_pandava }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_arhan }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = arganthonios }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = antenorid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_midas }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = saba }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = ateas }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = eurypontid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_teres }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = teucer }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_pylaemenes }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_albion_kings }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = blood_of_germanic_kings }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = balbid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = hecatomnid }
+		mlbl_inherit_house_effect = { PARENT = father HOUSE = oxyartid }
+	}
+	if = {
+		limit = {
+			exists = mother
+			mother = { mlbl_has_house_trigger = yes }
+		}
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = achaemenid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = aeacidae }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = agathocles }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = agiad }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = alcimachid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = antigonids }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = antipatrid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = argeads }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = arsaces }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = atropates }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = barca }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = brennus }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = claudii }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = cornelii }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = demosthenid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = diodotus }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = fabii }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = illyrius }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = lagids }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = maurya }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = mithridates }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = orontid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = seleucids }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = sophytid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = spartocid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = superbus }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = vercingetorix }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = zadok }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = aeetes }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_aratus }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = attalid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = battiad }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = chera }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = chola }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = dido }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = eumenid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = kalinga }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = magas }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = ariovistid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_menander }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = magonid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = pandya }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = pharnabazid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_porus }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_vijaya }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_zipoetes }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_aretid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_bharata }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_david }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = hannonid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_obodid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_pharnavazid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_shaushtatar }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_forcos }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_pandava }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_arhan }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = arganthonios }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = antenorid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_midas }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = saba }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = ateas }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = eurypontid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_teres }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = teucer }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_pylaemenes }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_albion_kings }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = blood_of_germanic_kings }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = balbid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = hecatomnid }
+		mlbl_inherit_house_effect = { PARENT = mother HOUSE = oxyartid }
+	}
+}
+
+mlbl_inherit_house_effect = {
+	if = {
+		limit = {
+			NOT = { has_trait = $HOUSE$ }
+			$PARENT$ = { has_trait = $HOUSE$ }
+		}
+		force_add_trait = $HOUSE$
+	}
+}
+
+# Character scope, for somebody with a bloodline. Picks the first one, once in a lifetime:
+# the father's first, else any of the father's (he died before v1.29), else the same for the
+# mother, else any of his own. Always in the same order, so that brothers match.
+mlbl_set_first_house_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = mlbl_first }
+			exists = father
+			father = { mlbl_has_house_trigger = yes }
+		}
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_achaemenid HOUSE = achaemenid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_aeacidae HOUSE = aeacidae }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_agathocles HOUSE = agathocles }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_agiad HOUSE = agiad }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_alcimachid HOUSE = alcimachid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_antigonids HOUSE = antigonids }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_antipatrid HOUSE = antipatrid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_argeads HOUSE = argeads }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_arsaces HOUSE = arsaces }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_atropates HOUSE = atropates }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_barca HOUSE = barca }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_brennus HOUSE = brennus }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_claudii HOUSE = claudii }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_cornelii HOUSE = cornelii }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_demosthenid HOUSE = demosthenid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_diodotus HOUSE = diodotus }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_fabii HOUSE = fabii }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_illyrius HOUSE = illyrius }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_lagids HOUSE = lagids }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_maurya HOUSE = maurya }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_mithridates HOUSE = mithridates }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_orontid HOUSE = orontid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_seleucids HOUSE = seleucids }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_sophytid HOUSE = sophytid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_spartocid HOUSE = spartocid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_superbus HOUSE = superbus }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_vercingetorix HOUSE = vercingetorix }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_zadok HOUSE = zadok }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_aeetes HOUSE = aeetes }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_aratus HOUSE = blood_of_aratus }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_attalid HOUSE = attalid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_battiad HOUSE = battiad }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_chera HOUSE = chera }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_chola HOUSE = chola }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_dido HOUSE = dido }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_eumenid HOUSE = eumenid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_kalinga HOUSE = kalinga }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_magas HOUSE = magas }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_ariovistid HOUSE = ariovistid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_menander HOUSE = blood_of_menander }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_magonid HOUSE = magonid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_pandya HOUSE = pandya }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_pharnabazid HOUSE = pharnabazid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_porus HOUSE = blood_of_porus }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_vijaya HOUSE = blood_of_vijaya }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_zipoetes HOUSE = blood_of_zipoetes }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_aretid HOUSE = blood_of_aretid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_bharata HOUSE = blood_of_bharata }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_david HOUSE = blood_of_david }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_hannonid HOUSE = hannonid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_obodid HOUSE = blood_of_obodid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_pharnavazid HOUSE = blood_of_pharnavazid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_shaushtatar HOUSE = blood_of_shaushtatar }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_forcos HOUSE = blood_of_forcos }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_pandava HOUSE = blood_of_pandava }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_arhan HOUSE = blood_of_arhan }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_arganthonios HOUSE = arganthonios }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_antenorid HOUSE = antenorid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_midas HOUSE = blood_of_midas }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_saba HOUSE = saba }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_ateas HOUSE = ateas }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_eurypontid HOUSE = eurypontid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_teres HOUSE = blood_of_teres }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_teucer HOUSE = teucer }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_pylaemenes HOUSE = blood_of_pylaemenes }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_albion_kings HOUSE = blood_of_albion_kings }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_blood_of_germanic_kings HOUSE = blood_of_germanic_kings }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_balbid HOUSE = balbid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_hecatomnid HOUSE = hecatomnid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mlbl_first_oxyartid HOUSE = oxyartid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = achaemenid HOUSE = achaemenid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = aeacidae HOUSE = aeacidae }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = agathocles HOUSE = agathocles }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = agiad HOUSE = agiad }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = alcimachid HOUSE = alcimachid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = antigonids HOUSE = antigonids }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = antipatrid HOUSE = antipatrid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = argeads HOUSE = argeads }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = arsaces HOUSE = arsaces }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = atropates HOUSE = atropates }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = barca HOUSE = barca }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = brennus HOUSE = brennus }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = claudii HOUSE = claudii }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = cornelii HOUSE = cornelii }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = demosthenid HOUSE = demosthenid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = diodotus HOUSE = diodotus }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = fabii HOUSE = fabii }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = illyrius HOUSE = illyrius }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = lagids HOUSE = lagids }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = maurya HOUSE = maurya }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = mithridates HOUSE = mithridates }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = orontid HOUSE = orontid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = seleucids HOUSE = seleucids }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = sophytid HOUSE = sophytid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = spartocid HOUSE = spartocid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = superbus HOUSE = superbus }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = vercingetorix HOUSE = vercingetorix }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = zadok HOUSE = zadok }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = aeetes HOUSE = aeetes }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_aratus HOUSE = blood_of_aratus }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = attalid HOUSE = attalid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = battiad HOUSE = battiad }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = chera HOUSE = chera }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = chola HOUSE = chola }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = dido HOUSE = dido }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = eumenid HOUSE = eumenid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = kalinga HOUSE = kalinga }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = magas HOUSE = magas }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = ariovistid HOUSE = ariovistid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_menander HOUSE = blood_of_menander }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = magonid HOUSE = magonid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = pandya HOUSE = pandya }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = pharnabazid HOUSE = pharnabazid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_porus HOUSE = blood_of_porus }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_vijaya HOUSE = blood_of_vijaya }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_zipoetes HOUSE = blood_of_zipoetes }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_aretid HOUSE = blood_of_aretid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_bharata HOUSE = blood_of_bharata }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_david HOUSE = blood_of_david }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = hannonid HOUSE = hannonid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_obodid HOUSE = blood_of_obodid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_pharnavazid HOUSE = blood_of_pharnavazid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_shaushtatar HOUSE = blood_of_shaushtatar }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_forcos HOUSE = blood_of_forcos }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_pandava HOUSE = blood_of_pandava }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_arhan HOUSE = blood_of_arhan }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = arganthonios HOUSE = arganthonios }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = antenorid HOUSE = antenorid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_midas HOUSE = blood_of_midas }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = saba HOUSE = saba }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = ateas HOUSE = ateas }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = eurypontid HOUSE = eurypontid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_teres HOUSE = blood_of_teres }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = teucer HOUSE = teucer }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_pylaemenes HOUSE = blood_of_pylaemenes }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_albion_kings HOUSE = blood_of_albion_kings }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = blood_of_germanic_kings HOUSE = blood_of_germanic_kings }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = balbid HOUSE = balbid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = hecatomnid HOUSE = hecatomnid }
+		mlbl_first_from_parent_effect = { PARENT = father TRAIT = oxyartid HOUSE = oxyartid }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = mlbl_first }
+			exists = mother
+			mother = { mlbl_has_house_trigger = yes }
+		}
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_achaemenid HOUSE = achaemenid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_aeacidae HOUSE = aeacidae }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_agathocles HOUSE = agathocles }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_agiad HOUSE = agiad }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_alcimachid HOUSE = alcimachid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_antigonids HOUSE = antigonids }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_antipatrid HOUSE = antipatrid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_argeads HOUSE = argeads }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_arsaces HOUSE = arsaces }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_atropates HOUSE = atropates }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_barca HOUSE = barca }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_brennus HOUSE = brennus }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_claudii HOUSE = claudii }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_cornelii HOUSE = cornelii }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_demosthenid HOUSE = demosthenid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_diodotus HOUSE = diodotus }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_fabii HOUSE = fabii }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_illyrius HOUSE = illyrius }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_lagids HOUSE = lagids }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_maurya HOUSE = maurya }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_mithridates HOUSE = mithridates }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_orontid HOUSE = orontid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_seleucids HOUSE = seleucids }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_sophytid HOUSE = sophytid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_spartocid HOUSE = spartocid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_superbus HOUSE = superbus }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_vercingetorix HOUSE = vercingetorix }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_zadok HOUSE = zadok }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_aeetes HOUSE = aeetes }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_aratus HOUSE = blood_of_aratus }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_attalid HOUSE = attalid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_battiad HOUSE = battiad }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_chera HOUSE = chera }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_chola HOUSE = chola }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_dido HOUSE = dido }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_eumenid HOUSE = eumenid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_kalinga HOUSE = kalinga }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_magas HOUSE = magas }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_ariovistid HOUSE = ariovistid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_menander HOUSE = blood_of_menander }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_magonid HOUSE = magonid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_pandya HOUSE = pandya }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_pharnabazid HOUSE = pharnabazid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_porus HOUSE = blood_of_porus }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_vijaya HOUSE = blood_of_vijaya }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_zipoetes HOUSE = blood_of_zipoetes }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_aretid HOUSE = blood_of_aretid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_bharata HOUSE = blood_of_bharata }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_david HOUSE = blood_of_david }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_hannonid HOUSE = hannonid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_obodid HOUSE = blood_of_obodid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_pharnavazid HOUSE = blood_of_pharnavazid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_shaushtatar HOUSE = blood_of_shaushtatar }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_forcos HOUSE = blood_of_forcos }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_pandava HOUSE = blood_of_pandava }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_arhan HOUSE = blood_of_arhan }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_arganthonios HOUSE = arganthonios }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_antenorid HOUSE = antenorid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_midas HOUSE = blood_of_midas }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_saba HOUSE = saba }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_ateas HOUSE = ateas }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_eurypontid HOUSE = eurypontid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_teres HOUSE = blood_of_teres }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_teucer HOUSE = teucer }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_pylaemenes HOUSE = blood_of_pylaemenes }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_albion_kings HOUSE = blood_of_albion_kings }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_blood_of_germanic_kings HOUSE = blood_of_germanic_kings }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_balbid HOUSE = balbid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_hecatomnid HOUSE = hecatomnid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mlbl_first_oxyartid HOUSE = oxyartid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = achaemenid HOUSE = achaemenid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = aeacidae HOUSE = aeacidae }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = agathocles HOUSE = agathocles }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = agiad HOUSE = agiad }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = alcimachid HOUSE = alcimachid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = antigonids HOUSE = antigonids }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = antipatrid HOUSE = antipatrid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = argeads HOUSE = argeads }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = arsaces HOUSE = arsaces }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = atropates HOUSE = atropates }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = barca HOUSE = barca }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = brennus HOUSE = brennus }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = claudii HOUSE = claudii }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = cornelii HOUSE = cornelii }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = demosthenid HOUSE = demosthenid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = diodotus HOUSE = diodotus }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = fabii HOUSE = fabii }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = illyrius HOUSE = illyrius }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = lagids HOUSE = lagids }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = maurya HOUSE = maurya }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = mithridates HOUSE = mithridates }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = orontid HOUSE = orontid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = seleucids HOUSE = seleucids }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = sophytid HOUSE = sophytid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = spartocid HOUSE = spartocid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = superbus HOUSE = superbus }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = vercingetorix HOUSE = vercingetorix }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = zadok HOUSE = zadok }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = aeetes HOUSE = aeetes }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_aratus HOUSE = blood_of_aratus }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = attalid HOUSE = attalid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = battiad HOUSE = battiad }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = chera HOUSE = chera }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = chola HOUSE = chola }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = dido HOUSE = dido }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = eumenid HOUSE = eumenid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = kalinga HOUSE = kalinga }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = magas HOUSE = magas }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = ariovistid HOUSE = ariovistid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_menander HOUSE = blood_of_menander }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = magonid HOUSE = magonid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = pandya HOUSE = pandya }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = pharnabazid HOUSE = pharnabazid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_porus HOUSE = blood_of_porus }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_vijaya HOUSE = blood_of_vijaya }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_zipoetes HOUSE = blood_of_zipoetes }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_aretid HOUSE = blood_of_aretid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_bharata HOUSE = blood_of_bharata }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_david HOUSE = blood_of_david }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = hannonid HOUSE = hannonid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_obodid HOUSE = blood_of_obodid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_pharnavazid HOUSE = blood_of_pharnavazid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_shaushtatar HOUSE = blood_of_shaushtatar }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_forcos HOUSE = blood_of_forcos }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_pandava HOUSE = blood_of_pandava }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_arhan HOUSE = blood_of_arhan }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = arganthonios HOUSE = arganthonios }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = antenorid HOUSE = antenorid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_midas HOUSE = blood_of_midas }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = saba HOUSE = saba }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = ateas HOUSE = ateas }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = eurypontid HOUSE = eurypontid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_teres HOUSE = blood_of_teres }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = teucer HOUSE = teucer }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_pylaemenes HOUSE = blood_of_pylaemenes }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_albion_kings HOUSE = blood_of_albion_kings }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = blood_of_germanic_kings HOUSE = blood_of_germanic_kings }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = balbid HOUSE = balbid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = hecatomnid HOUSE = hecatomnid }
+		mlbl_first_from_parent_effect = { PARENT = mother TRAIT = oxyartid HOUSE = oxyartid }
+	}
+	if = {
+		limit = { NOT = { has_variable = mlbl_first } }
+		mlbl_first_own_effect = { HOUSE = achaemenid }
+		mlbl_first_own_effect = { HOUSE = aeacidae }
+		mlbl_first_own_effect = { HOUSE = agathocles }
+		mlbl_first_own_effect = { HOUSE = agiad }
+		mlbl_first_own_effect = { HOUSE = alcimachid }
+		mlbl_first_own_effect = { HOUSE = antigonids }
+		mlbl_first_own_effect = { HOUSE = antipatrid }
+		mlbl_first_own_effect = { HOUSE = argeads }
+		mlbl_first_own_effect = { HOUSE = arsaces }
+		mlbl_first_own_effect = { HOUSE = atropates }
+		mlbl_first_own_effect = { HOUSE = barca }
+		mlbl_first_own_effect = { HOUSE = brennus }
+		mlbl_first_own_effect = { HOUSE = claudii }
+		mlbl_first_own_effect = { HOUSE = cornelii }
+		mlbl_first_own_effect = { HOUSE = demosthenid }
+		mlbl_first_own_effect = { HOUSE = diodotus }
+		mlbl_first_own_effect = { HOUSE = fabii }
+		mlbl_first_own_effect = { HOUSE = illyrius }
+		mlbl_first_own_effect = { HOUSE = lagids }
+		mlbl_first_own_effect = { HOUSE = maurya }
+		mlbl_first_own_effect = { HOUSE = mithridates }
+		mlbl_first_own_effect = { HOUSE = orontid }
+		mlbl_first_own_effect = { HOUSE = seleucids }
+		mlbl_first_own_effect = { HOUSE = sophytid }
+		mlbl_first_own_effect = { HOUSE = spartocid }
+		mlbl_first_own_effect = { HOUSE = superbus }
+		mlbl_first_own_effect = { HOUSE = vercingetorix }
+		mlbl_first_own_effect = { HOUSE = zadok }
+		mlbl_first_own_effect = { HOUSE = aeetes }
+		mlbl_first_own_effect = { HOUSE = blood_of_aratus }
+		mlbl_first_own_effect = { HOUSE = attalid }
+		mlbl_first_own_effect = { HOUSE = battiad }
+		mlbl_first_own_effect = { HOUSE = chera }
+		mlbl_first_own_effect = { HOUSE = chola }
+		mlbl_first_own_effect = { HOUSE = dido }
+		mlbl_first_own_effect = { HOUSE = eumenid }
+		mlbl_first_own_effect = { HOUSE = kalinga }
+		mlbl_first_own_effect = { HOUSE = magas }
+		mlbl_first_own_effect = { HOUSE = ariovistid }
+		mlbl_first_own_effect = { HOUSE = blood_of_menander }
+		mlbl_first_own_effect = { HOUSE = magonid }
+		mlbl_first_own_effect = { HOUSE = pandya }
+		mlbl_first_own_effect = { HOUSE = pharnabazid }
+		mlbl_first_own_effect = { HOUSE = blood_of_porus }
+		mlbl_first_own_effect = { HOUSE = blood_of_vijaya }
+		mlbl_first_own_effect = { HOUSE = blood_of_zipoetes }
+		mlbl_first_own_effect = { HOUSE = blood_of_aretid }
+		mlbl_first_own_effect = { HOUSE = blood_of_bharata }
+		mlbl_first_own_effect = { HOUSE = blood_of_david }
+		mlbl_first_own_effect = { HOUSE = hannonid }
+		mlbl_first_own_effect = { HOUSE = blood_of_obodid }
+		mlbl_first_own_effect = { HOUSE = blood_of_pharnavazid }
+		mlbl_first_own_effect = { HOUSE = blood_of_shaushtatar }
+		mlbl_first_own_effect = { HOUSE = blood_of_forcos }
+		mlbl_first_own_effect = { HOUSE = blood_of_pandava }
+		mlbl_first_own_effect = { HOUSE = blood_of_arhan }
+		mlbl_first_own_effect = { HOUSE = arganthonios }
+		mlbl_first_own_effect = { HOUSE = antenorid }
+		mlbl_first_own_effect = { HOUSE = blood_of_midas }
+		mlbl_first_own_effect = { HOUSE = saba }
+		mlbl_first_own_effect = { HOUSE = ateas }
+		mlbl_first_own_effect = { HOUSE = eurypontid }
+		mlbl_first_own_effect = { HOUSE = blood_of_teres }
+		mlbl_first_own_effect = { HOUSE = teucer }
+		mlbl_first_own_effect = { HOUSE = blood_of_pylaemenes }
+		mlbl_first_own_effect = { HOUSE = blood_of_albion_kings }
+		mlbl_first_own_effect = { HOUSE = blood_of_germanic_kings }
+		mlbl_first_own_effect = { HOUSE = balbid }
+		mlbl_first_own_effect = { HOUSE = hecatomnid }
+		mlbl_first_own_effect = { HOUSE = oxyartid }
+	}
+}
+
+mlbl_first_from_parent_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = mlbl_first }
+			has_trait = $HOUSE$
+			$PARENT$ = { has_trait = $TRAIT$ }
+		}
+		mlbl_make_first_effect = { HOUSE = $HOUSE$ }
+	}
+}
+
+mlbl_first_own_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = mlbl_first }
+			has_trait = $HOUSE$
+		}
+		mlbl_make_first_effect = { HOUSE = $HOUSE$ }
+	}
+}
+
+mlbl_make_first_effect = {
+	set_variable = mlbl_first
+	force_add_trait = mlbl_first_$HOUSE$
+}
+
+# Country scope. A grown bastard of a bloodline we do not have yet, whose father is alive
+# somewhere in the world, arrives at a player's court. Every such bloodline has the same chance.
+mlbl_bastard_arrives_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = achaemenid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = achaemenid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = achaemenid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = aeacidae }
+				}
+				any_country = {
+					any_character = {
+						has_trait = aeacidae
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = aeacidae }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = agathocles }
+				}
+				any_country = {
+					any_character = {
+						has_trait = agathocles
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = agathocles }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = agiad }
+				}
+				any_country = {
+					any_character = {
+						has_trait = agiad
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = agiad }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = alcimachid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = alcimachid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = alcimachid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = antigonids }
+				}
+				any_country = {
+					any_character = {
+						has_trait = antigonids
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = antigonids }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = antipatrid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = antipatrid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = antipatrid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = argeads }
+				}
+				any_country = {
+					any_character = {
+						has_trait = argeads
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = argeads }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = arsaces }
+				}
+				any_country = {
+					any_character = {
+						has_trait = arsaces
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = arsaces }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = atropates }
+				}
+				any_country = {
+					any_character = {
+						has_trait = atropates
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = atropates }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = barca }
+				}
+				any_country = {
+					any_character = {
+						has_trait = barca
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = barca }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = brennus }
+				}
+				any_country = {
+					any_character = {
+						has_trait = brennus
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = brennus }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = claudii }
+				}
+				any_country = {
+					any_character = {
+						has_trait = claudii
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = claudii }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = cornelii }
+				}
+				any_country = {
+					any_character = {
+						has_trait = cornelii
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = cornelii }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = demosthenid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = demosthenid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = demosthenid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = diodotus }
+				}
+				any_country = {
+					any_character = {
+						has_trait = diodotus
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = diodotus }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = fabii }
+				}
+				any_country = {
+					any_character = {
+						has_trait = fabii
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = fabii }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = illyrius }
+				}
+				any_country = {
+					any_character = {
+						has_trait = illyrius
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = illyrius }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = lagids }
+				}
+				any_country = {
+					any_character = {
+						has_trait = lagids
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = lagids }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = maurya }
+				}
+				any_country = {
+					any_character = {
+						has_trait = maurya
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = maurya }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = mithridates }
+				}
+				any_country = {
+					any_character = {
+						has_trait = mithridates
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = mithridates }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = orontid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = orontid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = orontid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = seleucids }
+				}
+				any_country = {
+					any_character = {
+						has_trait = seleucids
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = seleucids }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = sophytid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = sophytid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = sophytid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = spartocid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = spartocid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = spartocid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = superbus }
+				}
+				any_country = {
+					any_character = {
+						has_trait = superbus
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = superbus }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = vercingetorix }
+				}
+				any_country = {
+					any_character = {
+						has_trait = vercingetorix
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = vercingetorix }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = zadok }
+				}
+				any_country = {
+					any_character = {
+						has_trait = zadok
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = zadok }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = aeetes }
+				}
+				any_country = {
+					any_character = {
+						has_trait = aeetes
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = aeetes }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_aratus }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_aratus
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_aratus }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = attalid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = attalid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = attalid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = battiad }
+				}
+				any_country = {
+					any_character = {
+						has_trait = battiad
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = battiad }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = chera }
+				}
+				any_country = {
+					any_character = {
+						has_trait = chera
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = chera }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = chola }
+				}
+				any_country = {
+					any_character = {
+						has_trait = chola
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = chola }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = dido }
+				}
+				any_country = {
+					any_character = {
+						has_trait = dido
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = dido }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = eumenid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = eumenid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = eumenid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = kalinga }
+				}
+				any_country = {
+					any_character = {
+						has_trait = kalinga
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = kalinga }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = magas }
+				}
+				any_country = {
+					any_character = {
+						has_trait = magas
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = magas }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = ariovistid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = ariovistid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = ariovistid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_menander }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_menander
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_menander }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = magonid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = magonid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = magonid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = pandya }
+				}
+				any_country = {
+					any_character = {
+						has_trait = pandya
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = pandya }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = pharnabazid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = pharnabazid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = pharnabazid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_porus }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_porus
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_porus }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_vijaya }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_vijaya
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_vijaya }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_zipoetes }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_zipoetes
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_zipoetes }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_aretid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_aretid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_aretid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_bharata }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_bharata
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_bharata }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_david }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_david
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_david }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = hannonid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = hannonid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = hannonid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_obodid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_obodid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_obodid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_pharnavazid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_pharnavazid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_pharnavazid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_shaushtatar }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_shaushtatar
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_shaushtatar }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_forcos }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_forcos
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_forcos }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_pandava }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_pandava
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_pandava }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_arhan }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_arhan
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_arhan }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = arganthonios }
+				}
+				any_country = {
+					any_character = {
+						has_trait = arganthonios
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = arganthonios }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = antenorid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = antenorid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = antenorid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_midas }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_midas
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_midas }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = saba }
+				}
+				any_country = {
+					any_character = {
+						has_trait = saba
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = saba }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = ateas }
+				}
+				any_country = {
+					any_character = {
+						has_trait = ateas
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = ateas }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = eurypontid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = eurypontid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = eurypontid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_teres }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_teres
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_teres }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = teucer }
+				}
+				any_country = {
+					any_character = {
+						has_trait = teucer
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = teucer }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_pylaemenes }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_pylaemenes
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_pylaemenes }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_albion_kings }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_albion_kings
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_albion_kings }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = blood_of_germanic_kings }
+				}
+				any_country = {
+					any_character = {
+						has_trait = blood_of_germanic_kings
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = blood_of_germanic_kings }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = balbid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = balbid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = balbid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = hecatomnid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = hecatomnid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = hecatomnid }
+		}
+		1 = {
+			trigger = {
+				NOT = {
+					any_character = { has_trait = oxyartid }
+				}
+				any_country = {
+					any_character = {
+						has_trait = oxyartid
+						mlbl_bastard_father_trigger = yes
+					}
+				}
+			}
+			mlbl_bastard_of_house_effect = { HOUSE = oxyartid }
 		}
 	}
 }
 
-# Character scope. A character who already has a house never gets a second one by birth.
-mlbl_inherit_one_house_effect = {
-	if = {
-		limit = { mlbl_has_house_trigger = no }
-		if = {
-			limit = {
-				exists = father
-				father = { mlbl_has_house_trigger = yes }
-			}
-			random_list = {
-				1 = {
-					trigger = { father = { has_trait = achaemenid } }
-					force_add_trait = achaemenid
-				}
-				1 = {
-					trigger = { father = { has_trait = aeacidae } }
-					force_add_trait = aeacidae
-				}
-				1 = {
-					trigger = { father = { has_trait = agathocles } }
-					force_add_trait = agathocles
-				}
-				1 = {
-					trigger = { father = { has_trait = agiad } }
-					force_add_trait = agiad
-				}
-				1 = {
-					trigger = { father = { has_trait = alcimachid } }
-					force_add_trait = alcimachid
-				}
-				1 = {
-					trigger = { father = { has_trait = antigonids } }
-					force_add_trait = antigonids
-				}
-				1 = {
-					trigger = { father = { has_trait = antipatrid } }
-					force_add_trait = antipatrid
-				}
-				1 = {
-					trigger = { father = { has_trait = argeads } }
-					force_add_trait = argeads
-				}
-				1 = {
-					trigger = { father = { has_trait = arsaces } }
-					force_add_trait = arsaces
-				}
-				1 = {
-					trigger = { father = { has_trait = atropates } }
-					force_add_trait = atropates
-				}
-				1 = {
-					trigger = { father = { has_trait = barca } }
-					force_add_trait = barca
-				}
-				1 = {
-					trigger = { father = { has_trait = brennus } }
-					force_add_trait = brennus
-				}
-				1 = {
-					trigger = { father = { has_trait = claudii } }
-					force_add_trait = claudii
-				}
-				1 = {
-					trigger = { father = { has_trait = cornelii } }
-					force_add_trait = cornelii
-				}
-				1 = {
-					trigger = { father = { has_trait = demosthenid } }
-					force_add_trait = demosthenid
-				}
-				1 = {
-					trigger = { father = { has_trait = diodotus } }
-					force_add_trait = diodotus
-				}
-				1 = {
-					trigger = { father = { has_trait = fabii } }
-					force_add_trait = fabii
-				}
-				1 = {
-					trigger = { father = { has_trait = illyrius } }
-					force_add_trait = illyrius
-				}
-				1 = {
-					trigger = { father = { has_trait = lagids } }
-					force_add_trait = lagids
-				}
-				1 = {
-					trigger = { father = { has_trait = maurya } }
-					force_add_trait = maurya
-				}
-				1 = {
-					trigger = { father = { has_trait = mithridates } }
-					force_add_trait = mithridates
-				}
-				1 = {
-					trigger = { father = { has_trait = orontid } }
-					force_add_trait = orontid
-				}
-				1 = {
-					trigger = { father = { has_trait = seleucids } }
-					force_add_trait = seleucids
-				}
-				1 = {
-					trigger = { father = { has_trait = sophytid } }
-					force_add_trait = sophytid
-				}
-				1 = {
-					trigger = { father = { has_trait = spartocid } }
-					force_add_trait = spartocid
-				}
-				1 = {
-					trigger = { father = { has_trait = superbus } }
-					force_add_trait = superbus
-				}
-				1 = {
-					trigger = { father = { has_trait = vercingetorix } }
-					force_add_trait = vercingetorix
-				}
-				1 = {
-					trigger = { father = { has_trait = zadok } }
-					force_add_trait = zadok
-				}
-				1 = {
-					trigger = { father = { has_trait = aeetes } }
-					force_add_trait = aeetes
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_aratus } }
-					force_add_trait = blood_of_aratus
-				}
-				1 = {
-					trigger = { father = { has_trait = attalid } }
-					force_add_trait = attalid
-				}
-				1 = {
-					trigger = { father = { has_trait = battiad } }
-					force_add_trait = battiad
-				}
-				1 = {
-					trigger = { father = { has_trait = chera } }
-					force_add_trait = chera
-				}
-				1 = {
-					trigger = { father = { has_trait = chola } }
-					force_add_trait = chola
-				}
-				1 = {
-					trigger = { father = { has_trait = dido } }
-					force_add_trait = dido
-				}
-				1 = {
-					trigger = { father = { has_trait = eumenid } }
-					force_add_trait = eumenid
-				}
-				1 = {
-					trigger = { father = { has_trait = kalinga } }
-					force_add_trait = kalinga
-				}
-				1 = {
-					trigger = { father = { has_trait = magas } }
-					force_add_trait = magas
-				}
-				1 = {
-					trigger = { father = { has_trait = ariovistid } }
-					force_add_trait = ariovistid
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_menander } }
-					force_add_trait = blood_of_menander
-				}
-				1 = {
-					trigger = { father = { has_trait = magonid } }
-					force_add_trait = magonid
-				}
-				1 = {
-					trigger = { father = { has_trait = pandya } }
-					force_add_trait = pandya
-				}
-				1 = {
-					trigger = { father = { has_trait = pharnabazid } }
-					force_add_trait = pharnabazid
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_porus } }
-					force_add_trait = blood_of_porus
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_vijaya } }
-					force_add_trait = blood_of_vijaya
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_zipoetes } }
-					force_add_trait = blood_of_zipoetes
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_aretid } }
-					force_add_trait = blood_of_aretid
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_bharata } }
-					force_add_trait = blood_of_bharata
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_david } }
-					force_add_trait = blood_of_david
-				}
-				1 = {
-					trigger = { father = { has_trait = hannonid } }
-					force_add_trait = hannonid
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_obodid } }
-					force_add_trait = blood_of_obodid
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_pharnavazid } }
-					force_add_trait = blood_of_pharnavazid
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_shaushtatar } }
-					force_add_trait = blood_of_shaushtatar
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_forcos } }
-					force_add_trait = blood_of_forcos
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_pandava } }
-					force_add_trait = blood_of_pandava
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_arhan } }
-					force_add_trait = blood_of_arhan
-				}
-				1 = {
-					trigger = { father = { has_trait = arganthonios } }
-					force_add_trait = arganthonios
-				}
-				1 = {
-					trigger = { father = { has_trait = antenorid } }
-					force_add_trait = antenorid
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_midas } }
-					force_add_trait = blood_of_midas
-				}
-				1 = {
-					trigger = { father = { has_trait = saba } }
-					force_add_trait = saba
-				}
-				1 = {
-					trigger = { father = { has_trait = ateas } }
-					force_add_trait = ateas
-				}
-				1 = {
-					trigger = { father = { has_trait = eurypontid } }
-					force_add_trait = eurypontid
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_teres } }
-					force_add_trait = blood_of_teres
-				}
-				1 = {
-					trigger = { father = { has_trait = teucer } }
-					force_add_trait = teucer
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_pylaemenes } }
-					force_add_trait = blood_of_pylaemenes
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_albion_kings } }
-					force_add_trait = blood_of_albion_kings
-				}
-				1 = {
-					trigger = { father = { has_trait = blood_of_germanic_kings } }
-					force_add_trait = blood_of_germanic_kings
-				}
-				1 = {
-					trigger = { father = { has_trait = balbid } }
-					force_add_trait = balbid
-				}
-				1 = {
-					trigger = { father = { has_trait = hecatomnid } }
-					force_add_trait = hecatomnid
-				}
-				1 = {
-					trigger = { father = { has_trait = oxyartid } }
-					force_add_trait = oxyartid
-				}
+mlbl_bastard_of_house_effect = {
+	set_variable = {
+		name = mlbl_bastard_cd
+		days = 1820
+	}
+	random_country = {
+		limit = {
+			any_character = {
+				has_trait = $HOUSE$
+				mlbl_bastard_father_trigger = yes
 			}
 		}
-		else_if = {
+		save_scope_as = mlbl_father_country
+		random_character = {
 			limit = {
-				exists = mother
-				mother = { mlbl_has_house_trigger = yes }
-				# At game start houses spread down one generation at a time: wait if the
-				# father is about to get his own from his father.
-				trigger_if = {
-					limit = {
-						exists = father
-						father = { exists = father }
-					}
-					father = {
-						father = { mlbl_has_house_trigger = no }
-					}
-				}
+				has_trait = $HOUSE$
+				mlbl_bastard_father_trigger = yes
 			}
-			random_list = {
-				1 = {
-					trigger = { mother = { has_trait = achaemenid } }
-					force_add_trait = achaemenid
-				}
-				1 = {
-					trigger = { mother = { has_trait = aeacidae } }
-					force_add_trait = aeacidae
-				}
-				1 = {
-					trigger = { mother = { has_trait = agathocles } }
-					force_add_trait = agathocles
-				}
-				1 = {
-					trigger = { mother = { has_trait = agiad } }
-					force_add_trait = agiad
-				}
-				1 = {
-					trigger = { mother = { has_trait = alcimachid } }
-					force_add_trait = alcimachid
-				}
-				1 = {
-					trigger = { mother = { has_trait = antigonids } }
-					force_add_trait = antigonids
-				}
-				1 = {
-					trigger = { mother = { has_trait = antipatrid } }
-					force_add_trait = antipatrid
-				}
-				1 = {
-					trigger = { mother = { has_trait = argeads } }
-					force_add_trait = argeads
-				}
-				1 = {
-					trigger = { mother = { has_trait = arsaces } }
-					force_add_trait = arsaces
-				}
-				1 = {
-					trigger = { mother = { has_trait = atropates } }
-					force_add_trait = atropates
-				}
-				1 = {
-					trigger = { mother = { has_trait = barca } }
-					force_add_trait = barca
-				}
-				1 = {
-					trigger = { mother = { has_trait = brennus } }
-					force_add_trait = brennus
-				}
-				1 = {
-					trigger = { mother = { has_trait = claudii } }
-					force_add_trait = claudii
-				}
-				1 = {
-					trigger = { mother = { has_trait = cornelii } }
-					force_add_trait = cornelii
-				}
-				1 = {
-					trigger = { mother = { has_trait = demosthenid } }
-					force_add_trait = demosthenid
-				}
-				1 = {
-					trigger = { mother = { has_trait = diodotus } }
-					force_add_trait = diodotus
-				}
-				1 = {
-					trigger = { mother = { has_trait = fabii } }
-					force_add_trait = fabii
-				}
-				1 = {
-					trigger = { mother = { has_trait = illyrius } }
-					force_add_trait = illyrius
-				}
-				1 = {
-					trigger = { mother = { has_trait = lagids } }
-					force_add_trait = lagids
-				}
-				1 = {
-					trigger = { mother = { has_trait = maurya } }
-					force_add_trait = maurya
-				}
-				1 = {
-					trigger = { mother = { has_trait = mithridates } }
-					force_add_trait = mithridates
-				}
-				1 = {
-					trigger = { mother = { has_trait = orontid } }
-					force_add_trait = orontid
-				}
-				1 = {
-					trigger = { mother = { has_trait = seleucids } }
-					force_add_trait = seleucids
-				}
-				1 = {
-					trigger = { mother = { has_trait = sophytid } }
-					force_add_trait = sophytid
-				}
-				1 = {
-					trigger = { mother = { has_trait = spartocid } }
-					force_add_trait = spartocid
-				}
-				1 = {
-					trigger = { mother = { has_trait = superbus } }
-					force_add_trait = superbus
-				}
-				1 = {
-					trigger = { mother = { has_trait = vercingetorix } }
-					force_add_trait = vercingetorix
-				}
-				1 = {
-					trigger = { mother = { has_trait = zadok } }
-					force_add_trait = zadok
-				}
-				1 = {
-					trigger = { mother = { has_trait = aeetes } }
-					force_add_trait = aeetes
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_aratus } }
-					force_add_trait = blood_of_aratus
-				}
-				1 = {
-					trigger = { mother = { has_trait = attalid } }
-					force_add_trait = attalid
-				}
-				1 = {
-					trigger = { mother = { has_trait = battiad } }
-					force_add_trait = battiad
-				}
-				1 = {
-					trigger = { mother = { has_trait = chera } }
-					force_add_trait = chera
-				}
-				1 = {
-					trigger = { mother = { has_trait = chola } }
-					force_add_trait = chola
-				}
-				1 = {
-					trigger = { mother = { has_trait = dido } }
-					force_add_trait = dido
-				}
-				1 = {
-					trigger = { mother = { has_trait = eumenid } }
-					force_add_trait = eumenid
-				}
-				1 = {
-					trigger = { mother = { has_trait = kalinga } }
-					force_add_trait = kalinga
-				}
-				1 = {
-					trigger = { mother = { has_trait = magas } }
-					force_add_trait = magas
-				}
-				1 = {
-					trigger = { mother = { has_trait = ariovistid } }
-					force_add_trait = ariovistid
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_menander } }
-					force_add_trait = blood_of_menander
-				}
-				1 = {
-					trigger = { mother = { has_trait = magonid } }
-					force_add_trait = magonid
-				}
-				1 = {
-					trigger = { mother = { has_trait = pandya } }
-					force_add_trait = pandya
-				}
-				1 = {
-					trigger = { mother = { has_trait = pharnabazid } }
-					force_add_trait = pharnabazid
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_porus } }
-					force_add_trait = blood_of_porus
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_vijaya } }
-					force_add_trait = blood_of_vijaya
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_zipoetes } }
-					force_add_trait = blood_of_zipoetes
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_aretid } }
-					force_add_trait = blood_of_aretid
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_bharata } }
-					force_add_trait = blood_of_bharata
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_david } }
-					force_add_trait = blood_of_david
-				}
-				1 = {
-					trigger = { mother = { has_trait = hannonid } }
-					force_add_trait = hannonid
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_obodid } }
-					force_add_trait = blood_of_obodid
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_pharnavazid } }
-					force_add_trait = blood_of_pharnavazid
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_shaushtatar } }
-					force_add_trait = blood_of_shaushtatar
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_forcos } }
-					force_add_trait = blood_of_forcos
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_pandava } }
-					force_add_trait = blood_of_pandava
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_arhan } }
-					force_add_trait = blood_of_arhan
-				}
-				1 = {
-					trigger = { mother = { has_trait = arganthonios } }
-					force_add_trait = arganthonios
-				}
-				1 = {
-					trigger = { mother = { has_trait = antenorid } }
-					force_add_trait = antenorid
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_midas } }
-					force_add_trait = blood_of_midas
-				}
-				1 = {
-					trigger = { mother = { has_trait = saba } }
-					force_add_trait = saba
-				}
-				1 = {
-					trigger = { mother = { has_trait = ateas } }
-					force_add_trait = ateas
-				}
-				1 = {
-					trigger = { mother = { has_trait = eurypontid } }
-					force_add_trait = eurypontid
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_teres } }
-					force_add_trait = blood_of_teres
-				}
-				1 = {
-					trigger = { mother = { has_trait = teucer } }
-					force_add_trait = teucer
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_pylaemenes } }
-					force_add_trait = blood_of_pylaemenes
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_albion_kings } }
-					force_add_trait = blood_of_albion_kings
-				}
-				1 = {
-					trigger = { mother = { has_trait = blood_of_germanic_kings } }
-					force_add_trait = blood_of_germanic_kings
-				}
-				1 = {
-					trigger = { mother = { has_trait = balbid } }
-					force_add_trait = balbid
-				}
-				1 = {
-					trigger = { mother = { has_trait = hecatomnid } }
-					force_add_trait = hecatomnid
-				}
-				1 = {
-					trigger = { mother = { has_trait = oxyartid } }
-					force_add_trait = oxyartid
-				}
-			}
+			save_scope_as = mlbl_father
 		}
 	}
+	random_list = {
+		1 = { mlbl_create_bastard_effect = { AGE = 17 } }
+		1 = { mlbl_create_bastard_effect = { AGE = 18 } }
+		1 = { mlbl_create_bastard_effect = { AGE = 20 } }
+	}
+	# He is known for this bloodline, so it is his first; his father's others come with it.
+	scope:mlbl_bastard = {
+		set_as_minor_character = this
+		force_add_trait = $HOUSE$
+		mlbl_make_first_effect = { HOUSE = $HOUSE$ }
+		mlbl_inherit_houses_effect = yes
+	}
+	trigger_event = { id = mlbl.2 }
 }
 
-# Character scope. The exceptions: Invictus missions and decisions that ask for a ruler with a
-# bloodline his mother brings. Only inside the ruling family of these nations.
-#  - Macedon (Last of the Argeads) and Cappadocia (Royalist): Argead blood from the mother.
-#  - Kalinga (Tamil Blood): any Tamil line from the mother.
-#  - Chola, Pandya, Chera, Tamilakam: the three Tamil lines add up until Unify Tamil Dynasties
-#    is taken, because that decision needs all three in one ruler.
-mlbl_mission_houses_effect = {
-	if = {
-		limit = {
-			exists = employer
-			employer = {
-				OR = {
-					tag = MAC
-					tag = CAP
-				}
-			}
-			from_ruler_family = yes
-		}
-		if = {
-			limit = {
-				NOT = { has_trait = argeads }
-				exists = mother
-				mother = { has_trait = argeads }
-			}
-			force_add_trait = argeads
-		}
-	}
-	else_if = {
-		limit = {
-			exists = employer
-			employer = { tag = KAL }
-			from_ruler_family = yes
-		}
-		if = {
-			limit = {
-				NOT = { has_trait = chola }
-				exists = mother
-				mother = { has_trait = chola }
-			}
-			force_add_trait = chola
-		}
-		if = {
-			limit = {
-				NOT = { has_trait = pandya }
-				exists = mother
-				mother = { has_trait = pandya }
-			}
-			force_add_trait = pandya
-		}
-		if = {
-			limit = {
-				NOT = { has_trait = chera }
-				exists = mother
-				mother = { has_trait = chera }
-			}
-			force_add_trait = chera
-		}
-	}
-	else_if = {
-		limit = {
-			exists = employer
-			employer = {
-				OR = {
-					tag = CHL
-					tag = PND
-					tag = CHR
-					tag = TAM
-				}
-				NOT = { has_variable = unified_tamil_dyansties }
-			}
-			from_ruler_family = yes
-		}
-		if = {
-			limit = {
-				NOT = { has_trait = chola }
-				exists = father
-				father = { has_trait = chola }
-			}
-			force_add_trait = chola
-		}
-		if = {
-			limit = {
-				NOT = { has_trait = chola }
-				exists = mother
-				mother = { has_trait = chola }
-			}
-			force_add_trait = chola
-		}
-		if = {
-			limit = {
-				NOT = { has_trait = pandya }
-				exists = father
-				father = { has_trait = pandya }
-			}
-			force_add_trait = pandya
-		}
-		if = {
-			limit = {
-				NOT = { has_trait = pandya }
-				exists = mother
-				mother = { has_trait = pandya }
-			}
-			force_add_trait = pandya
-		}
-		if = {
-			limit = {
-				NOT = { has_trait = chera }
-				exists = father
-				father = { has_trait = chera }
-			}
-			force_add_trait = chera
-		}
-		if = {
-			limit = {
-				NOT = { has_trait = chera }
-				exists = mother
-				mother = { has_trait = chera }
-			}
-			force_add_trait = chera
-		}
+mlbl_create_bastard_effect = {
+	create_character = {
+		female = no
+		age = $AGE$
+		culture = scope:mlbl_father.culture
+		religion = scope:mlbl_father.religion
+		father = scope:mlbl_father
+		save_scope_as = mlbl_bastard
 	}
 }
 
@@ -1034,7 +1918,10 @@ mlbl_resurface_effect = {
 		}
 		if = {
 			limit = { is_ai = yes }
-			scope:mlbl_claimant = { force_add_trait = $HOUSE$ }
+			scope:mlbl_claimant = {
+				force_add_trait = $HOUSE$
+				mlbl_set_first_house_effect = yes
+			}
 		}
 		else = {
 			scope:mlbl_claimant = { set_variable = mlbl_claim_$HOUSE$ }
@@ -1325,6 +2212,7 @@ mlbl_accept_claim_effect = {
 		limit = { has_variable = mlbl_claim_oxyartid }
 		force_add_trait = oxyartid
 	}
+	mlbl_set_first_house_effect = yes
 }
 
 mlbl_clear_claim_effect = {

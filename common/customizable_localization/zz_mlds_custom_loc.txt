@@ -1,0 +1,347 @@
+﻿# Another Blood (MLDS), v1.30: the bloodline he claims, what he stands on and what he brings.
+mlds_claim_name = {
+	type = character
+
+	text = {
+		localization_key = achaemenid
+		trigger = { has_variable = mlds_claim_achaemenid }
+	}
+	text = {
+		localization_key = aeacidae
+		trigger = { has_variable = mlds_claim_aeacidae }
+	}
+	text = {
+		localization_key = agathocles
+		trigger = { has_variable = mlds_claim_agathocles }
+	}
+	text = {
+		localization_key = agiad
+		trigger = { has_variable = mlds_claim_agiad }
+	}
+	text = {
+		localization_key = alcimachid
+		trigger = { has_variable = mlds_claim_alcimachid }
+	}
+	text = {
+		localization_key = antigonids
+		trigger = { has_variable = mlds_claim_antigonids }
+	}
+	text = {
+		localization_key = antipatrid
+		trigger = { has_variable = mlds_claim_antipatrid }
+	}
+	text = {
+		localization_key = argeads
+		trigger = { has_variable = mlds_claim_argeads }
+	}
+	text = {
+		localization_key = arsaces
+		trigger = { has_variable = mlds_claim_arsaces }
+	}
+	text = {
+		localization_key = atropates
+		trigger = { has_variable = mlds_claim_atropates }
+	}
+	text = {
+		localization_key = barca
+		trigger = { has_variable = mlds_claim_barca }
+	}
+	text = {
+		localization_key = brennus
+		trigger = { has_variable = mlds_claim_brennus }
+	}
+	text = {
+		localization_key = claudii
+		trigger = { has_variable = mlds_claim_claudii }
+	}
+	text = {
+		localization_key = cornelii
+		trigger = { has_variable = mlds_claim_cornelii }
+	}
+	text = {
+		localization_key = demosthenid
+		trigger = { has_variable = mlds_claim_demosthenid }
+	}
+	text = {
+		localization_key = diodotus
+		trigger = { has_variable = mlds_claim_diodotus }
+	}
+	text = {
+		localization_key = fabii
+		trigger = { has_variable = mlds_claim_fabii }
+	}
+	text = {
+		localization_key = illyrius
+		trigger = { has_variable = mlds_claim_illyrius }
+	}
+	text = {
+		localization_key = lagids
+		trigger = { has_variable = mlds_claim_lagids }
+	}
+	text = {
+		localization_key = maurya
+		trigger = { has_variable = mlds_claim_maurya }
+	}
+	text = {
+		localization_key = mithridates
+		trigger = { has_variable = mlds_claim_mithridates }
+	}
+	text = {
+		localization_key = orontid
+		trigger = { has_variable = mlds_claim_orontid }
+	}
+	text = {
+		localization_key = seleucids
+		trigger = { has_variable = mlds_claim_seleucids }
+	}
+	text = {
+		localization_key = sophytid
+		trigger = { has_variable = mlds_claim_sophytid }
+	}
+	text = {
+		localization_key = spartocid
+		trigger = { has_variable = mlds_claim_spartocid }
+	}
+	text = {
+		localization_key = superbus
+		trigger = { has_variable = mlds_claim_superbus }
+	}
+	text = {
+		localization_key = vercingetorix
+		trigger = { has_variable = mlds_claim_vercingetorix }
+	}
+	text = {
+		localization_key = zadok
+		trigger = { has_variable = mlds_claim_zadok }
+	}
+	text = {
+		localization_key = aeetes
+		trigger = { has_variable = mlds_claim_aeetes }
+	}
+	text = {
+		localization_key = blood_of_aratus
+		trigger = { has_variable = mlds_claim_blood_of_aratus }
+	}
+	text = {
+		localization_key = attalid
+		trigger = { has_variable = mlds_claim_attalid }
+	}
+	text = {
+		localization_key = battiad
+		trigger = { has_variable = mlds_claim_battiad }
+	}
+	text = {
+		localization_key = chera
+		trigger = { has_variable = mlds_claim_chera }
+	}
+	text = {
+		localization_key = chola
+		trigger = { has_variable = mlds_claim_chola }
+	}
+	text = {
+		localization_key = dido
+		trigger = { has_variable = mlds_claim_dido }
+	}
+	text = {
+		localization_key = eumenid
+		trigger = { has_variable = mlds_claim_eumenid }
+	}
+	text = {
+		localization_key = kalinga
+		trigger = { has_variable = mlds_claim_kalinga }
+	}
+	text = {
+		localization_key = magas
+		trigger = { has_variable = mlds_claim_magas }
+	}
+	text = {
+		localization_key = ariovistid
+		trigger = { has_variable = mlds_claim_ariovistid }
+	}
+	text = {
+		localization_key = blood_of_menander
+		trigger = { has_variable = mlds_claim_blood_of_menander }
+	}
+	text = {
+		localization_key = magonid
+		trigger = { has_variable = mlds_claim_magonid }
+	}
+	text = {
+		localization_key = pandya
+		trigger = { has_variable = mlds_claim_pandya }
+	}
+	text = {
+		localization_key = pharnabazid
+		trigger = { has_variable = mlds_claim_pharnabazid }
+	}
+	text = {
+		localization_key = blood_of_porus
+		trigger = { has_variable = mlds_claim_blood_of_porus }
+	}
+	text = {
+		localization_key = blood_of_vijaya
+		trigger = { has_variable = mlds_claim_blood_of_vijaya }
+	}
+	text = {
+		localization_key = blood_of_zipoetes
+		trigger = { has_variable = mlds_claim_blood_of_zipoetes }
+	}
+	text = {
+		localization_key = blood_of_aretid
+		trigger = { has_variable = mlds_claim_blood_of_aretid }
+	}
+	text = {
+		localization_key = blood_of_bharata
+		trigger = { has_variable = mlds_claim_blood_of_bharata }
+	}
+	text = {
+		localization_key = blood_of_david
+		trigger = { has_variable = mlds_claim_blood_of_david }
+	}
+	text = {
+		localization_key = hannonid
+		trigger = { has_variable = mlds_claim_hannonid }
+	}
+	text = {
+		localization_key = blood_of_obodid
+		trigger = { has_variable = mlds_claim_blood_of_obodid }
+	}
+	text = {
+		localization_key = blood_of_pharnavazid
+		trigger = { has_variable = mlds_claim_blood_of_pharnavazid }
+	}
+	text = {
+		localization_key = blood_of_shaushtatar
+		trigger = { has_variable = mlds_claim_blood_of_shaushtatar }
+	}
+	text = {
+		localization_key = blood_of_forcos
+		trigger = { has_variable = mlds_claim_blood_of_forcos }
+	}
+	text = {
+		localization_key = blood_of_pandava
+		trigger = { has_variable = mlds_claim_blood_of_pandava }
+	}
+	text = {
+		localization_key = blood_of_arhan
+		trigger = { has_variable = mlds_claim_blood_of_arhan }
+	}
+	text = {
+		localization_key = arganthonios
+		trigger = { has_variable = mlds_claim_arganthonios }
+	}
+	text = {
+		localization_key = antenorid
+		trigger = { has_variable = mlds_claim_antenorid }
+	}
+	text = {
+		localization_key = blood_of_midas
+		trigger = { has_variable = mlds_claim_blood_of_midas }
+	}
+	text = {
+		localization_key = saba
+		trigger = { has_variable = mlds_claim_saba }
+	}
+	text = {
+		localization_key = ateas
+		trigger = { has_variable = mlds_claim_ateas }
+	}
+	text = {
+		localization_key = eurypontid
+		trigger = { has_variable = mlds_claim_eurypontid }
+	}
+	text = {
+		localization_key = blood_of_teres
+		trigger = { has_variable = mlds_claim_blood_of_teres }
+	}
+	text = {
+		localization_key = teucer
+		trigger = { has_variable = mlds_claim_teucer }
+	}
+	text = {
+		localization_key = blood_of_pylaemenes
+		trigger = { has_variable = mlds_claim_blood_of_pylaemenes }
+	}
+	text = {
+		localization_key = blood_of_albion_kings
+		trigger = { has_variable = mlds_claim_blood_of_albion_kings }
+	}
+	text = {
+		localization_key = blood_of_germanic_kings
+		trigger = { has_variable = mlds_claim_blood_of_germanic_kings }
+	}
+	text = {
+		localization_key = balbid
+		trigger = { has_variable = mlds_claim_balbid }
+	}
+	text = {
+		localization_key = hecatomnid
+		trigger = { has_variable = mlds_claim_hecatomnid }
+	}
+	text = {
+		localization_key = oxyartid
+		trigger = { has_variable = mlds_claim_oxyartid }
+	}
+	text = {
+		localization_key = mlds_unknown_blood
+		trigger = { always = yes }
+	}
+}
+
+mlds_who = {
+	type = character
+
+	text = {
+		localization_key = mlds_who_prince
+		trigger = { mlds_is_prince_trigger = yes }
+	}
+	text = {
+		localization_key = mlds_who_noble
+		trigger = { mlds_is_noble_trigger = yes }
+	}
+	text = {
+		localization_key = mlds_who_soldier
+		trigger = { mlds_is_soldier_trigger = yes }
+	}
+	text = {
+		localization_key = mlds_who_foreign_son
+		trigger = { mlds_is_foreign_son_trigger = yes }
+	}
+	text = {
+		localization_key = mlds_who_popular
+		trigger = { mlds_is_popular_trigger = yes }
+	}
+	text = {
+		localization_key = mlds_who_nobody
+		trigger = { mlds_is_nobody_trigger = yes }
+	}
+}
+
+mlds_offer = {
+	type = character
+
+	text = {
+		localization_key = mlds_offer_prince
+		trigger = { mlds_is_prince_trigger = yes }
+	}
+	text = {
+		localization_key = mlds_offer_noble
+		trigger = { mlds_is_noble_trigger = yes }
+	}
+	text = {
+		localization_key = mlds_offer_soldier
+		trigger = { mlds_is_soldier_trigger = yes }
+	}
+	text = {
+		localization_key = mlds_offer_foreign_son
+		trigger = { mlds_is_foreign_son_trigger = yes }
+	}
+	text = {
+		localization_key = mlds_offer_popular
+		trigger = { mlds_is_popular_trigger = yes }
+	}
+	text = {
+		localization_key = mlds_offer_nobody
+		trigger = { mlds_is_nobody_trigger = yes }
+	}
+}

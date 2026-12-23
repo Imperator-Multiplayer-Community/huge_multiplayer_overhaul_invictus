@@ -14,6 +14,7 @@ mlep_enforce_peace = {
 	}
 
 	is_shown = {
+		exists = scope:target # no country open in the diplomacy window: stop here, or it logs errors every frame
 		is_ai = no
 		has_variable = mlgp_great_power
 		scope:target = {

@@ -1,0 +1,710 @@
+﻿# Another Blood (MLDS), v1.30 - triggers.
+# A man of another bloodline is raised to the throne of a monarchy (players only).
+
+# Country scope: a claim is being pressed.
+mlds_running_trigger = {
+	has_variable = mlds_contender
+}
+
+# Country scope: a claim could be pressed now. Checked last: the contenders.
+mlds_can_start_trigger = {
+	is_monarchy = yes
+	has_land = yes
+	has_civil_war = no
+	exists = current_ruler
+	NOT = { has_variable = mlds_contender }
+	NOT = { has_variable = mlds_cooldown }
+	NOT = { has_variable = mlds_revolution }
+	NOT = { mlth_running_trigger = yes }
+	any_character = { mlds_contender_trigger = yes }
+}
+
+# Character scope: someone who could be raised, with a bloodline that is not the ruler's first.
+mlds_contender_trigger = {
+	OR = {
+		has_variable = mlbl_first
+		# Just after loading a save from before v1.29: mlds.1 hands out the first bloodlines itself.
+		employer = {
+			NOT = { has_variable = mlbl_first_done }
+		}
+	}
+	is_alive = yes
+	is_adult = yes
+	age < 65
+	is_ruler = no
+	is_mercenary = no
+	prisoner = no
+	trigger_if = {
+		limit = { employer = { gender_equality = no } }
+		is_male = yes
+	}
+	mlds_other_blood_trigger = yes
+}
+
+# Character scope: carries a bloodline, first or not, that is not the first one of his ruler.
+mlds_other_blood_trigger = {
+	OR = {
+		AND = {
+			has_trait = achaemenid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_achaemenid }
+				}
+			}
+		}
+		AND = {
+			has_trait = aeacidae
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_aeacidae }
+				}
+			}
+		}
+		AND = {
+			has_trait = agathocles
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_agathocles }
+				}
+			}
+		}
+		AND = {
+			has_trait = agiad
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_agiad }
+				}
+			}
+		}
+		AND = {
+			has_trait = alcimachid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_alcimachid }
+				}
+			}
+		}
+		AND = {
+			has_trait = antigonids
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_antigonids }
+				}
+			}
+		}
+		AND = {
+			has_trait = antipatrid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_antipatrid }
+				}
+			}
+		}
+		AND = {
+			has_trait = argeads
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_argeads }
+				}
+			}
+		}
+		AND = {
+			has_trait = arsaces
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_arsaces }
+				}
+			}
+		}
+		AND = {
+			has_trait = atropates
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_atropates }
+				}
+			}
+		}
+		AND = {
+			has_trait = barca
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_barca }
+				}
+			}
+		}
+		AND = {
+			has_trait = brennus
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_brennus }
+				}
+			}
+		}
+		AND = {
+			has_trait = claudii
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_claudii }
+				}
+			}
+		}
+		AND = {
+			has_trait = cornelii
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_cornelii }
+				}
+			}
+		}
+		AND = {
+			has_trait = demosthenid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_demosthenid }
+				}
+			}
+		}
+		AND = {
+			has_trait = diodotus
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_diodotus }
+				}
+			}
+		}
+		AND = {
+			has_trait = fabii
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_fabii }
+				}
+			}
+		}
+		AND = {
+			has_trait = illyrius
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_illyrius }
+				}
+			}
+		}
+		AND = {
+			has_trait = lagids
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_lagids }
+				}
+			}
+		}
+		AND = {
+			has_trait = maurya
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_maurya }
+				}
+			}
+		}
+		AND = {
+			has_trait = mithridates
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_mithridates }
+				}
+			}
+		}
+		AND = {
+			has_trait = orontid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_orontid }
+				}
+			}
+		}
+		AND = {
+			has_trait = seleucids
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_seleucids }
+				}
+			}
+		}
+		AND = {
+			has_trait = sophytid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_sophytid }
+				}
+			}
+		}
+		AND = {
+			has_trait = spartocid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_spartocid }
+				}
+			}
+		}
+		AND = {
+			has_trait = superbus
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_superbus }
+				}
+			}
+		}
+		AND = {
+			has_trait = vercingetorix
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_vercingetorix }
+				}
+			}
+		}
+		AND = {
+			has_trait = zadok
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_zadok }
+				}
+			}
+		}
+		AND = {
+			has_trait = aeetes
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_aeetes }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_aratus
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_aratus }
+				}
+			}
+		}
+		AND = {
+			has_trait = attalid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_attalid }
+				}
+			}
+		}
+		AND = {
+			has_trait = battiad
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_battiad }
+				}
+			}
+		}
+		AND = {
+			has_trait = chera
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_chera }
+				}
+			}
+		}
+		AND = {
+			has_trait = chola
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_chola }
+				}
+			}
+		}
+		AND = {
+			has_trait = dido
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_dido }
+				}
+			}
+		}
+		AND = {
+			has_trait = eumenid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_eumenid }
+				}
+			}
+		}
+		AND = {
+			has_trait = kalinga
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_kalinga }
+				}
+			}
+		}
+		AND = {
+			has_trait = magas
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_magas }
+				}
+			}
+		}
+		AND = {
+			has_trait = ariovistid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_ariovistid }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_menander
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_menander }
+				}
+			}
+		}
+		AND = {
+			has_trait = magonid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_magonid }
+				}
+			}
+		}
+		AND = {
+			has_trait = pandya
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_pandya }
+				}
+			}
+		}
+		AND = {
+			has_trait = pharnabazid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_pharnabazid }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_porus
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_porus }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_vijaya
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_vijaya }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_zipoetes
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_zipoetes }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_aretid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_aretid }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_bharata
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_bharata }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_david
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_david }
+				}
+			}
+		}
+		AND = {
+			has_trait = hannonid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_hannonid }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_obodid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_obodid }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_pharnavazid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_pharnavazid }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_shaushtatar
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_shaushtatar }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_forcos
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_forcos }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_pandava
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_pandava }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_arhan
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_arhan }
+				}
+			}
+		}
+		AND = {
+			has_trait = arganthonios
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_arganthonios }
+				}
+			}
+		}
+		AND = {
+			has_trait = antenorid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_antenorid }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_midas
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_midas }
+				}
+			}
+		}
+		AND = {
+			has_trait = saba
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_saba }
+				}
+			}
+		}
+		AND = {
+			has_trait = ateas
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_ateas }
+				}
+			}
+		}
+		AND = {
+			has_trait = eurypontid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_eurypontid }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_teres
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_teres }
+				}
+			}
+		}
+		AND = {
+			has_trait = teucer
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_teucer }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_pylaemenes
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_pylaemenes }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_albion_kings
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_albion_kings }
+				}
+			}
+		}
+		AND = {
+			has_trait = blood_of_germanic_kings
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_germanic_kings }
+				}
+			}
+		}
+		AND = {
+			has_trait = balbid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_balbid }
+				}
+			}
+		}
+		AND = {
+			has_trait = hecatomnid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_hecatomnid }
+				}
+			}
+		}
+		AND = {
+			has_trait = oxyartid
+			employer = {
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_oxyartid }
+				}
+			}
+		}
+	}
+}
+
+# Character scope: what each contender stands on. Every contender is exactly one of these.
+mlds_is_prince_trigger = {
+	from_ruler_family = yes
+}
+mlds_is_noble_trigger = {
+	from_ruler_family = no
+	is_head_of_family = yes
+}
+mlds_is_soldier_trigger = {
+	from_ruler_family = no
+	is_head_of_family = no
+	OR = {
+		is_general = yes
+		is_admiral = yes
+	}
+}
+mlds_is_foreign_son_trigger = {
+	from_ruler_family = no
+	is_head_of_family = no
+	is_general = no
+	is_admiral = no
+	mlds_has_foreign_father_trigger = yes
+}
+mlds_is_popular_trigger = {
+	from_ruler_family = no
+	is_head_of_family = no
+	is_general = no
+	is_admiral = no
+	mlds_has_foreign_father_trigger = no
+	popularity >= 50
+}
+mlds_is_nobody_trigger = {
+	from_ruler_family = no
+	is_head_of_family = no
+	is_general = no
+	is_admiral = no
+	mlds_has_foreign_father_trigger = no
+	popularity < 50
+}
+mlds_is_anyone_trigger = {
+	is_alive = yes
+}
+
+# Character scope: his father lives at another nation's court.
+mlds_has_foreign_father_trigger = {
+	exists = father
+	father = {
+		is_alive = yes
+		exists = employer
+		NOT = { employer = prev.employer }
+		employer = { has_land = yes }
+	}
+}
+
+# Country scope: the claim can go on.
+mlds_claim_alive_trigger = {
+	is_monarchy = yes
+	has_land = yes
+	exists = var:mlds_contender
+	var:mlds_contender = {
+		is_alive = yes
+		prisoner = no
+		exists = employer
+		employer = root
+	}
+}
+
+# Character scope, scope:mlds_man = the contender: a daughter of the king he could marry.
+mlds_bride_trigger = {
+	is_alive = yes
+	is_female = yes
+	is_adult = yes
+	age < 40
+	is_married = no
+	prisoner = no
+	is_child_of = root.current_ruler
+	NOT = { is_close_relative = scope:mlds_man }
+}
+
+# Character scope: a man of the fallen house who could come back for the throne.
+mlds_old_claimant_trigger = {
+	has_variable = mlds_old_blood
+	is_alive = yes
+	is_adult = yes
+	is_ruler = no
+	is_mercenary = no
+	prisoner = no
+	from_ruler_family = no
+	trigger_if = {
+		limit = { employer = { gender_equality = no } }
+		is_male = yes
+	}
+}
+
+# Character scope: anyone of the house that has just lost the throne.
+mlds_fallen_house_member_trigger = {
+	has_variable = mlds_old_blood
+	is_alive = yes
+	is_ruler = no
+	from_ruler_family = no
+}

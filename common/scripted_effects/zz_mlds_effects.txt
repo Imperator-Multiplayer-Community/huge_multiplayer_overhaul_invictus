@@ -1,0 +1,2592 @@
+﻿# Another Blood (MLDS), v1.30 - effects.
+#
+# mlds.1 offers up to four men with a bloodline that is not the ruler's first. The player picks
+# one and, if he has several such bloodlines, the one he claims (mlds.2). Three yearly events
+# build his support (mlds_support, 0-100), then mlds.20 decides: abdication, civil war, heir or
+# nothing. On the throne the claimed bloodline becomes his first one, and that of his children.
+# Country variables: mlds_contender, mlds_kind (1-6), mlds_support, mlds_step, mlds_wait, mlds_heir,
+# mlds_patron, mlds_revolution, mlds_old_war, mlds_comeback, mlds_quiet, mlds_cooldown.
+# Character variables: mlds_claim_<bloodline>, mlds_offer_<bloodline>, mlds_old_blood.
+
+# ----- Choosing the man
+
+# Saves up to four contenders as scope:mlds_c1-c4: one of each kind first, then the most powerful.
+mlds_find_contenders_effect = {
+	mlds_fill_slot_effect = { KIND = mlds_is_prince_trigger }
+	mlds_fill_slot_effect = { KIND = mlds_is_foreign_son_trigger }
+	mlds_fill_slot_effect = { KIND = mlds_is_soldier_trigger }
+	mlds_fill_slot_effect = { KIND = mlds_is_noble_trigger }
+	mlds_fill_slot_effect = { KIND = mlds_is_popular_trigger }
+	mlds_fill_slot_effect = { KIND = mlds_is_nobody_trigger }
+	mlds_fill_slot_effect = { KIND = mlds_is_anyone_trigger }
+	mlds_fill_slot_effect = { KIND = mlds_is_anyone_trigger }
+	mlds_fill_slot_effect = { KIND = mlds_is_anyone_trigger }
+	every_character = {
+		limit = { has_variable = mlds_picked }
+		remove_variable = mlds_picked
+	}
+}
+
+mlds_fill_slot_effect = {
+	if = {
+		limit = {
+			NOT = { exists = scope:mlds_c4 }
+			any_character = {
+				NOT = { has_variable = mlds_picked }
+				mlds_contender_trigger = yes
+				$KIND$ = yes
+			}
+		}
+		ordered_character = {
+			limit = {
+				NOT = { has_variable = mlds_picked }
+				mlds_contender_trigger = yes
+				$KIND$ = yes
+			}
+			order_by = power_base
+			check_range_bounds = no
+			set_variable = mlds_picked
+			if = {
+				limit = { NOT = { exists = scope:mlds_c1 } }
+				save_scope_as = mlds_c1
+			}
+			else_if = {
+				limit = { NOT = { exists = scope:mlds_c2 } }
+				save_scope_as = mlds_c2
+			}
+			else_if = {
+				limit = { NOT = { exists = scope:mlds_c3 } }
+				save_scope_as = mlds_c3
+			}
+			else = {
+				save_scope_as = mlds_c4
+			}
+		}
+	}
+}
+
+# The heavy work runs in hidden events (mlds.3-6), never in an option: the game goes through an
+# option's effects again and again to draw its tooltip, without setting the variables.
+mlds_choose_effect = {
+	set_variable = {
+		name = mlds_contender
+		value = scope:$SLOT$
+	}
+	trigger_event = { id = mlds.3 }
+}
+
+mlds_begin_claim_effect = {
+	var:mlds_contender = { save_scope_as = mlds_man }
+	mlds_cleanup_effect = yes
+	set_variable = {
+		name = mlds_contender
+		value = scope:mlds_man
+	}
+	set_variable = {
+		name = mlds_step
+		value = 0
+	}
+	set_variable = {
+		name = mlds_wait
+		days = 330
+	}
+	mlds_set_kind_effect = yes
+	add_country_modifier = {
+		name = mlds_claimant_at_court
+		duration = -1
+	}
+	mlds_offer_houses_effect = yes
+}
+
+# His kind sets the support he starts with and its price.
+mlds_set_kind_effect = {
+	if = {
+		limit = { scope:mlds_man = { mlds_is_prince_trigger = yes } }
+		mlds_kind_effect = { KIND = 1 SUPPORT = 30 }
+		add_legitimacy = -10
+	}
+	else_if = {
+		limit = { scope:mlds_man = { mlds_is_noble_trigger = yes } }
+		mlds_kind_effect = { KIND = 2 SUPPORT = 30 }
+		mlds_other_heads_effect = yes
+	}
+	else_if = {
+		limit = { scope:mlds_man = { mlds_is_soldier_trigger = yes } }
+		mlds_kind_effect = { KIND = 3 SUPPORT = 35 }
+		add_stability = -10
+	}
+	else_if = {
+		limit = { scope:mlds_man = { mlds_is_foreign_son_trigger = yes } }
+		mlds_kind_effect = { KIND = 4 SUPPORT = 15 }
+		add_treasury = mlds_cost_big_svalue
+		set_variable = {
+			name = mlds_patron
+			value = scope:mlds_man.father.employer
+		}
+	}
+	else_if = {
+		limit = { scope:mlds_man = { mlds_is_popular_trigger = yes } }
+		mlds_kind_effect = { KIND = 5 SUPPORT = 30 }
+	}
+	else = {
+		mlds_kind_effect = { KIND = 6 SUPPORT = 10 }
+	}
+}
+
+mlds_kind_effect = {
+	set_variable = {
+		name = mlds_kind
+		value = $KIND$
+	}
+	set_variable = {
+		name = mlds_support
+		value = $SUPPORT$
+	}
+}
+
+# The heads of the other great families do not like it.
+mlds_other_heads_effect = {
+	every_character = {
+		limit = {
+			is_head_of_family = yes
+			is_ruler = no
+			NOT = { this = scope:mlds_man }
+		}
+		add_loyalty = mlds_loyalty_passed_over
+	}
+}
+
+# ----- Choosing his bloodline
+
+# Offers his first bloodline, if it is not the ruler's, and others up to six. One: he claims it.
+mlds_offer_houses_effect = {
+	set_variable = {
+		name = mlds_offers
+		value = 0
+	}
+	mlds_offer_first_effect = { HOUSE = achaemenid }
+	mlds_offer_first_effect = { HOUSE = aeacidae }
+	mlds_offer_first_effect = { HOUSE = agathocles }
+	mlds_offer_first_effect = { HOUSE = agiad }
+	mlds_offer_first_effect = { HOUSE = alcimachid }
+	mlds_offer_first_effect = { HOUSE = antigonids }
+	mlds_offer_first_effect = { HOUSE = antipatrid }
+	mlds_offer_first_effect = { HOUSE = argeads }
+	mlds_offer_first_effect = { HOUSE = arsaces }
+	mlds_offer_first_effect = { HOUSE = atropates }
+	mlds_offer_first_effect = { HOUSE = barca }
+	mlds_offer_first_effect = { HOUSE = brennus }
+	mlds_offer_first_effect = { HOUSE = claudii }
+	mlds_offer_first_effect = { HOUSE = cornelii }
+	mlds_offer_first_effect = { HOUSE = demosthenid }
+	mlds_offer_first_effect = { HOUSE = diodotus }
+	mlds_offer_first_effect = { HOUSE = fabii }
+	mlds_offer_first_effect = { HOUSE = illyrius }
+	mlds_offer_first_effect = { HOUSE = lagids }
+	mlds_offer_first_effect = { HOUSE = maurya }
+	mlds_offer_first_effect = { HOUSE = mithridates }
+	mlds_offer_first_effect = { HOUSE = orontid }
+	mlds_offer_first_effect = { HOUSE = seleucids }
+	mlds_offer_first_effect = { HOUSE = sophytid }
+	mlds_offer_first_effect = { HOUSE = spartocid }
+	mlds_offer_first_effect = { HOUSE = superbus }
+	mlds_offer_first_effect = { HOUSE = vercingetorix }
+	mlds_offer_first_effect = { HOUSE = zadok }
+	mlds_offer_first_effect = { HOUSE = aeetes }
+	mlds_offer_first_effect = { HOUSE = blood_of_aratus }
+	mlds_offer_first_effect = { HOUSE = attalid }
+	mlds_offer_first_effect = { HOUSE = battiad }
+	mlds_offer_first_effect = { HOUSE = chera }
+	mlds_offer_first_effect = { HOUSE = chola }
+	mlds_offer_first_effect = { HOUSE = dido }
+	mlds_offer_first_effect = { HOUSE = eumenid }
+	mlds_offer_first_effect = { HOUSE = kalinga }
+	mlds_offer_first_effect = { HOUSE = magas }
+	mlds_offer_first_effect = { HOUSE = ariovistid }
+	mlds_offer_first_effect = { HOUSE = blood_of_menander }
+	mlds_offer_first_effect = { HOUSE = magonid }
+	mlds_offer_first_effect = { HOUSE = pandya }
+	mlds_offer_first_effect = { HOUSE = pharnabazid }
+	mlds_offer_first_effect = { HOUSE = blood_of_porus }
+	mlds_offer_first_effect = { HOUSE = blood_of_vijaya }
+	mlds_offer_first_effect = { HOUSE = blood_of_zipoetes }
+	mlds_offer_first_effect = { HOUSE = blood_of_aretid }
+	mlds_offer_first_effect = { HOUSE = blood_of_bharata }
+	mlds_offer_first_effect = { HOUSE = blood_of_david }
+	mlds_offer_first_effect = { HOUSE = hannonid }
+	mlds_offer_first_effect = { HOUSE = blood_of_obodid }
+	mlds_offer_first_effect = { HOUSE = blood_of_pharnavazid }
+	mlds_offer_first_effect = { HOUSE = blood_of_shaushtatar }
+	mlds_offer_first_effect = { HOUSE = blood_of_forcos }
+	mlds_offer_first_effect = { HOUSE = blood_of_pandava }
+	mlds_offer_first_effect = { HOUSE = blood_of_arhan }
+	mlds_offer_first_effect = { HOUSE = arganthonios }
+	mlds_offer_first_effect = { HOUSE = antenorid }
+	mlds_offer_first_effect = { HOUSE = blood_of_midas }
+	mlds_offer_first_effect = { HOUSE = saba }
+	mlds_offer_first_effect = { HOUSE = ateas }
+	mlds_offer_first_effect = { HOUSE = eurypontid }
+	mlds_offer_first_effect = { HOUSE = blood_of_teres }
+	mlds_offer_first_effect = { HOUSE = teucer }
+	mlds_offer_first_effect = { HOUSE = blood_of_pylaemenes }
+	mlds_offer_first_effect = { HOUSE = blood_of_albion_kings }
+	mlds_offer_first_effect = { HOUSE = blood_of_germanic_kings }
+	mlds_offer_first_effect = { HOUSE = balbid }
+	mlds_offer_first_effect = { HOUSE = hecatomnid }
+	mlds_offer_first_effect = { HOUSE = oxyartid }
+	mlds_offer_random_effect = yes
+	mlds_offer_random_effect = yes
+	mlds_offer_random_effect = yes
+	mlds_offer_random_effect = yes
+	mlds_offer_random_effect = yes
+	if = {
+		limit = { var:mlds_offers >= 2 }
+		trigger_event = { id = mlds.2 }
+	}
+	else = {
+		mlds_claim_if_offered_effect = { HOUSE = achaemenid }
+		mlds_claim_if_offered_effect = { HOUSE = aeacidae }
+		mlds_claim_if_offered_effect = { HOUSE = agathocles }
+		mlds_claim_if_offered_effect = { HOUSE = agiad }
+		mlds_claim_if_offered_effect = { HOUSE = alcimachid }
+		mlds_claim_if_offered_effect = { HOUSE = antigonids }
+		mlds_claim_if_offered_effect = { HOUSE = antipatrid }
+		mlds_claim_if_offered_effect = { HOUSE = argeads }
+		mlds_claim_if_offered_effect = { HOUSE = arsaces }
+		mlds_claim_if_offered_effect = { HOUSE = atropates }
+		mlds_claim_if_offered_effect = { HOUSE = barca }
+		mlds_claim_if_offered_effect = { HOUSE = brennus }
+		mlds_claim_if_offered_effect = { HOUSE = claudii }
+		mlds_claim_if_offered_effect = { HOUSE = cornelii }
+		mlds_claim_if_offered_effect = { HOUSE = demosthenid }
+		mlds_claim_if_offered_effect = { HOUSE = diodotus }
+		mlds_claim_if_offered_effect = { HOUSE = fabii }
+		mlds_claim_if_offered_effect = { HOUSE = illyrius }
+		mlds_claim_if_offered_effect = { HOUSE = lagids }
+		mlds_claim_if_offered_effect = { HOUSE = maurya }
+		mlds_claim_if_offered_effect = { HOUSE = mithridates }
+		mlds_claim_if_offered_effect = { HOUSE = orontid }
+		mlds_claim_if_offered_effect = { HOUSE = seleucids }
+		mlds_claim_if_offered_effect = { HOUSE = sophytid }
+		mlds_claim_if_offered_effect = { HOUSE = spartocid }
+		mlds_claim_if_offered_effect = { HOUSE = superbus }
+		mlds_claim_if_offered_effect = { HOUSE = vercingetorix }
+		mlds_claim_if_offered_effect = { HOUSE = zadok }
+		mlds_claim_if_offered_effect = { HOUSE = aeetes }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_aratus }
+		mlds_claim_if_offered_effect = { HOUSE = attalid }
+		mlds_claim_if_offered_effect = { HOUSE = battiad }
+		mlds_claim_if_offered_effect = { HOUSE = chera }
+		mlds_claim_if_offered_effect = { HOUSE = chola }
+		mlds_claim_if_offered_effect = { HOUSE = dido }
+		mlds_claim_if_offered_effect = { HOUSE = eumenid }
+		mlds_claim_if_offered_effect = { HOUSE = kalinga }
+		mlds_claim_if_offered_effect = { HOUSE = magas }
+		mlds_claim_if_offered_effect = { HOUSE = ariovistid }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_menander }
+		mlds_claim_if_offered_effect = { HOUSE = magonid }
+		mlds_claim_if_offered_effect = { HOUSE = pandya }
+		mlds_claim_if_offered_effect = { HOUSE = pharnabazid }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_porus }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_vijaya }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_zipoetes }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_aretid }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_bharata }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_david }
+		mlds_claim_if_offered_effect = { HOUSE = hannonid }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_obodid }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_pharnavazid }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_shaushtatar }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_forcos }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_pandava }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_arhan }
+		mlds_claim_if_offered_effect = { HOUSE = arganthonios }
+		mlds_claim_if_offered_effect = { HOUSE = antenorid }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_midas }
+		mlds_claim_if_offered_effect = { HOUSE = saba }
+		mlds_claim_if_offered_effect = { HOUSE = ateas }
+		mlds_claim_if_offered_effect = { HOUSE = eurypontid }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_teres }
+		mlds_claim_if_offered_effect = { HOUSE = teucer }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_pylaemenes }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_albion_kings }
+		mlds_claim_if_offered_effect = { HOUSE = blood_of_germanic_kings }
+		mlds_claim_if_offered_effect = { HOUSE = balbid }
+		mlds_claim_if_offered_effect = { HOUSE = hecatomnid }
+		mlds_claim_if_offered_effect = { HOUSE = oxyartid }
+	}
+	remove_variable = mlds_offers
+}
+
+mlds_offer_first_effect = {
+	if = {
+		limit = {
+			scope:mlds_man = { has_trait = mlbl_first_$HOUSE$ }
+			current_ruler = {
+				NOT = { has_trait = mlbl_first_$HOUSE$ }
+			}
+		}
+		mlds_offer_effect = { HOUSE = $HOUSE$ }
+	}
+}
+
+mlds_offer_effect = {
+	scope:mlds_man = { set_variable = mlds_offer_$HOUSE$ }
+	change_variable = {
+		name = mlds_offers
+		add = 1
+	}
+}
+
+mlds_offer_random_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = achaemenid
+					NOT = { has_variable = mlds_offer_achaemenid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_achaemenid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = achaemenid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = aeacidae
+					NOT = { has_variable = mlds_offer_aeacidae }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_aeacidae }
+				}
+			}
+			mlds_offer_effect = { HOUSE = aeacidae }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = agathocles
+					NOT = { has_variable = mlds_offer_agathocles }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_agathocles }
+				}
+			}
+			mlds_offer_effect = { HOUSE = agathocles }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = agiad
+					NOT = { has_variable = mlds_offer_agiad }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_agiad }
+				}
+			}
+			mlds_offer_effect = { HOUSE = agiad }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = alcimachid
+					NOT = { has_variable = mlds_offer_alcimachid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_alcimachid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = alcimachid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = antigonids
+					NOT = { has_variable = mlds_offer_antigonids }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_antigonids }
+				}
+			}
+			mlds_offer_effect = { HOUSE = antigonids }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = antipatrid
+					NOT = { has_variable = mlds_offer_antipatrid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_antipatrid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = antipatrid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = argeads
+					NOT = { has_variable = mlds_offer_argeads }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_argeads }
+				}
+			}
+			mlds_offer_effect = { HOUSE = argeads }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = arsaces
+					NOT = { has_variable = mlds_offer_arsaces }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_arsaces }
+				}
+			}
+			mlds_offer_effect = { HOUSE = arsaces }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = atropates
+					NOT = { has_variable = mlds_offer_atropates }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_atropates }
+				}
+			}
+			mlds_offer_effect = { HOUSE = atropates }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = barca
+					NOT = { has_variable = mlds_offer_barca }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_barca }
+				}
+			}
+			mlds_offer_effect = { HOUSE = barca }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = brennus
+					NOT = { has_variable = mlds_offer_brennus }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_brennus }
+				}
+			}
+			mlds_offer_effect = { HOUSE = brennus }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = claudii
+					NOT = { has_variable = mlds_offer_claudii }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_claudii }
+				}
+			}
+			mlds_offer_effect = { HOUSE = claudii }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = cornelii
+					NOT = { has_variable = mlds_offer_cornelii }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_cornelii }
+				}
+			}
+			mlds_offer_effect = { HOUSE = cornelii }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = demosthenid
+					NOT = { has_variable = mlds_offer_demosthenid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_demosthenid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = demosthenid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = diodotus
+					NOT = { has_variable = mlds_offer_diodotus }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_diodotus }
+				}
+			}
+			mlds_offer_effect = { HOUSE = diodotus }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = fabii
+					NOT = { has_variable = mlds_offer_fabii }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_fabii }
+				}
+			}
+			mlds_offer_effect = { HOUSE = fabii }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = illyrius
+					NOT = { has_variable = mlds_offer_illyrius }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_illyrius }
+				}
+			}
+			mlds_offer_effect = { HOUSE = illyrius }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = lagids
+					NOT = { has_variable = mlds_offer_lagids }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_lagids }
+				}
+			}
+			mlds_offer_effect = { HOUSE = lagids }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = maurya
+					NOT = { has_variable = mlds_offer_maurya }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_maurya }
+				}
+			}
+			mlds_offer_effect = { HOUSE = maurya }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = mithridates
+					NOT = { has_variable = mlds_offer_mithridates }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_mithridates }
+				}
+			}
+			mlds_offer_effect = { HOUSE = mithridates }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = orontid
+					NOT = { has_variable = mlds_offer_orontid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_orontid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = orontid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = seleucids
+					NOT = { has_variable = mlds_offer_seleucids }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_seleucids }
+				}
+			}
+			mlds_offer_effect = { HOUSE = seleucids }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = sophytid
+					NOT = { has_variable = mlds_offer_sophytid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_sophytid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = sophytid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = spartocid
+					NOT = { has_variable = mlds_offer_spartocid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_spartocid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = spartocid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = superbus
+					NOT = { has_variable = mlds_offer_superbus }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_superbus }
+				}
+			}
+			mlds_offer_effect = { HOUSE = superbus }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = vercingetorix
+					NOT = { has_variable = mlds_offer_vercingetorix }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_vercingetorix }
+				}
+			}
+			mlds_offer_effect = { HOUSE = vercingetorix }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = zadok
+					NOT = { has_variable = mlds_offer_zadok }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_zadok }
+				}
+			}
+			mlds_offer_effect = { HOUSE = zadok }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = aeetes
+					NOT = { has_variable = mlds_offer_aeetes }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_aeetes }
+				}
+			}
+			mlds_offer_effect = { HOUSE = aeetes }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_aratus
+					NOT = { has_variable = mlds_offer_blood_of_aratus }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_aratus }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_aratus }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = attalid
+					NOT = { has_variable = mlds_offer_attalid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_attalid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = attalid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = battiad
+					NOT = { has_variable = mlds_offer_battiad }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_battiad }
+				}
+			}
+			mlds_offer_effect = { HOUSE = battiad }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = chera
+					NOT = { has_variable = mlds_offer_chera }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_chera }
+				}
+			}
+			mlds_offer_effect = { HOUSE = chera }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = chola
+					NOT = { has_variable = mlds_offer_chola }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_chola }
+				}
+			}
+			mlds_offer_effect = { HOUSE = chola }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = dido
+					NOT = { has_variable = mlds_offer_dido }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_dido }
+				}
+			}
+			mlds_offer_effect = { HOUSE = dido }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = eumenid
+					NOT = { has_variable = mlds_offer_eumenid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_eumenid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = eumenid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = kalinga
+					NOT = { has_variable = mlds_offer_kalinga }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_kalinga }
+				}
+			}
+			mlds_offer_effect = { HOUSE = kalinga }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = magas
+					NOT = { has_variable = mlds_offer_magas }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_magas }
+				}
+			}
+			mlds_offer_effect = { HOUSE = magas }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = ariovistid
+					NOT = { has_variable = mlds_offer_ariovistid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_ariovistid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = ariovistid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_menander
+					NOT = { has_variable = mlds_offer_blood_of_menander }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_menander }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_menander }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = magonid
+					NOT = { has_variable = mlds_offer_magonid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_magonid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = magonid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = pandya
+					NOT = { has_variable = mlds_offer_pandya }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_pandya }
+				}
+			}
+			mlds_offer_effect = { HOUSE = pandya }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = pharnabazid
+					NOT = { has_variable = mlds_offer_pharnabazid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_pharnabazid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = pharnabazid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_porus
+					NOT = { has_variable = mlds_offer_blood_of_porus }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_porus }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_porus }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_vijaya
+					NOT = { has_variable = mlds_offer_blood_of_vijaya }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_vijaya }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_vijaya }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_zipoetes
+					NOT = { has_variable = mlds_offer_blood_of_zipoetes }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_zipoetes }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_zipoetes }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_aretid
+					NOT = { has_variable = mlds_offer_blood_of_aretid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_aretid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_aretid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_bharata
+					NOT = { has_variable = mlds_offer_blood_of_bharata }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_bharata }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_bharata }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_david
+					NOT = { has_variable = mlds_offer_blood_of_david }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_david }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_david }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = hannonid
+					NOT = { has_variable = mlds_offer_hannonid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_hannonid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = hannonid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_obodid
+					NOT = { has_variable = mlds_offer_blood_of_obodid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_obodid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_obodid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_pharnavazid
+					NOT = { has_variable = mlds_offer_blood_of_pharnavazid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_pharnavazid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_pharnavazid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_shaushtatar
+					NOT = { has_variable = mlds_offer_blood_of_shaushtatar }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_shaushtatar }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_shaushtatar }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_forcos
+					NOT = { has_variable = mlds_offer_blood_of_forcos }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_forcos }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_forcos }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_pandava
+					NOT = { has_variable = mlds_offer_blood_of_pandava }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_pandava }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_pandava }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_arhan
+					NOT = { has_variable = mlds_offer_blood_of_arhan }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_arhan }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_arhan }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = arganthonios
+					NOT = { has_variable = mlds_offer_arganthonios }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_arganthonios }
+				}
+			}
+			mlds_offer_effect = { HOUSE = arganthonios }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = antenorid
+					NOT = { has_variable = mlds_offer_antenorid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_antenorid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = antenorid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_midas
+					NOT = { has_variable = mlds_offer_blood_of_midas }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_midas }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_midas }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = saba
+					NOT = { has_variable = mlds_offer_saba }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_saba }
+				}
+			}
+			mlds_offer_effect = { HOUSE = saba }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = ateas
+					NOT = { has_variable = mlds_offer_ateas }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_ateas }
+				}
+			}
+			mlds_offer_effect = { HOUSE = ateas }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = eurypontid
+					NOT = { has_variable = mlds_offer_eurypontid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_eurypontid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = eurypontid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_teres
+					NOT = { has_variable = mlds_offer_blood_of_teres }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_teres }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_teres }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = teucer
+					NOT = { has_variable = mlds_offer_teucer }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_teucer }
+				}
+			}
+			mlds_offer_effect = { HOUSE = teucer }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_pylaemenes
+					NOT = { has_variable = mlds_offer_blood_of_pylaemenes }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_pylaemenes }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_pylaemenes }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_albion_kings
+					NOT = { has_variable = mlds_offer_blood_of_albion_kings }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_albion_kings }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_albion_kings }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = blood_of_germanic_kings
+					NOT = { has_variable = mlds_offer_blood_of_germanic_kings }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_blood_of_germanic_kings }
+				}
+			}
+			mlds_offer_effect = { HOUSE = blood_of_germanic_kings }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = balbid
+					NOT = { has_variable = mlds_offer_balbid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_balbid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = balbid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = hecatomnid
+					NOT = { has_variable = mlds_offer_hecatomnid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_hecatomnid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = hecatomnid }
+		}
+		1 = {
+			trigger = {
+				scope:mlds_man = {
+					has_trait = oxyartid
+					NOT = { has_variable = mlds_offer_oxyartid }
+				}
+				current_ruler = {
+					NOT = { has_trait = mlbl_first_oxyartid }
+				}
+			}
+			mlds_offer_effect = { HOUSE = oxyartid }
+		}
+	}
+}
+
+mlds_claim_if_offered_effect = {
+	if = {
+		limit = {
+			scope:mlds_man = { has_variable = mlds_offer_$HOUSE$ }
+		}
+		mlds_claim_effect = { HOUSE = $HOUSE$ }
+	}
+}
+
+# A bloodline that is not his first one is harder to press: 10 support less.
+mlds_claim_effect = {
+	scope:mlds_man = {
+		set_variable = mlds_claim_$HOUSE$
+		mlds_clear_offers_effect = yes
+	}
+	if = {
+		limit = {
+			scope:mlds_man = {
+				NOT = { has_trait = mlbl_first_$HOUSE$ }
+			}
+		}
+		change_variable = {
+			name = mlds_support
+			add = -10
+		}
+		mlds_clamp_support_effect = yes
+	}
+}
+
+# Character scope.
+mlds_clear_offers_effect = {
+	if = {
+		limit = { has_variable = mlds_offer_achaemenid }
+		remove_variable = mlds_offer_achaemenid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_aeacidae }
+		remove_variable = mlds_offer_aeacidae
+	}
+	if = {
+		limit = { has_variable = mlds_offer_agathocles }
+		remove_variable = mlds_offer_agathocles
+	}
+	if = {
+		limit = { has_variable = mlds_offer_agiad }
+		remove_variable = mlds_offer_agiad
+	}
+	if = {
+		limit = { has_variable = mlds_offer_alcimachid }
+		remove_variable = mlds_offer_alcimachid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_antigonids }
+		remove_variable = mlds_offer_antigonids
+	}
+	if = {
+		limit = { has_variable = mlds_offer_antipatrid }
+		remove_variable = mlds_offer_antipatrid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_argeads }
+		remove_variable = mlds_offer_argeads
+	}
+	if = {
+		limit = { has_variable = mlds_offer_arsaces }
+		remove_variable = mlds_offer_arsaces
+	}
+	if = {
+		limit = { has_variable = mlds_offer_atropates }
+		remove_variable = mlds_offer_atropates
+	}
+	if = {
+		limit = { has_variable = mlds_offer_barca }
+		remove_variable = mlds_offer_barca
+	}
+	if = {
+		limit = { has_variable = mlds_offer_brennus }
+		remove_variable = mlds_offer_brennus
+	}
+	if = {
+		limit = { has_variable = mlds_offer_claudii }
+		remove_variable = mlds_offer_claudii
+	}
+	if = {
+		limit = { has_variable = mlds_offer_cornelii }
+		remove_variable = mlds_offer_cornelii
+	}
+	if = {
+		limit = { has_variable = mlds_offer_demosthenid }
+		remove_variable = mlds_offer_demosthenid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_diodotus }
+		remove_variable = mlds_offer_diodotus
+	}
+	if = {
+		limit = { has_variable = mlds_offer_fabii }
+		remove_variable = mlds_offer_fabii
+	}
+	if = {
+		limit = { has_variable = mlds_offer_illyrius }
+		remove_variable = mlds_offer_illyrius
+	}
+	if = {
+		limit = { has_variable = mlds_offer_lagids }
+		remove_variable = mlds_offer_lagids
+	}
+	if = {
+		limit = { has_variable = mlds_offer_maurya }
+		remove_variable = mlds_offer_maurya
+	}
+	if = {
+		limit = { has_variable = mlds_offer_mithridates }
+		remove_variable = mlds_offer_mithridates
+	}
+	if = {
+		limit = { has_variable = mlds_offer_orontid }
+		remove_variable = mlds_offer_orontid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_seleucids }
+		remove_variable = mlds_offer_seleucids
+	}
+	if = {
+		limit = { has_variable = mlds_offer_sophytid }
+		remove_variable = mlds_offer_sophytid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_spartocid }
+		remove_variable = mlds_offer_spartocid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_superbus }
+		remove_variable = mlds_offer_superbus
+	}
+	if = {
+		limit = { has_variable = mlds_offer_vercingetorix }
+		remove_variable = mlds_offer_vercingetorix
+	}
+	if = {
+		limit = { has_variable = mlds_offer_zadok }
+		remove_variable = mlds_offer_zadok
+	}
+	if = {
+		limit = { has_variable = mlds_offer_aeetes }
+		remove_variable = mlds_offer_aeetes
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_aratus }
+		remove_variable = mlds_offer_blood_of_aratus
+	}
+	if = {
+		limit = { has_variable = mlds_offer_attalid }
+		remove_variable = mlds_offer_attalid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_battiad }
+		remove_variable = mlds_offer_battiad
+	}
+	if = {
+		limit = { has_variable = mlds_offer_chera }
+		remove_variable = mlds_offer_chera
+	}
+	if = {
+		limit = { has_variable = mlds_offer_chola }
+		remove_variable = mlds_offer_chola
+	}
+	if = {
+		limit = { has_variable = mlds_offer_dido }
+		remove_variable = mlds_offer_dido
+	}
+	if = {
+		limit = { has_variable = mlds_offer_eumenid }
+		remove_variable = mlds_offer_eumenid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_kalinga }
+		remove_variable = mlds_offer_kalinga
+	}
+	if = {
+		limit = { has_variable = mlds_offer_magas }
+		remove_variable = mlds_offer_magas
+	}
+	if = {
+		limit = { has_variable = mlds_offer_ariovistid }
+		remove_variable = mlds_offer_ariovistid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_menander }
+		remove_variable = mlds_offer_blood_of_menander
+	}
+	if = {
+		limit = { has_variable = mlds_offer_magonid }
+		remove_variable = mlds_offer_magonid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_pandya }
+		remove_variable = mlds_offer_pandya
+	}
+	if = {
+		limit = { has_variable = mlds_offer_pharnabazid }
+		remove_variable = mlds_offer_pharnabazid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_porus }
+		remove_variable = mlds_offer_blood_of_porus
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_vijaya }
+		remove_variable = mlds_offer_blood_of_vijaya
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_zipoetes }
+		remove_variable = mlds_offer_blood_of_zipoetes
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_aretid }
+		remove_variable = mlds_offer_blood_of_aretid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_bharata }
+		remove_variable = mlds_offer_blood_of_bharata
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_david }
+		remove_variable = mlds_offer_blood_of_david
+	}
+	if = {
+		limit = { has_variable = mlds_offer_hannonid }
+		remove_variable = mlds_offer_hannonid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_obodid }
+		remove_variable = mlds_offer_blood_of_obodid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_pharnavazid }
+		remove_variable = mlds_offer_blood_of_pharnavazid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_shaushtatar }
+		remove_variable = mlds_offer_blood_of_shaushtatar
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_forcos }
+		remove_variable = mlds_offer_blood_of_forcos
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_pandava }
+		remove_variable = mlds_offer_blood_of_pandava
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_arhan }
+		remove_variable = mlds_offer_blood_of_arhan
+	}
+	if = {
+		limit = { has_variable = mlds_offer_arganthonios }
+		remove_variable = mlds_offer_arganthonios
+	}
+	if = {
+		limit = { has_variable = mlds_offer_antenorid }
+		remove_variable = mlds_offer_antenorid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_midas }
+		remove_variable = mlds_offer_blood_of_midas
+	}
+	if = {
+		limit = { has_variable = mlds_offer_saba }
+		remove_variable = mlds_offer_saba
+	}
+	if = {
+		limit = { has_variable = mlds_offer_ateas }
+		remove_variable = mlds_offer_ateas
+	}
+	if = {
+		limit = { has_variable = mlds_offer_eurypontid }
+		remove_variable = mlds_offer_eurypontid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_teres }
+		remove_variable = mlds_offer_blood_of_teres
+	}
+	if = {
+		limit = { has_variable = mlds_offer_teucer }
+		remove_variable = mlds_offer_teucer
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_pylaemenes }
+		remove_variable = mlds_offer_blood_of_pylaemenes
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_albion_kings }
+		remove_variable = mlds_offer_blood_of_albion_kings
+	}
+	if = {
+		limit = { has_variable = mlds_offer_blood_of_germanic_kings }
+		remove_variable = mlds_offer_blood_of_germanic_kings
+	}
+	if = {
+		limit = { has_variable = mlds_offer_balbid }
+		remove_variable = mlds_offer_balbid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_hecatomnid }
+		remove_variable = mlds_offer_hecatomnid
+	}
+	if = {
+		limit = { has_variable = mlds_offer_oxyartid }
+		remove_variable = mlds_offer_oxyartid
+	}
+}
+mlds_clear_claims_effect = {
+	if = {
+		limit = { has_variable = mlds_claim_achaemenid }
+		remove_variable = mlds_claim_achaemenid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_aeacidae }
+		remove_variable = mlds_claim_aeacidae
+	}
+	if = {
+		limit = { has_variable = mlds_claim_agathocles }
+		remove_variable = mlds_claim_agathocles
+	}
+	if = {
+		limit = { has_variable = mlds_claim_agiad }
+		remove_variable = mlds_claim_agiad
+	}
+	if = {
+		limit = { has_variable = mlds_claim_alcimachid }
+		remove_variable = mlds_claim_alcimachid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_antigonids }
+		remove_variable = mlds_claim_antigonids
+	}
+	if = {
+		limit = { has_variable = mlds_claim_antipatrid }
+		remove_variable = mlds_claim_antipatrid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_argeads }
+		remove_variable = mlds_claim_argeads
+	}
+	if = {
+		limit = { has_variable = mlds_claim_arsaces }
+		remove_variable = mlds_claim_arsaces
+	}
+	if = {
+		limit = { has_variable = mlds_claim_atropates }
+		remove_variable = mlds_claim_atropates
+	}
+	if = {
+		limit = { has_variable = mlds_claim_barca }
+		remove_variable = mlds_claim_barca
+	}
+	if = {
+		limit = { has_variable = mlds_claim_brennus }
+		remove_variable = mlds_claim_brennus
+	}
+	if = {
+		limit = { has_variable = mlds_claim_claudii }
+		remove_variable = mlds_claim_claudii
+	}
+	if = {
+		limit = { has_variable = mlds_claim_cornelii }
+		remove_variable = mlds_claim_cornelii
+	}
+	if = {
+		limit = { has_variable = mlds_claim_demosthenid }
+		remove_variable = mlds_claim_demosthenid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_diodotus }
+		remove_variable = mlds_claim_diodotus
+	}
+	if = {
+		limit = { has_variable = mlds_claim_fabii }
+		remove_variable = mlds_claim_fabii
+	}
+	if = {
+		limit = { has_variable = mlds_claim_illyrius }
+		remove_variable = mlds_claim_illyrius
+	}
+	if = {
+		limit = { has_variable = mlds_claim_lagids }
+		remove_variable = mlds_claim_lagids
+	}
+	if = {
+		limit = { has_variable = mlds_claim_maurya }
+		remove_variable = mlds_claim_maurya
+	}
+	if = {
+		limit = { has_variable = mlds_claim_mithridates }
+		remove_variable = mlds_claim_mithridates
+	}
+	if = {
+		limit = { has_variable = mlds_claim_orontid }
+		remove_variable = mlds_claim_orontid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_seleucids }
+		remove_variable = mlds_claim_seleucids
+	}
+	if = {
+		limit = { has_variable = mlds_claim_sophytid }
+		remove_variable = mlds_claim_sophytid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_spartocid }
+		remove_variable = mlds_claim_spartocid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_superbus }
+		remove_variable = mlds_claim_superbus
+	}
+	if = {
+		limit = { has_variable = mlds_claim_vercingetorix }
+		remove_variable = mlds_claim_vercingetorix
+	}
+	if = {
+		limit = { has_variable = mlds_claim_zadok }
+		remove_variable = mlds_claim_zadok
+	}
+	if = {
+		limit = { has_variable = mlds_claim_aeetes }
+		remove_variable = mlds_claim_aeetes
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_aratus }
+		remove_variable = mlds_claim_blood_of_aratus
+	}
+	if = {
+		limit = { has_variable = mlds_claim_attalid }
+		remove_variable = mlds_claim_attalid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_battiad }
+		remove_variable = mlds_claim_battiad
+	}
+	if = {
+		limit = { has_variable = mlds_claim_chera }
+		remove_variable = mlds_claim_chera
+	}
+	if = {
+		limit = { has_variable = mlds_claim_chola }
+		remove_variable = mlds_claim_chola
+	}
+	if = {
+		limit = { has_variable = mlds_claim_dido }
+		remove_variable = mlds_claim_dido
+	}
+	if = {
+		limit = { has_variable = mlds_claim_eumenid }
+		remove_variable = mlds_claim_eumenid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_kalinga }
+		remove_variable = mlds_claim_kalinga
+	}
+	if = {
+		limit = { has_variable = mlds_claim_magas }
+		remove_variable = mlds_claim_magas
+	}
+	if = {
+		limit = { has_variable = mlds_claim_ariovistid }
+		remove_variable = mlds_claim_ariovistid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_menander }
+		remove_variable = mlds_claim_blood_of_menander
+	}
+	if = {
+		limit = { has_variable = mlds_claim_magonid }
+		remove_variable = mlds_claim_magonid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_pandya }
+		remove_variable = mlds_claim_pandya
+	}
+	if = {
+		limit = { has_variable = mlds_claim_pharnabazid }
+		remove_variable = mlds_claim_pharnabazid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_porus }
+		remove_variable = mlds_claim_blood_of_porus
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_vijaya }
+		remove_variable = mlds_claim_blood_of_vijaya
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_zipoetes }
+		remove_variable = mlds_claim_blood_of_zipoetes
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_aretid }
+		remove_variable = mlds_claim_blood_of_aretid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_bharata }
+		remove_variable = mlds_claim_blood_of_bharata
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_david }
+		remove_variable = mlds_claim_blood_of_david
+	}
+	if = {
+		limit = { has_variable = mlds_claim_hannonid }
+		remove_variable = mlds_claim_hannonid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_obodid }
+		remove_variable = mlds_claim_blood_of_obodid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_pharnavazid }
+		remove_variable = mlds_claim_blood_of_pharnavazid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_shaushtatar }
+		remove_variable = mlds_claim_blood_of_shaushtatar
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_forcos }
+		remove_variable = mlds_claim_blood_of_forcos
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_pandava }
+		remove_variable = mlds_claim_blood_of_pandava
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_arhan }
+		remove_variable = mlds_claim_blood_of_arhan
+	}
+	if = {
+		limit = { has_variable = mlds_claim_arganthonios }
+		remove_variable = mlds_claim_arganthonios
+	}
+	if = {
+		limit = { has_variable = mlds_claim_antenorid }
+		remove_variable = mlds_claim_antenorid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_midas }
+		remove_variable = mlds_claim_blood_of_midas
+	}
+	if = {
+		limit = { has_variable = mlds_claim_saba }
+		remove_variable = mlds_claim_saba
+	}
+	if = {
+		limit = { has_variable = mlds_claim_ateas }
+		remove_variable = mlds_claim_ateas
+	}
+	if = {
+		limit = { has_variable = mlds_claim_eurypontid }
+		remove_variable = mlds_claim_eurypontid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_teres }
+		remove_variable = mlds_claim_blood_of_teres
+	}
+	if = {
+		limit = { has_variable = mlds_claim_teucer }
+		remove_variable = mlds_claim_teucer
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_pylaemenes }
+		remove_variable = mlds_claim_blood_of_pylaemenes
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_albion_kings }
+		remove_variable = mlds_claim_blood_of_albion_kings
+	}
+	if = {
+		limit = { has_variable = mlds_claim_blood_of_germanic_kings }
+		remove_variable = mlds_claim_blood_of_germanic_kings
+	}
+	if = {
+		limit = { has_variable = mlds_claim_balbid }
+		remove_variable = mlds_claim_balbid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_hecatomnid }
+		remove_variable = mlds_claim_hecatomnid
+	}
+	if = {
+		limit = { has_variable = mlds_claim_oxyartid }
+		remove_variable = mlds_claim_oxyartid
+	}
+}
+
+# Character scope. The claimed bloodline becomes the first one, for him and for his children.
+mlds_take_blood_effect = {
+	mlds_take_house_effect = { HOUSE = achaemenid }
+	mlds_take_house_effect = { HOUSE = aeacidae }
+	mlds_take_house_effect = { HOUSE = agathocles }
+	mlds_take_house_effect = { HOUSE = agiad }
+	mlds_take_house_effect = { HOUSE = alcimachid }
+	mlds_take_house_effect = { HOUSE = antigonids }
+	mlds_take_house_effect = { HOUSE = antipatrid }
+	mlds_take_house_effect = { HOUSE = argeads }
+	mlds_take_house_effect = { HOUSE = arsaces }
+	mlds_take_house_effect = { HOUSE = atropates }
+	mlds_take_house_effect = { HOUSE = barca }
+	mlds_take_house_effect = { HOUSE = brennus }
+	mlds_take_house_effect = { HOUSE = claudii }
+	mlds_take_house_effect = { HOUSE = cornelii }
+	mlds_take_house_effect = { HOUSE = demosthenid }
+	mlds_take_house_effect = { HOUSE = diodotus }
+	mlds_take_house_effect = { HOUSE = fabii }
+	mlds_take_house_effect = { HOUSE = illyrius }
+	mlds_take_house_effect = { HOUSE = lagids }
+	mlds_take_house_effect = { HOUSE = maurya }
+	mlds_take_house_effect = { HOUSE = mithridates }
+	mlds_take_house_effect = { HOUSE = orontid }
+	mlds_take_house_effect = { HOUSE = seleucids }
+	mlds_take_house_effect = { HOUSE = sophytid }
+	mlds_take_house_effect = { HOUSE = spartocid }
+	mlds_take_house_effect = { HOUSE = superbus }
+	mlds_take_house_effect = { HOUSE = vercingetorix }
+	mlds_take_house_effect = { HOUSE = zadok }
+	mlds_take_house_effect = { HOUSE = aeetes }
+	mlds_take_house_effect = { HOUSE = blood_of_aratus }
+	mlds_take_house_effect = { HOUSE = attalid }
+	mlds_take_house_effect = { HOUSE = battiad }
+	mlds_take_house_effect = { HOUSE = chera }
+	mlds_take_house_effect = { HOUSE = chola }
+	mlds_take_house_effect = { HOUSE = dido }
+	mlds_take_house_effect = { HOUSE = eumenid }
+	mlds_take_house_effect = { HOUSE = kalinga }
+	mlds_take_house_effect = { HOUSE = magas }
+	mlds_take_house_effect = { HOUSE = ariovistid }
+	mlds_take_house_effect = { HOUSE = blood_of_menander }
+	mlds_take_house_effect = { HOUSE = magonid }
+	mlds_take_house_effect = { HOUSE = pandya }
+	mlds_take_house_effect = { HOUSE = pharnabazid }
+	mlds_take_house_effect = { HOUSE = blood_of_porus }
+	mlds_take_house_effect = { HOUSE = blood_of_vijaya }
+	mlds_take_house_effect = { HOUSE = blood_of_zipoetes }
+	mlds_take_house_effect = { HOUSE = blood_of_aretid }
+	mlds_take_house_effect = { HOUSE = blood_of_bharata }
+	mlds_take_house_effect = { HOUSE = blood_of_david }
+	mlds_take_house_effect = { HOUSE = hannonid }
+	mlds_take_house_effect = { HOUSE = blood_of_obodid }
+	mlds_take_house_effect = { HOUSE = blood_of_pharnavazid }
+	mlds_take_house_effect = { HOUSE = blood_of_shaushtatar }
+	mlds_take_house_effect = { HOUSE = blood_of_forcos }
+	mlds_take_house_effect = { HOUSE = blood_of_pandava }
+	mlds_take_house_effect = { HOUSE = blood_of_arhan }
+	mlds_take_house_effect = { HOUSE = arganthonios }
+	mlds_take_house_effect = { HOUSE = antenorid }
+	mlds_take_house_effect = { HOUSE = blood_of_midas }
+	mlds_take_house_effect = { HOUSE = saba }
+	mlds_take_house_effect = { HOUSE = ateas }
+	mlds_take_house_effect = { HOUSE = eurypontid }
+	mlds_take_house_effect = { HOUSE = blood_of_teres }
+	mlds_take_house_effect = { HOUSE = teucer }
+	mlds_take_house_effect = { HOUSE = blood_of_pylaemenes }
+	mlds_take_house_effect = { HOUSE = blood_of_albion_kings }
+	mlds_take_house_effect = { HOUSE = blood_of_germanic_kings }
+	mlds_take_house_effect = { HOUSE = balbid }
+	mlds_take_house_effect = { HOUSE = hecatomnid }
+	mlds_take_house_effect = { HOUSE = oxyartid }
+	mlds_clear_claims_effect = yes
+}
+
+mlds_take_house_effect = {
+	if = {
+		limit = {
+			has_variable = mlds_claim_$HOUSE$
+			has_trait = $HOUSE$
+			NOT = { has_trait = mlbl_first_$HOUSE$ }
+		}
+		mlds_clear_firsts_effect = yes
+		mlbl_make_first_effect = { HOUSE = $HOUSE$ }
+		every_child = {
+			limit = {
+				is_alive = yes
+				has_trait = $HOUSE$
+			}
+			mlds_clear_firsts_effect = yes
+			mlbl_make_first_effect = { HOUSE = $HOUSE$ }
+		}
+	}
+}
+
+mlds_clear_firsts_effect = {
+	if = {
+		limit = { has_trait = mlbl_first_achaemenid }
+		remove_trait = mlbl_first_achaemenid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_aeacidae }
+		remove_trait = mlbl_first_aeacidae
+	}
+	if = {
+		limit = { has_trait = mlbl_first_agathocles }
+		remove_trait = mlbl_first_agathocles
+	}
+	if = {
+		limit = { has_trait = mlbl_first_agiad }
+		remove_trait = mlbl_first_agiad
+	}
+	if = {
+		limit = { has_trait = mlbl_first_alcimachid }
+		remove_trait = mlbl_first_alcimachid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_antigonids }
+		remove_trait = mlbl_first_antigonids
+	}
+	if = {
+		limit = { has_trait = mlbl_first_antipatrid }
+		remove_trait = mlbl_first_antipatrid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_argeads }
+		remove_trait = mlbl_first_argeads
+	}
+	if = {
+		limit = { has_trait = mlbl_first_arsaces }
+		remove_trait = mlbl_first_arsaces
+	}
+	if = {
+		limit = { has_trait = mlbl_first_atropates }
+		remove_trait = mlbl_first_atropates
+	}
+	if = {
+		limit = { has_trait = mlbl_first_barca }
+		remove_trait = mlbl_first_barca
+	}
+	if = {
+		limit = { has_trait = mlbl_first_brennus }
+		remove_trait = mlbl_first_brennus
+	}
+	if = {
+		limit = { has_trait = mlbl_first_claudii }
+		remove_trait = mlbl_first_claudii
+	}
+	if = {
+		limit = { has_trait = mlbl_first_cornelii }
+		remove_trait = mlbl_first_cornelii
+	}
+	if = {
+		limit = { has_trait = mlbl_first_demosthenid }
+		remove_trait = mlbl_first_demosthenid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_diodotus }
+		remove_trait = mlbl_first_diodotus
+	}
+	if = {
+		limit = { has_trait = mlbl_first_fabii }
+		remove_trait = mlbl_first_fabii
+	}
+	if = {
+		limit = { has_trait = mlbl_first_illyrius }
+		remove_trait = mlbl_first_illyrius
+	}
+	if = {
+		limit = { has_trait = mlbl_first_lagids }
+		remove_trait = mlbl_first_lagids
+	}
+	if = {
+		limit = { has_trait = mlbl_first_maurya }
+		remove_trait = mlbl_first_maurya
+	}
+	if = {
+		limit = { has_trait = mlbl_first_mithridates }
+		remove_trait = mlbl_first_mithridates
+	}
+	if = {
+		limit = { has_trait = mlbl_first_orontid }
+		remove_trait = mlbl_first_orontid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_seleucids }
+		remove_trait = mlbl_first_seleucids
+	}
+	if = {
+		limit = { has_trait = mlbl_first_sophytid }
+		remove_trait = mlbl_first_sophytid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_spartocid }
+		remove_trait = mlbl_first_spartocid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_superbus }
+		remove_trait = mlbl_first_superbus
+	}
+	if = {
+		limit = { has_trait = mlbl_first_vercingetorix }
+		remove_trait = mlbl_first_vercingetorix
+	}
+	if = {
+		limit = { has_trait = mlbl_first_zadok }
+		remove_trait = mlbl_first_zadok
+	}
+	if = {
+		limit = { has_trait = mlbl_first_aeetes }
+		remove_trait = mlbl_first_aeetes
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_aratus }
+		remove_trait = mlbl_first_blood_of_aratus
+	}
+	if = {
+		limit = { has_trait = mlbl_first_attalid }
+		remove_trait = mlbl_first_attalid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_battiad }
+		remove_trait = mlbl_first_battiad
+	}
+	if = {
+		limit = { has_trait = mlbl_first_chera }
+		remove_trait = mlbl_first_chera
+	}
+	if = {
+		limit = { has_trait = mlbl_first_chola }
+		remove_trait = mlbl_first_chola
+	}
+	if = {
+		limit = { has_trait = mlbl_first_dido }
+		remove_trait = mlbl_first_dido
+	}
+	if = {
+		limit = { has_trait = mlbl_first_eumenid }
+		remove_trait = mlbl_first_eumenid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_kalinga }
+		remove_trait = mlbl_first_kalinga
+	}
+	if = {
+		limit = { has_trait = mlbl_first_magas }
+		remove_trait = mlbl_first_magas
+	}
+	if = {
+		limit = { has_trait = mlbl_first_ariovistid }
+		remove_trait = mlbl_first_ariovistid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_menander }
+		remove_trait = mlbl_first_blood_of_menander
+	}
+	if = {
+		limit = { has_trait = mlbl_first_magonid }
+		remove_trait = mlbl_first_magonid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_pandya }
+		remove_trait = mlbl_first_pandya
+	}
+	if = {
+		limit = { has_trait = mlbl_first_pharnabazid }
+		remove_trait = mlbl_first_pharnabazid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_porus }
+		remove_trait = mlbl_first_blood_of_porus
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_vijaya }
+		remove_trait = mlbl_first_blood_of_vijaya
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_zipoetes }
+		remove_trait = mlbl_first_blood_of_zipoetes
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_aretid }
+		remove_trait = mlbl_first_blood_of_aretid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_bharata }
+		remove_trait = mlbl_first_blood_of_bharata
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_david }
+		remove_trait = mlbl_first_blood_of_david
+	}
+	if = {
+		limit = { has_trait = mlbl_first_hannonid }
+		remove_trait = mlbl_first_hannonid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_obodid }
+		remove_trait = mlbl_first_blood_of_obodid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_pharnavazid }
+		remove_trait = mlbl_first_blood_of_pharnavazid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_shaushtatar }
+		remove_trait = mlbl_first_blood_of_shaushtatar
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_forcos }
+		remove_trait = mlbl_first_blood_of_forcos
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_pandava }
+		remove_trait = mlbl_first_blood_of_pandava
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_arhan }
+		remove_trait = mlbl_first_blood_of_arhan
+	}
+	if = {
+		limit = { has_trait = mlbl_first_arganthonios }
+		remove_trait = mlbl_first_arganthonios
+	}
+	if = {
+		limit = { has_trait = mlbl_first_antenorid }
+		remove_trait = mlbl_first_antenorid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_midas }
+		remove_trait = mlbl_first_blood_of_midas
+	}
+	if = {
+		limit = { has_trait = mlbl_first_saba }
+		remove_trait = mlbl_first_saba
+	}
+	if = {
+		limit = { has_trait = mlbl_first_ateas }
+		remove_trait = mlbl_first_ateas
+	}
+	if = {
+		limit = { has_trait = mlbl_first_eurypontid }
+		remove_trait = mlbl_first_eurypontid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_teres }
+		remove_trait = mlbl_first_blood_of_teres
+	}
+	if = {
+		limit = { has_trait = mlbl_first_teucer }
+		remove_trait = mlbl_first_teucer
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_pylaemenes }
+		remove_trait = mlbl_first_blood_of_pylaemenes
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_albion_kings }
+		remove_trait = mlbl_first_blood_of_albion_kings
+	}
+	if = {
+		limit = { has_trait = mlbl_first_blood_of_germanic_kings }
+		remove_trait = mlbl_first_blood_of_germanic_kings
+	}
+	if = {
+		limit = { has_trait = mlbl_first_balbid }
+		remove_trait = mlbl_first_balbid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_hecatomnid }
+		remove_trait = mlbl_first_hecatomnid
+	}
+	if = {
+		limit = { has_trait = mlbl_first_oxyartid }
+		remove_trait = mlbl_first_oxyartid
+	}
+}
+
+# ----- Building his support
+
+# $AMOUNT$ = 10, 15, 20 or 25 (tooltips mlds_up_$AMOUNT$_tt); down: 15.
+mlds_up_effect = {
+	custom_tooltip = mlds_up_$AMOUNT$_tt
+	hidden_effect = {
+		change_variable = {
+			name = mlds_support
+			add = $AMOUNT$
+		}
+		mlds_clamp_support_effect = yes
+	}
+}
+mlds_down_effect = {
+	change_variable = {
+		name = mlds_support
+		subtract = $AMOUNT$
+	}
+	mlds_clamp_support_effect = yes
+}
+mlds_clamp_support_effect = {
+	clamp_variable = {
+		name = mlds_support
+		min = 0
+		max = 100
+	}
+}
+
+# The next event comes in about a year.
+mlds_next_step_effect = {
+	hidden_effect = {
+		set_variable = {
+			name = mlds_step
+			value = $STEP$
+		}
+		set_variable = {
+			name = mlds_wait
+			days = 330
+		}
+	}
+}
+
+mlds_save_scopes_effect = {
+	var:mlds_contender = { save_scope_as = mlds_man }
+	current_ruler = { save_scope_as = mlds_king }
+}
+
+# Monthly while a claim is pressed: sends the next event, or ends the claim if he is gone.
+mlds_monthly_effect = {
+	if = {
+		limit = {
+			NOT = { mlds_claim_alive_trigger = yes }
+		}
+		trigger_event = { id = mlds.90 }
+	}
+	else_if = {
+		limit = { var:mlds_contender = { is_ruler = yes } }
+		trigger_event = { id = mlds.7 }
+	}
+	else_if = {
+		limit = {
+			has_civil_war = no
+			NOT = { has_variable = mlds_heir }
+			NOT = { has_variable = mlds_wait }
+		}
+		# If the window stays open, or something stops the event, it is not sent again for a while.
+		set_variable = {
+			name = mlds_wait
+			days = 180
+		}
+		if = {
+			limit = { var:mlds_step = 0 }
+			trigger_event = { id = mlds.10 }
+		}
+		else_if = {
+			limit = { var:mlds_step = 1 }
+			trigger_event = { id = mlds.11 }
+		}
+		else_if = {
+			limit = { var:mlds_step = 2 }
+			trigger_event = { id = mlds.12 }
+		}
+		else = {
+			trigger_event = { id = mlds.20 }
+		}
+	}
+}
+
+# The claim is dropped. A man the people love costs tyranny.
+mlds_drop_effect = {
+	if = {
+		limit = { var:mlds_kind = 5 }
+		add_tyranny = 5
+	}
+	scope:mlds_man = { add_loyalty = mlds_loyalty_abandoned }
+	custom_tooltip = mlds_chain_ends_tt
+	hidden_effect = {
+		mlds_cleanup_effect = yes
+		mlds_start_cooldown_effect = yes
+	}
+}
+
+# ----- The throne
+
+# scope:mlds_man takes the crown from scope:mlds_king. The variables go first, so that the change
+# of ruler is not taken for a natural succession.
+mlds_crown_effect = {
+	mlds_mark_old_house_effect = yes
+	remove_variable = mlds_contender
+	scope:mlds_man = {
+		if = {
+			limit = { has_character_modifier = foreign_citizen }
+			remove_character_modifier = foreign_citizen
+		}
+		remove_all_positions = yes
+		mlds_take_blood_effect = yes
+	}
+	set_as_ruler = scope:mlds_man
+}
+
+# The family that loses the throne remembers it (40 years, as an heir may wait long). Not when a prince of the same
+# family takes it.
+mlds_mark_old_house_effect = {
+	if = {
+		limit = { scope:mlds_man = { from_ruler_family = no } }
+		every_character = {
+			limit = {
+				from_ruler_family = yes
+				is_alive = yes
+			}
+			set_variable = {
+				name = mlds_old_blood
+				days = 14600
+			}
+		}
+	}
+}
+
+mlds_name_heir_effect = {
+	mlds_mark_old_house_effect = yes
+	set_variable = mlds_heir
+	# He may wait for decades: the court gets used to him.
+	if = {
+		limit = { has_country_modifier = mlds_claimant_at_court }
+		remove_country_modifier = mlds_claimant_at_court
+	}
+	if = {
+		limit = {
+			NOT = { has_law = elective_succession_law }
+		}
+		every_character = {
+			limit = { has_triggered_character_modifier = nominated_heir_modifier }
+			remove_triggered_character_modifier = nominated_heir_modifier
+		}
+		scope:mlds_man = {
+			add_triggered_character_modifier = {
+				name = nominated_heir_modifier
+				duration = -1
+			}
+		}
+	}
+}
+
+# His reign begins (shown in the event).
+mlds_new_reign_effect = {
+	add_country_modifier = {
+		name = mlds_new_blood
+		duration = 3650
+	}
+	if = {
+		limit = {
+			any_character = { mlds_fallen_house_member_trigger = yes }
+		}
+		custom_tooltip = mlds_fallen_house_tt
+		hidden_effect = {
+			every_character = {
+				limit = { mlds_fallen_house_member_trigger = yes }
+				add_loyalty = mlds_loyalty_fallen_house
+			}
+			set_variable = {
+				name = mlds_comeback
+				days = 7300
+			}
+			set_variable = {
+				name = mlds_quiet
+				days = 1825
+			}
+		}
+	}
+	# His father's nation gets its gold back.
+	if = {
+		limit = {
+			has_variable = mlds_patron
+			exists = var:mlds_patron
+			var:mlds_patron = { has_land = yes }
+		}
+		custom_tooltip = mlds_patron_tt
+		hidden_effect = {
+			var:mlds_patron = {
+				add_treasury = root.mlds_cost_big_svalue
+				add_opinion = {
+					modifier = mlds_son_on_the_throne
+					target = root
+				}
+			}
+			add_treasury = {
+				value = mlds_cost_big_svalue
+				multiply = -1
+			}
+		}
+	}
+	hidden_effect = {
+		mlds_cleanup_effect = yes
+		mlds_start_cooldown_effect = yes
+	}
+}
+
+# Removes every trace of a claim except the cooldown and the fallen house.
+mlds_cleanup_effect = {
+	if = {
+		limit = {
+			has_variable = mlds_contender
+			exists = var:mlds_contender
+		}
+		var:mlds_contender = {
+			mlds_clear_offers_effect = yes
+			mlds_clear_claims_effect = yes
+		}
+	}
+	if = {
+		limit = { has_variable = mlds_contender }
+		remove_variable = mlds_contender
+	}
+	if = {
+		limit = { has_variable = mlds_support }
+		remove_variable = mlds_support
+	}
+	if = {
+		limit = { has_variable = mlds_kind }
+		remove_variable = mlds_kind
+	}
+	if = {
+		limit = { has_variable = mlds_step }
+		remove_variable = mlds_step
+	}
+	if = {
+		limit = { has_variable = mlds_wait }
+		remove_variable = mlds_wait
+	}
+	if = {
+		limit = { has_variable = mlds_heir }
+		remove_variable = mlds_heir
+	}
+	if = {
+		limit = { has_variable = mlds_patron }
+		remove_variable = mlds_patron
+	}
+	if = {
+		limit = { has_variable = mlds_revolution }
+		remove_variable = mlds_revolution
+	}
+	if = {
+		limit = { has_variable = mlds_old_war }
+		remove_variable = mlds_old_war
+	}
+	if = {
+		limit = { has_country_modifier = mlds_claimant_at_court }
+		remove_country_modifier = mlds_claimant_at_court
+	}
+}
+
+mlds_start_cooldown_effect = {
+	set_variable = {
+		name = mlds_cooldown
+		days = 3650
+	}
+}
+
+# ----- Civil war
+
+# scope:mlds_rebel leads the rebels, with a share of the states outside the capital's
+# (mlds_rebel_states_svalue), next to the land they already hold first, and part of the treasury.
+# Same method as The Throne Thrown Down.
+mlds_start_civil_war_effect = {
+	set_variable = {
+		name = mlds_cw_counter
+		value = mlds_rebel_states_svalue
+	}
+	set_variable = {
+		name = mlds_cw_cities
+		value = mlds_rebel_cities_svalue
+	}
+	set_variable = {
+		name = mlds_cw_gold
+		value = mlds_rebel_gold_svalue
+	}
+	add_stability = -10
+	scope:mlds_rebel = { remove_all_positions = yes }
+	start_civil_war = scope:mlds_rebel
+	scope:mlds_rebel.employer = { save_scope_as = mlds_rebels }
+	if = {
+		limit = {
+			NOT = { scope:mlds_rebels = root }
+		}
+		# The game has already given the rebels some states (disloyal governors and generals):
+		# they count towards the share, and what goes beyond it comes back.
+		scope:mlds_rebels = {
+			every_country_state = {
+				root = {
+					change_variable = {
+						name = mlds_cw_counter
+						subtract = 1
+					}
+				}
+			}
+		}
+		while = {
+			limit = {
+				root.var:mlds_cw_counter <= -1
+				scope:mlds_rebels = {
+					any_country_state = { is_capital_state = no }
+				}
+			}
+			scope:mlds_rebels = {
+				random_country_state = {
+					limit = { is_capital_state = no }
+					every_state_province = {
+						set_owned_by = root
+					}
+				}
+			}
+			root = {
+				change_variable = {
+					name = mlds_cw_counter
+					add = 1
+				}
+			}
+		}
+		while = {
+			limit = {
+				root.var:mlds_cw_counter > 0
+				any_country_state = { is_capital_state = no }
+			}
+			random_country_state = {
+				limit = { is_capital_state = no }
+				weight = {
+					modifier = {
+						factor = 10000
+						any_state_province = {
+							any_neighbor_province = {
+								has_owner = yes
+								owner = scope:mlds_rebels
+							}
+						}
+					}
+				}
+				every_state_province = {
+					set_owned_by = scope:mlds_rebels
+				}
+			}
+			root = {
+				change_variable = {
+					name = mlds_cw_counter
+					subtract = 1
+				}
+			}
+		}
+		# A nation with only its capital state hands over territories instead.
+		if = {
+			limit = {
+				scope:mlds_rebels = { num_of_cities < 1 }
+				num_of_cities >= 2
+			}
+			while = {
+				limit = {
+					root.var:mlds_cw_cities > 0
+					any_owned_province = {
+						NOT = { this = root.capital_scope }
+					}
+				}
+				random_owned_province = {
+					limit = {
+						NOT = { this = root.capital_scope }
+					}
+					weight = {
+						modifier = {
+							factor = 10000
+							any_neighbor_province = {
+								has_owner = yes
+								owner = scope:mlds_rebels
+							}
+						}
+					}
+					set_owned_by = scope:mlds_rebels
+				}
+				root = {
+					change_variable = {
+						name = mlds_cw_cities
+						subtract = 1
+					}
+				}
+			}
+		}
+		scope:mlds_rebels = {
+			mlds_cleanup_effect = yes
+			add_stability = 25
+			add_political_influence = 100
+			add_military_experience = 100
+			add_treasury = root.var:mlds_cw_gold
+			add_country_modifier = {
+				name = civil_war_buff_ai
+				duration = 3650
+			}
+		}
+		add_treasury = {
+			value = var:mlds_cw_gold
+			multiply = -1
+		}
+		# Set after the war starts: the game can lose variables set just before it.
+		set_variable = mlds_revolution
+	}
+	remove_variable = mlds_cw_counter
+	remove_variable = mlds_cw_cities
+	remove_variable = mlds_cw_gold
+	# Nobody to fight: the war is won at once.
+	if = {
+		limit = { has_civil_war = no }
+		set_variable = mlds_revolution
+		trigger_event = {
+			id = $WON$
+			days = 1
+		}
+	}
+}

@@ -16,6 +16,7 @@ mlfc_force_client_state = {
 	}
 
 	is_shown = {
+		exists = scope:target # no country open in the diplomacy window: stop here, or it logs errors every frame
 		is_ai = no
 		scope:target = { is_ai = no }
 		war_with = scope:target
@@ -63,6 +64,7 @@ mlfc_annex_client_state = {
 	}
 
 	is_shown = {
+		exists = scope:target # no country open in the diplomacy window: stop here, or it logs errors every frame
 		scope:target = {
 			is_subject_of = root
 			is_subject_type = mlfc_forced_client

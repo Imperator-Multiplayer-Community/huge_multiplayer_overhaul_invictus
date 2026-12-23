@@ -1,0 +1,5 @@
+﻿# Another Blood (MLDS), v1.30 - opinions.
+mlds_son_on_the_throne = {
+	value = 50
+	yearly_decay = 1
+}

@@ -1,11 +1,17 @@
 ﻿l_spanish:
- # One House (MLBL) and Too Few Brides (MLBR), v1.28
+ # Bloodlines (MLBL) and Too Few Brides (MLBR), v1.29
  mlbl.1.t:0 "Un linaje olvidado"
  mlbl.1.desc:0 "Hasta la semana pasada, [SCOPE.sChar('mlbl_claimant').GetName] no era nadie. Entonces un viejo criado sacó un anillo de sello, un fajo de cartas y un árbol genealógico, y ahora toda la ciudad habla de ello. Dicen que lleva un linaje que todos creían extinguido: #Y [SCOPE.sChar('mlbl_claimant').Custom('mlbl_house_name')]#!."
  mlbl.1.a:0 "La sangre es auténtica. Que se sepa."
  mlbl.1.b:0 "Otro falsificador con un anillo. Que se marche."
- mlbl_accept_tt:0 "Sus hijos podrán heredar el linaje."
+ mlbl_accept_tt:0 "Pasa a ser su primer linaje, y sus hijos pueden heredarlo."
  mlbl_refuse_tt:0 "El linaje sigue perdido. Otra persona podrá reclamarlo pasados #Y 15#! años."
+ mlbl.2.t:0 "Un bastardo de gran linaje"
+ mlbl.2.desc:0 "Un joven llamado [SCOPE.sChar('mlbl_bastard').GetName] ha llegado a nuestra corte con una carta de su madre. En ella dice que su padre es [SCOPE.sChar('mlbl_father').GetName], de [SCOPE.sCountry('mlbl_father_country').GetName], que le pagó los estudios y jamás pronunció su nombre en público. Los invitados que conocen al padre dicen que el parecido salta a la vista. Si es cierto, lleva este linaje: #Y [SCOPE.sChar('mlbl_bastard').Custom('mlbl_house_name')]#!."
+ mlbl.2.a:0 "La sangre de un padre basta. Puede quedarse."
+ mlbl.2.b:0 "No nos hacen falta los errores de otro hombre."
+ mlbl_bastard_stay_tt:0 "[SCOPE.sChar('mlbl_bastard').GetName] se queda como #Y personaje menor#!. Este es su primer linaje, así que funciona por completo, y sus hijos lo heredan."
+ mlbl_bastard_leave_tt:0 "Se marcha y no se vuelve a saber de él. Otro bastardo puede llegar después de #Y 5#! años."
  mlbr.1.t:0 "Faltan esposas"
  mlbr.1.desc:0 "A las casamenteras se les han acabado los nombres. Al menos cinco hombres adultos de nuestro país están solteros y apenas queda una mujer soltera menor de 26 años. Si no se hace nada, algunas de nuestras casas acabarán con los hombres que hoy llevan su nombre."
  mlbr.1.a:0 "Acojamos a familias del extranjero."

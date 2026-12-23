@@ -1,0 +1,783 @@
+﻿# First bloodline (MLBL), v1.29. The nine tenths of a bloodline that only work when it is the
+# character's first one. Given by mlbl_set_first_house_effect, never by hand: the bloodline trait
+# itself (common/traits/00_status_inv_1_0.txt, 00_cyrene_traits.txt) holds the other tenth.
+# Bonuses that only come in whole numbers (+1 martial, +1 diplomatic reputation...) are all here.
+
+mlbl_first_achaemenid = {
+	type = status
+	prominence = 18
+	charisma = 1
+	country = {
+		war_score_cost = -0.0225
+		agressive_expansion_impact = -0.0225
+	}
+	unit = {
+		spearmen_discipline = 0.0225
+	}
+}
+
+mlbl_first_aeacidae = {
+	type = status
+	prominence = 18
+	country = {
+		siege_ability = 0.0225
+	}
+	unit = {
+		spearmen_offensive = 0.045
+	}
+}
+
+mlbl_first_agathocles = {
+	type = status
+	prominence = 18
+	country = {
+		monthly_tyranny = -0.009
+		oratory_tech_investment = 0.0225
+	}
+	unit = {
+		spearmen_discipline = 0.0225
+	}
+}
+
+mlbl_first_agiad = {
+	type = status
+	prominence = 18
+	country = {
+		monthly_military_experience_modifier = 0.0225
+	}
+	unit = {
+		spearmen_defensive = 0.045
+	}
+}
+
+mlbl_first_alcimachid = {
+	type = status
+	prominence = 18
+	province = {
+		local_tax_modifier = 0.0225
+	}
+	unit = {
+		heavy_infantry_offensive = 0.045
+	}
+}
+
+mlbl_first_antigonids = {
+	type = status
+	prominence = 18
+	country = {
+		agressive_expansion_monthly_change = -0.009
+	}
+	unit = {
+		heavy_cavalry_offensive = 0.045
+	}
+}
+
+mlbl_first_antipatrid = {
+	type = status
+	character_loyalty = -4.5
+	prominence = 18
+	country = {
+		build_cost = -0.0135
+		monthly_legitimacy = 0.0225
+	}
+	unit = {
+		heavy_cavalry_offensive = 0.045
+	}
+}
+
+mlbl_first_argeads = {
+	type = status
+	prominence = 18
+	martial = 1
+	support_for_character_as_heir = 4.5
+	country = {
+		agressive_expansion_impact = -0.0225
+		monthly_legitimacy = 0.0225
+	}
+	unit = {
+		heavy_cavalry_discipline = 0.0225
+	}
+}
+
+mlbl_first_arsaces = {
+	type = status
+	prominence = 18
+	martial = 1
+	country = {
+		happiness_for_same_culture_modifier = 0.0225
+	}
+	province = {
+		local_tax_modifier = 0.0225
+	}
+	unit = {
+		horse_archers_discipline = 0.0225
+	}
+}
+
+mlbl_first_atropates = {
+	type = status
+	prominence = 18
+	country = {
+		omen_power = 0.0225
+	}
+	province = {
+		local_happiness_for_same_religion_modifier = 0.0225
+	}
+}
+
+mlbl_first_barca = {
+	type = status
+	prominence = 18
+	country = {
+		siege_ability = 0.0225
+	}
+	unit = {
+		warelephant_defensive = 0.045
+	}
+}
+
+mlbl_first_brennus = {
+	type = status
+	prominence = 18
+	country = {
+		garrison_size = 0.0225
+	}
+	province = {
+		local_tribesmen_output = 0.0225
+	}
+	unit = {
+		chariots_discipline = 0.0225
+	}
+}
+
+mlbl_first_claudii = {
+	type = status
+	prominence = 18
+	country = {
+		omen_power = 0.0225
+	}
+	province = {
+		local_defensive = 0.0225
+	}
+}
+
+mlbl_first_cornelii = {
+	type = status
+	prominence = 18
+	country = {
+		global_commerce_modifier = 0.0225
+	}
+	unit = {
+		heavy_infantry_offensive = 0.0225
+	}
+}
+
+mlbl_first_demosthenid = {
+	type = status
+	prominence = 18
+	country = {
+		garrison_size = 0.0225
+	}
+	province = {
+		local_defensive = 0.0225
+	}
+	unit = {
+		spearmen_defensive = 0.045
+	}
+}
+
+mlbl_first_diodotus = {
+	type = status
+	prominence = 18
+	country = {
+		loyalty_to_overlord = -45
+		army_maintenance_cost = -0.0225
+	}
+	province = {
+		local_manpower_modifier = 0.0225
+	}
+}
+
+mlbl_first_fabii = {
+	type = status
+	prominence = 18
+	country = {
+		agressive_expansion_monthly_change = -0.009
+	}
+	unit = {
+		heavy_infantry_defensive = 0.045
+	}
+}
+
+mlbl_first_illyrius = {
+	type = status
+	prominence = 18
+	country = {
+		happiness_for_same_culture_modifier = 0.0225
+		monthly_centralization = 0.0225
+		monthly_legitimacy = 0.0225
+		senate_influence = 0.0135
+	}
+}
+
+mlbl_first_lagids = {
+	type = status
+	prominence = 18
+	country = {
+		happiness_for_wrong_culture_group_modifier = 0.0225
+		research_points_modifier = 0.0225
+	}
+}
+
+mlbl_first_maurya = {
+	type = status
+	prominence = 18
+	finesse = 1
+	country = {
+		civic_tech_investment = 0.0225
+		build_time = -0.0225
+	}
+	unit = {
+		warelephant_offensive = 0.045
+	}
+}
+
+mlbl_first_mithridates = {
+	type = status
+	prominence = 18
+	country = {
+		technology_investment = 0.0225
+		global_commerce_modifier = 0.0225
+	}
+}
+
+mlbl_first_orontid = {
+	type = status
+	prominence = 18
+	country = {
+		fort_maintenance_cost = -0.0225
+	}
+	unit = {
+		light_cavalry_discipline = 0.0225
+	}
+}
+
+mlbl_first_seleucids = {
+	type = status
+	prominence = 18
+	country = {
+		global_monthly_state_loyalty = 0.0225
+	}
+	unit = {
+		warelephant_discipline = 0.0225
+	}
+}
+
+mlbl_first_sophytid = {
+	type = status
+	prominence = 18
+	country = {
+		diplomatic_reputation = 1
+	}
+	unit = {
+		heavy_cavalry_defensive = 0.045
+	}
+}
+
+mlbl_first_spartocid = {
+	type = status
+	prominence = 18
+	country = {
+		global_commerce_modifier = 0.0225
+	}
+	province = {
+		local_citizen_output = 0.045
+	}
+}
+
+mlbl_first_superbus = {
+	type = status
+	prominence = 18
+	country = {
+		build_cost = -0.0135
+	}
+	province = {
+		local_tax_modifier = 0.0225
+	}
+}
+
+mlbl_first_vercingetorix = {
+	type = status
+	prominence = 18
+	country = {
+		global_manpower_modifier = 0.0225
+		monthly_centralization = 0.0225
+		monthly_legitimacy = 0.0225
+	}
+	senate_influence = 0.0135
+}
+
+mlbl_first_zadok = {
+	type = status
+	prominence = 18
+	country = {
+		religious_tech_investment = 0.0225
+	}
+	unit = {
+		light_infantry_defensive = 0.045
+	}
+}
+
+mlbl_first_aeetes = {
+	type = status
+	prominence = 14
+	senate_influence = 0.1125
+	country = {
+		monthly_centralization = 0.0225
+		monthly_legitimacy = 0.0225
+		senate_influence = 0.045
+		monthly_political_influence = 0.0225
+	}
+	province = {
+		local_population_growth = 0.0135
+	}
+}
+
+mlbl_first_blood_of_aratus = {
+	type = status
+	prominence = 18
+	senate_influence = 0.009
+	country = {
+		garrison_size = 0.0225
+	}
+	unit = {
+		spearmen_defensive = 0.045
+	}
+}
+
+mlbl_first_attalid = {
+	type = status
+	prominence = 14
+	country = {
+		technology_investment = 0.0225
+		max_research_efficiency = 0.0225
+	}
+}
+
+mlbl_first_battiad = {
+	type = status
+	prominence = 18
+	country = {
+		happiness_for_wrong_culture_group_modifier = 0.0225
+		research_points_modifier = 0.0225
+	}
+}
+
+mlbl_first_chera = {
+	type = status
+	prominence = 18
+	country = {
+		global_commerce_modifier = 0.0225
+	}
+	unit = {
+		warelephant_defensive = 0.045
+	}
+}
+
+mlbl_first_chola = {
+	type = status
+	prominence = 18
+	country = {
+		build_cost = -0.0135
+	}
+	unit = {
+		warelephant_discipline = 0.0225
+	}
+}
+
+mlbl_first_dido = {
+	type = status
+	prominence = 18
+	fertility = 0.45
+	country = {
+		global_commerce_modifier = 0.0225
+		price_found_city_cost_modifier = -0.0225
+	}
+}
+
+mlbl_first_eumenid = {
+	type = status
+	prominence = 14
+	country = {
+		global_defensive = 0.0225
+	}
+	unit = {
+		spearmen_discipline = 0.045
+	}
+}
+
+mlbl_first_kalinga = {
+	type = status
+	prominence = 18
+	country = {
+		hostile_attrition = 0.045
+	}
+	unit = {
+		warelephant_jungle_combat_bonus = 0.09
+	}
+}
+
+mlbl_first_magas = {
+	type = status
+	prominence = 18
+	country = {
+		omen_power = 0.0225
+		improve_relation_impact = 0.045
+	}
+}
+
+mlbl_first_ariovistid = {
+	type = status
+	prominence = 18
+	country = {
+		diplomatic_relations = 1
+		improve_relation_impact = 0.045
+	}
+}
+
+mlbl_first_blood_of_menander = {
+	type = status
+	prominence = 18
+	country = {
+		happiness_for_wrong_culture_group_modifier = 0.0225
+		global_commerce_modifier = 0.0225
+	}
+	province = {
+		local_population_growth = 0.0225
+	}
+}
+
+mlbl_first_magonid = {
+	type = status
+	prominence = 18
+	country = {
+		agressive_expansion_impact = -0.0225
+		war_score_cost = -0.0225
+	}
+}
+
+mlbl_first_pandya = {
+	type = status
+	prominence = 18
+	country = {
+		research_points_modifier = 0.0225
+	}
+	unit = {
+		warelephant_offensive = 0.045
+	}
+}
+
+mlbl_first_pharnabazid = {
+	type = status
+	prominence = 14
+	country = {
+		diplomatic_reputation = 1
+		manpower_recovery_speed = 0.0225
+	}
+}
+
+mlbl_first_blood_of_porus = {
+	type = status
+	prominence = 18
+	country = {
+		happiness_for_wrong_culture_modifier = 0.0225
+	}
+	province = {
+		local_defensive = 0.0225
+	}
+}
+
+mlbl_first_blood_of_vijaya = {
+	type = status
+	prominence = 18
+	country = {
+		war_score_cost = -0.0225
+	}
+	province = {
+		local_defensive = 0.0225
+	}
+}
+
+mlbl_first_blood_of_zipoetes = {
+	type = status
+	prominence = 18
+	country = {
+		price_found_city_cost_modifier = -0.0225
+	}
+	province = {
+		local_fort_limit = 1
+	}
+}
+
+mlbl_first_blood_of_aretid = {
+	type = status
+	prominence = 14
+	country = {
+		global_commerce_modifier = 0.0225
+		global_manpower_modifier = 0.0225
+	}
+}
+
+mlbl_first_blood_of_bharata = {
+	type = status
+	prominence = 18
+	country = {
+		monthly_political_influence = 0.0225
+		global_unrest = -0.045
+	}
+}
+
+mlbl_first_blood_of_david = {
+	type = status
+	prominence = 18
+	charisma = 1
+	support_for_character_as_heir = 4.5
+	country = {
+		stability_monthly_change = 0.0135
+	}
+	unit = {
+		archers_discipline = 0.045
+	}
+}
+
+mlbl_first_hannonid = {
+	type = status
+	prominence = 18
+	country = {
+		monthly_tyranny = 0.009
+		monthly_political_influence_modifier = 0.0225
+		monthly_centralization = 0.0135
+		monthly_legitimacy = 0.0225
+	}
+	senate_influence = 0.0144
+}
+
+mlbl_first_blood_of_obodid = {
+	type = status
+	prominence = 14
+	country = {
+		desert_combat_bonus = 0.0675
+		mountain_combat_bonus = 0.0675
+	}
+}
+
+mlbl_first_blood_of_pharnavazid = {
+	type = status
+	prominence = 18
+	country = {
+		omen_power = 0.0225
+		oratory_tech_investment = 0.0225
+		global_monthly_state_loyalty = 0.0135
+	}
+	province = {
+		local_happiness_for_same_religion_modifier = 0.0225
+	}
+}
+
+mlbl_first_blood_of_shaushtatar = {
+	type = status
+	prominence = 14
+	country = {
+		monthly_political_influence = 0.0225
+		stability_monthly_change = 0.0135
+	}
+	unit = {
+		chariots_morale = 0.0225
+	}
+}
+
+mlbl_first_blood_of_forcos = {
+	type = status
+	prominence = 18
+	country = {
+		agressive_expansion_impact = -0.0225
+		war_score_cost = -0.0225
+	}
+	province = {
+		local_population_growth = 0.0135
+	}
+}
+
+mlbl_first_blood_of_pandava = {
+	type = status
+	prominence = 14
+	country = {
+		agressive_expansion_impact = -0.0225
+	}
+	unit = {
+		light_infantry_discipline = 0.0225
+	}
+}
+
+mlbl_first_blood_of_arhan = {
+	type = status
+	prominence = 14
+	country = {
+		monthly_political_influence = 0.0225
+	}
+}
+
+mlbl_first_arganthonios = {
+	type = status
+	prominence = 14
+	country = {
+		global_commerce_modifier = 0.0225
+		build_cost = -0.0135
+	}
+}
+
+mlbl_first_antenorid = {
+	type = status
+	prominence = 14
+	province = {
+		local_unrest = -0.225
+		local_freemen_output = 0.0225
+	}
+	unit = {
+		light_cavalry_defensive = 0.0225
+	}
+}
+
+mlbl_first_blood_of_midas = {
+	type = status
+	prominence = 14
+	country = {
+		global_tax_modifier = 0.0225
+		civic_tech_investment = 0.0225
+	}
+}
+
+mlbl_first_saba = {
+	type = status
+	prominence = 14
+	monthly_character_experience = 0.027
+	province = {
+		local_output_modifier = 0.0135
+	}
+}
+
+mlbl_first_ateas = {
+	type = status
+	prominence = 9
+	unit = {
+		horse_archers_morale = 0.045
+		light_cavalry_morale = 0.045
+	}
+}
+
+mlbl_first_eurypontid = {
+	type = status
+	prominence = 14
+	province = {
+		local_cohort_start_experience = 4.5
+	}
+	unit = {
+		spearmen_discipline = 0.045
+	}
+}
+
+mlbl_first_blood_of_teres = {
+	type = status
+	prominence = 9
+	country = {
+		omen_power = 0.0225
+	}
+	unit = {
+		heavy_infantry_offensive = 0.045
+	}
+}
+
+mlbl_first_teucer = {
+	type = status
+	prominence = 14
+	country = {
+		price_found_city_cost_modifier = -0.0225
+	}
+	unit = {
+		archers_offensive = 0.045
+	}
+}
+
+mlbl_first_blood_of_pylaemenes = {
+	type = status
+	prominence = 9
+	country = {
+		garrison_size = 0.0225
+	}
+	province = {
+		local_defensive = 0.0225
+	}
+}
+
+mlbl_first_blood_of_albion_kings = {
+	type = status
+	prominence = 18
+	country = {
+		deify_ruler_cost_modifier = -0.045
+		monthly_legitimacy = 0.0225
+	}
+	unit = {
+		naval_morale_recovery = 0.0225
+		land_morale_recovery = 0.0225
+	}
+}
+
+mlbl_first_blood_of_germanic_kings = {
+	type = status
+	prominence = 18
+	province = {
+		local_monthly_civilization = 0.009
+	}
+	country = {
+		deify_ruler_cost_modifier = -0.045
+		monthly_legitimacy = 0.0225
+	}
+	unit = {
+		forest_combat_bonus = 0.0225
+	}
+}
+
+mlbl_first_balbid = {
+	type = status
+	prominence = 14
+	monthly_character_popularity = 0.045
+	country = {
+		diplomatic_range_modifier = 0.09
+	}
+	province = {
+		local_happiness_for_same_religion_modifier = 0.0225
+	}
+}
+
+mlbl_first_hecatomnid = {
+	type = status
+	prominence = 18
+	country = {
+		civic_tech_investment = 0.0225
+		build_time = -0.0225
+	}
+	province = {
+		local_tax_modifier = 0.0225
+	}
+}
+
+mlbl_first_oxyartid = {
+	type = status
+	prominence = 18
+	country = {
+		monthly_legitimacy = 0.0225
+	}
+	unit = {
+		light_cavalry_discipline = 0.0225
+	}
+}

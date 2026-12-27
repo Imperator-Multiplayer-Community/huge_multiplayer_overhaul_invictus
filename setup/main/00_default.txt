@@ -3014,7 +3014,7 @@ diplomacy = {
 	#dependency = { first = SNP second = TRZ subject_type = feudatory } #Trapezous
 
 	#Bosporan Kingdom
-	# MLPS: starting subject removed
+	alliance = { first = BPK second = SCE } #Siracia
 
 	#Umbria (GP)
 	alliance = { first = UMB second = PIE }
@@ -3255,9 +3255,6 @@ diplomacy = {
 
 	#Budini
 	# MLPS: starting subject removed #Gelonia 
-
-	#Sindica
-	# MLPS: starting subject removed #Maeotia
 
 	#Scythia
 	# MLPS: starting subject removed #Alizonia
@@ -6662,6 +6659,10 @@ road_network = {
 	1808 = 290 # Ephesos
 	1969 = 1972 # Magnesia-Priene
 	278 = 279 # Pergamon-Elaia
+
+	#Minoan Royal Road
+	358 = 359 # Knossos - Lyktos
+	359 = 355 # Lyktos - Hierapytna
 }
 
 country = {
@@ -15209,18 +15210,6 @@ country = {
 
 		# CRIMEA and ABKHAZIA
 
-		SND = {
-			government = tribal_kingdom
-			primary_culture = sindi
-			religion = circassian_pantheon
-
-			capital = 7600
-
-			own_control_core = {
-				7600 7608 7616 7614 7615
-			}
-		}
-
 		SCE = {
 			family = 64
 			government = tribal_chiefdom
@@ -15338,9 +15327,11 @@ country = {
 			primary_culture = maeotian
 			religion = circassian_pantheon
 
-			capital = 7634
+			capital = 7608
 
-			own_control_core = { 7634 7636 7618 7617 7612 7613 }
+			own_control_core = {
+				7608 7613 7614 7615 7616
+			}
 		}
 
 		OLB = {
@@ -26274,7 +26265,7 @@ country = {
 		}
 		X8S = { # split from SCE (maeotia_minores_area); capital Iados
 			government = tribal_chiefdom
-			primary_culture = maeotian
+			primary_culture = siraci
 			religion = circassian_pantheon
 			capital = 7635
 			own_control_core = { 7635 }
@@ -26288,10 +26279,10 @@ country = {
 				oratory_tech={ level=2 progress=0 }
 				religious_tech= { level=2 progress=0  }
 			}
-			primary_culture = bosporan
+			primary_culture = maeotian
 			religion = roman_pantheon
 			capital = 4565
-			own_control_core = { 4562 4563 4559 4560 4561 4564 4565 4566 4558 }
+			own_control_core = { 4562 4563 4559 4560 4561 4564 4565 4566 4558 7637 }
 		}
 		X8U = { # split from BPK (maeotia_area); capital Tanais
 			government = despotic_monarchy
@@ -26307,7 +26298,21 @@ country = {
 			capital = 4557
 			own_control_core = { 4556 4557 }
 		}
-		X8V = { # split from CHS (maeotia_area); capital Kalos Limen
+		X8V = { # split from BPK (maeotia_minores_area); capital Sabiranum
+			government = despotic_monarchy
+			diplomatic_stance = trading_stance
+			technology = {
+				military_tech={ level=2 progress=0 }
+				civic_tech={ level=2 progress=0 }
+				oratory_tech={ level=2 progress=0 }
+				religious_tech= { level=2 progress=0  }
+			}
+			primary_culture = maeotian
+			religion = circassian_pantheon
+			capital = 7600
+			own_control_core = { 7600 7612 7617 7618 7634 7636 }
+		}
+		X8W = { # split from CHS (maeotia_area); capital Kalos Limen
 			government = democratic_republic
 			diplomatic_stance = trading_stance
 			technology = {
@@ -26321,7 +26326,7 @@ country = {
 			capital = 4534
 			own_control_core = { 4534 }
 		}
-		X8W = { # split from SCY (maeotia_area); capital Taphros
+		X8X = { # split from SCY (maeotia_area); capital Taphros
 			government = tribal_kingdom
 			centralization = 15
 			primary_culture = scythian
@@ -26329,7 +26334,7 @@ country = {
 			capital = 4533
 			own_control_core = { 4535 4545 4533 4551 4552 4546 }
 		}
-		X8X = { # split from SCY (olbia_area); capital Karkine
+		X8Y = { # split from SCY (olbia_area); capital Karkine
 			government = tribal_kingdom
 			centralization = 15
 			primary_culture = scythian
@@ -26337,7 +26342,7 @@ country = {
 			capital = 4531
 			own_control_core = { 4532 7190 4529 4530 4531 }
 		}
-		X8Y = { # split from SCY (taurica_area); capital Taurica
+		X8Z = { # split from SCY (taurica_area); capital Taurica
 			government = tribal_kingdom
 			centralization = 15
 			primary_culture = scythian
@@ -26345,7 +26350,7 @@ country = {
 			capital = 4547
 			own_control_core = { 4547 4548 }
 		}
-		X8Z = { # split from SCY (sarmatia_superioris_area); capital Exampeaus
+		X90 = { # split from SCY (sarmatia_superioris_area); capital Exampeaus
 			government = tribal_kingdom
 			centralization = 15
 			primary_culture = scythian
@@ -26353,7 +26358,7 @@ country = {
 			capital = 6119
 			own_control_core = { 7188 7191 6103 6102 6119 6118 6123 6122 6108 }
 		}
-		X90 = { # split from SCY (borysthenia_area); capital Gerrhos
+		X91 = { # split from SCY (borysthenia_area); capital Gerrhos
 			government = tribal_kingdom
 			centralization = 15
 			primary_culture = scythian
@@ -26361,7 +26366,7 @@ country = {
 			capital = 6145
 			own_control_core = { 6145 6142 6139 6130 6129 6128 6117 6107 6141 6121 }
 		}
-		X91 = { # split from SCY (sarmatia_area); capital Ektonopolis
+		X92 = { # split from SCY (sarmatia_area); capital Ektonopolis
 			government = tribal_kingdom
 			centralization = 15
 			primary_culture = scythian
@@ -26369,7 +26374,7 @@ country = {
 			capital = 7187
 			own_control_core = { 6098 6100 7187 }
 		}
-		X92 = { # split from SCY (hypania_area); capital Onskoet
+		X93 = { # split from SCY (hypania_area); capital Onskoet
 			government = tribal_kingdom
 			centralization = 15
 			primary_culture = scythian
@@ -26377,7 +26382,7 @@ country = {
 			capital = 6099
 			own_control_core = { 6099 6104 6105 }
 		}
-		X93 = { # split from SCY (borysthenia_maioris_area); capital Aghonor
+		X94 = { # split from SCY (borysthenia_maioris_area); capital Aghonor
 			government = tribal_kingdom
 			centralization = 15
 			primary_culture = scythian
@@ -26385,7 +26390,7 @@ country = {
 			capital = 6143
 			own_control_core = { 6140 6143 }
 		}
-		X94 = { # split from SCY (transborysthenia_area); capital Zhenna
+		X95 = { # split from SCY (transborysthenia_area); capital Zhenna
 			government = tribal_kingdom
 			centralization = 15
 			primary_culture = scythian
@@ -26393,7 +26398,7 @@ country = {
 			capital = 6131
 			own_control_core = { 6131 }
 		}
-		X95 = { # split from PHI (abasgoi_area); capital Dioscurias
+		X96 = { # split from PHI (abasgoi_area); capital Dioscurias
 			government = plutocratic_republic
 			technology = {
 				military_tech={ level=2 progress=0 }
@@ -26405,13 +26410,6 @@ country = {
 			religion = roman_pantheon
 			capital = 1741
 			own_control_core = { 1738 1741 }
-		}
-		X96 = { # split from MAE (bosproranum_area); capital Yeyata
-			government = tribal_kingdom
-			primary_culture = maeotian
-			religion = circassian_pantheon
-			capital = 7637
-			own_control_core = { 7637 }
 		}
 		X97 = { # split from TYG (zargidava_area); capital Volumis
 			government = tribal_chiefdom
@@ -28474,6 +28472,12 @@ trade = { #If any are changed also change trade agreements.
 		from = 544 #Herakleopolis
 		to = 504 # Leontopolis
 		trade_goods = "grain"
+	}
+	
+	route = {
+		from = 996 #Alouaka
+		to = 516 # Alexandreia
+		trade_goods = "wood"
 	}
 	route = {
 		from = 3479 #Abha

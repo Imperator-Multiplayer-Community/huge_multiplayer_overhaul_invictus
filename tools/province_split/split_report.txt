@@ -3,7 +3,7 @@ NMI: capital 3697 -> 3822
 MIT: capital 278 -> 214
 ALZ: capital 6086 -> 7185
 ARO: capital 7299 -> 6073
-removed 119 starting subject relations; military law reset for ['EGY', 'TRE', 'MAC', 'EPI', 'PRY', 'SEL']
+removed 117 starting subject relations; military law reset for ['EGY', 'TRE', 'MAC', 'EPI', 'PRY', 'SEL']
 
 Q00	Capua	ROM	neapolis_area
 Q01	Nepete	ROM	south_etruria_area
@@ -623,18 +623,18 @@ X8R	Huruir	SCE	tanaissa_area
 X8S	Iados	SCE	maeotia_minores_area
 X8T	Gorgippia	BPK	bosproranum_area
 X8U	Tanais	BPK	maeotia_area
-X8V	Kalos Limen	CHS	maeotia_area
-X8W	Taphros	SCY	maeotia_area
-X8X	Karkine	SCY	olbia_area
-X8Y	Taurica	SCY	taurica_area
-X8Z	Exampeaus	SCY	sarmatia_superioris_area
-X90	Gerrhos	SCY	borysthenia_area
-X91	Ektonopolis	SCY	sarmatia_area
-X92	Onskoet	SCY	hypania_area
-X93	Aghonor	SCY	borysthenia_maioris_area
-X94	Zhenna	SCY	transborysthenia_area
-X95	Dioscurias	PHI	abasgoi_area
-X96	Yeyata	MAE	bosproranum_area
+X8V	Sabiranum	BPK	maeotia_minores_area
+X8W	Kalos Limen	CHS	maeotia_area
+X8X	Taphros	SCY	maeotia_area
+X8Y	Karkine	SCY	olbia_area
+X8Z	Taurica	SCY	taurica_area
+X90	Exampeaus	SCY	sarmatia_superioris_area
+X91	Gerrhos	SCY	borysthenia_area
+X92	Ektonopolis	SCY	sarmatia_area
+X93	Onskoet	SCY	hypania_area
+X94	Aghonor	SCY	borysthenia_maioris_area
+X95	Zhenna	SCY	transborysthenia_area
+X96	Dioscurias	PHI	abasgoi_area
 X97	Volumis	TYG	zargidava_area
 X98	Pachora	KSH	north_nubia_area
 X99	Patigga	KSH	south_nubia_area

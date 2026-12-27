@@ -29,7 +29,7 @@ for name,f in res.items():
         pot=next((x for kk,x in subs if kk=='potential'),'')
         generic='invictus_mission_block_trigger' in pot
         tasks=[(kk,x) for kk,x in subs if kk not in ('potential','on_start','on_abort','on_completion','abort','chance','ai_chance','on_potential') and re.search(r'\b(icon|allow|on_completion|requires)\b',x)]
-        roots=[kk for kk,x in tasks if not re.search(r'\brequires\s*=',x)]
+        roots=[kk for kk,x in tasks if not re.search(r'\brequires\s*=\s*\{\s*[^\s}]',x)]
         trees[k]=dict(file=name,generic=generic,tasks=len(tasks),roots=roots)
 json.dump(trees,open(os.path.dirname(__file__)+'/trees.json','w'),indent=1)
 hist={k:v for k,v in trees.items() if not v['generic']}

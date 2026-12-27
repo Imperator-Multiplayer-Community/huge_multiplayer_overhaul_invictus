@@ -23,6 +23,8 @@
   "generic": true,
   "tasks": 33,
   "roots": [
+   "capital_branch_1_a",
+   "capital_branch_1_b",
    "food_branch_1",
    "mining_branch_1",
    "port_branch_1",
@@ -63,6 +65,7 @@
   "tasks": 69,
   "roots": [
    "albion_main_mission_start",
+   "albion_main_mission_6_4",
    "albion_side_mission_start",
    "albion_conquest_mission_start"
   ]
@@ -172,6 +175,7 @@
   "tasks": 10,
   "roots": [
    "carthaginian_africa_invasion_walls_of_carthage",
+   "carthaginian_africa_invasion_assertion_authority",
    "carthaginian_africa_invasion_altar_philaeni",
    "carthaginian_africa_invasion_charax"
   ]
@@ -418,7 +422,10 @@
   "file": "01_greek_missions_06_crete.txt",
   "generic": false,
   "tasks": 10,
-  "roots": []
+  "roots": [
+   "crete_mission_inv_1_task",
+   "crete_mission_inv_3_task"
+  ]
  },
  "greek_7_korkyra": {
   "file": "01_greek_missions_07_korkyra.txt",
@@ -801,6 +808,7 @@
    "syracuse_2_2",
    "syracuse_2_1",
    "syracuse_2_8",
+   "syracuse_2_12",
    "syracuse_2_13"
   ]
  },
@@ -852,7 +860,11 @@
   "file": "01_thracian_mission_02_paper_kingdom.txt",
   "generic": false,
   "tasks": 18,
-  "roots": []
+  "roots": [
+   "thracian_02_paper_kingdom_1",
+   "thracian_02_paper_kingdom_8",
+   "thracian_02_paper_kingdom_12"
+  ]
  },
  "thracian_01_hellespont": {
   "file": "01_thracian_missions_01_hellespont.txt",
@@ -869,19 +881,33 @@
   "file": "01_turdetania_mission_01_sons_baetica.txt",
   "generic": false,
   "tasks": 18,
-  "roots": []
+  "roots": [
+   "turdetania_01_generic_inv_task_1",
+   "turdetania_01_generic_inv_task_4",
+   "turdetania_01_generic_inv_task_12"
+  ]
  },
  "turdetanian_mission_02_heirs_tartessia_inv": {
   "file": "01_turdetania_mission_02_heirs_tartessia.txt",
   "generic": false,
   "tasks": 28,
-  "roots": []
+  "roots": [
+   "turdetania_02_heirs_tartessia_inv_task_1",
+   "turdetania_02_heirs_tartessia_inv_task_8",
+   "turdetania_02_heirs_tartessia_inv_task_18",
+   "turdetania_02_heirs_tartessia_inv_task_20"
+  ]
  },
  "turdetanian_mission_03_conquerors_inv": {
   "file": "01_turdetania_mission_03_conquerors.txt",
   "generic": false,
   "tasks": 52,
-  "roots": []
+  "roots": [
+   "turdetania_03_conquerors_inv_task_2",
+   "turdetania_03_conquerors_inv_task_3",
+   "turdetania_03_conquerors_inv_task_5",
+   "turdetania_03_conquerors_inv_task_45"
+  ]
  },
  "umbria_mission_01": {
   "file": "01_umbria_mission.txt",
@@ -900,7 +926,8 @@
   "tasks": 22,
   "roots": [
    "01_adriatic_pirate_missions_task_1",
-   "01_adriatic_pirate_missions_task_2"
+   "01_adriatic_pirate_missions_task_2",
+   "01_adriatic_pirate_missions_task_17"
   ]
  },
  "aksum_mission_1_ethiopia": {
@@ -1159,7 +1186,11 @@
   "file": "02_dumnonia.txt",
   "generic": false,
   "tasks": 18,
-  "roots": []
+  "roots": [
+   "01_sw_britain_dum_1_task",
+   "01_sw_britain_dum_2_task",
+   "01_sw_britain_dum_3_task"
+  ]
  },
  "eburonian_missions_01": {
   "file": "02_eburonia_missions.txt",
@@ -1216,7 +1247,13 @@
   "generic": false,
   "tasks": 66,
   "roots": [
-   "fezzani_mission_01_task_01"
+   "fezzani_mission_01_task_01",
+   "fezzani_mission_01_task_02",
+   "fezzani_mission_01_task_301",
+   "fezzani_mission_01_task_03",
+   "fezzani_mission_01_task_101",
+   "fezzani_mission_01_task_201",
+   "fezzani_mission_01_task_501"
   ]
  },
  "barbaricum_francia_austria_mission": {
@@ -1293,7 +1330,9 @@
   "tasks": 12,
   "roots": [
    "hibernian_missions_task_1",
-   "hibernian_missions_task_2"
+   "hibernian_missions_task_2",
+   "hibernian_missions_task_3",
+   "hibernian_missions_task_4"
   ]
  },
  "02_horn_of_africa": {
@@ -1405,6 +1444,15 @@
   "roots": [
    "lankan_missions_reclamation_task_1",
    "lankan_missions_reclamation_task_7"
+  ]
+ },
+ "maeotian_missions": {
+  "file": "02_maeotian_missions.txt",
+  "generic": false,
+  "tasks": 31,
+  "roots": [
+   "maeotian_missions_task_01",
+   "maeotian_missions_task_19"
   ]
  },
  "mauryan_collapse_prevention": {
@@ -1899,12 +1947,31 @@
    "03_tibet_mission_task_3"
   ]
  },
+ "achaean_mission_01": {
+  "file": "04_achaean_missions_01.txt",
+  "generic": false,
+  "tasks": 20,
+  "roots": [
+   "achaean_mission_01_task",
+   "achaean_mission_08_task",
+   "achaean_mission_22_task",
+   "achaean_mission_23_task"
+  ]
+ },
  "mlhu_unify_homeland": {
   "file": "zz_mlhu_unify_homeland.txt",
   "generic": false,
   "tasks": 7,
   "roots": [
    "mlhu_task_1"
+  ]
+ },
+ "mlth_throne_thrown_down": {
+  "file": "zz_mlth_throne_thrown_down.txt",
+  "generic": false,
+  "tasks": 7,
+  "roots": [
+   "mlth_task_1"
   ]
  }
 }

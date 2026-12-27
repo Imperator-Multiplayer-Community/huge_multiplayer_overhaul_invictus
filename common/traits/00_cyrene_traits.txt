@@ -6,7 +6,6 @@
 magas = {    
 	type = status
 	
-	prominence = 2
 	country = {
 		omen_power = 0.0025
 		improve_relation_impact = 0.005
@@ -16,7 +15,6 @@ magas = {
 battiad = {
 	type = status
 	
-	prominence = 2
 	country = {
 		happiness_for_wrong_culture_group_modifier = 0.0025
 		research_points_modifier = 0.0025
@@ -26,7 +24,7 @@ battiad = {
 cyr_geography = {
 	type = status 
 
-	prominence = 50
+	prominence = 5
 	country = {
 		diplomatic_range_modifier = 2
 		control_range_modifier = 2

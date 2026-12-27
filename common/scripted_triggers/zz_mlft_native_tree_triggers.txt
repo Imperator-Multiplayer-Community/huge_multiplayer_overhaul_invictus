@@ -53,7 +53,10 @@ mlft_is_native_tree_celtic_philosophy = {
 				primary_culture = messapian
 			}
 		}
-		tag = MAS
+		OR = {
+			tag = MAS
+			tag = PHK
+		}
 	}
 }
 
@@ -119,7 +122,10 @@ mlft_is_native_tree_iberian_philosophy = {
 		tag = EPO
 		tag = HMK
 		tag = GAD
-		has_variable = gm_4_greek_country_flag
+		OR = {
+			has_variable = gm_4_greek_country_flag
+			tag = PHK
+		}
 	}
 }
 
@@ -207,7 +213,12 @@ mlft_is_native_tree_north_african_philosophy = {
 
 mlft_is_native_tree_north_african_philosophy_2 = {
 	OR = {
-		primary_culture = carthaginian
+		AND = {
+			primary_culture = carthaginian
+			NOT = {
+				tag = GAD
+			}
+		}
 		country_culture_group = numidian
 		country_culture_group = fezzani
 	}

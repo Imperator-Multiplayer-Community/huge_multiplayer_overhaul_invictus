@@ -1,0 +1,32 @@
+[h2]Version 1.31 - Update for Invictus 1.13 (Persephone)[/h2]
+
+Needs Invictus 1.13. Start a new game: Invictus 1.13 changes the starting map.
+
+[h3]Starting map[/h3]
+[list]
+[*]One Province Nations now uses the 1.13 map. Sindica is gone, Maeotia starts in the Kuban, and the Bosporan Kingdom's new land there is split off as its own nation.
+[*]The Bosporan Kingdom starts allied to Siracia, and the Minoan Royal Road on Crete is in.
+[/list]
+
+[h3]Bloodlines[/h3]
+[list]
+[*]Prominence follows Invictus 1.13: a first bloodline gives 5 (10 for a few), down from 15 to 20. Ateas, Teres and Pylaemenes give none.
+[*]The other bloodline bonuses are unchanged.
+[/list]
+
+[h3]Unify Your Home Lands[/h3]
+[list]
+[*]The new Achaean and Maeotian trees (Maeotia, Iazygia, Siracia) count as Invictus trees: it is one or the other, not both.
+[*]Fixed: the same rule missed the trees of Crete, Turdetania and Dumnonia, and Thrace's Paper Kingdom, so those nations could do both.
+[/list]
+
+[h3]Foreign traditions[/h3]
+[list]
+[*]The Celtic and Iberian trees count as the Phocaean League's own.
+[*]The North African tree now counts as foreign for Gadir, as in Invictus 1.13.
+[/list]
+
+[h3]Also from Invictus 1.13[/h3]
+[list]
+[*]Lemnos gets its own heritage in the Diadochi events, and a Diadochi empire mission bonus is extended instead of lost when you earn it again.
+[/list]
